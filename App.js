@@ -7,7 +7,7 @@ import { AuthProvider } from './hooks/useAuth';
 import { WalletProvider } from './hooks/useWallet';
 import { HeightProvider } from './hooks/useCorrectHeader';
 import { useFonts,Nunito_600SemiBold,Nunito_200ExtraLight,Nunito_700Bold } from '@expo-google-fonts/nunito';
-
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 export default function App() {
   let fontLoaded = useFonts({
@@ -22,9 +22,9 @@ export default function App() {
       <HeightProvider>
       <WalletProvider>
       <AuthProvider> 
-       
+        <GestureHandlerRootView style={{flex:1}}>
           <StackNavigator /> 
-        
+        </GestureHandlerRootView>
       </AuthProvider>
       </WalletProvider>
       </HeightProvider>
@@ -32,6 +32,8 @@ export default function App() {
   
   );
 }
+
+
 
 
 

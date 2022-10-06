@@ -43,7 +43,7 @@ const HomeScreen = () => {
               navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:snapshotArtist.exists(),wallet:wallet})
             }
             else if(snapshotArtist.exists() && !wallet){
-              console.log("entrio qui??")
+           
               navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:snapshotArtist.exists(),wallet:wallet})
             }
           })
@@ -54,7 +54,7 @@ const HomeScreen = () => {
     useEffect(()=>{
       let contentList;
       let usrType = isArtist ? "artist":"users";
-      const setLogged = async () => {setLoggedInProfile(await (await getDoc(doc(db,usrType,user.uid))).data())} 
+      const setLogged = async () => {setLoggedInProfile(await (await getDoc(doc(db,usrType,user.uid))).data()); console.log('vediamo sto logged in ', await (await getDoc(doc(db,usrType,user.uid))).data())} 
       
       const fetchContents = async () =>{
         contentList = onSnapshot(collection(db,"contents"),snapshot=>{
@@ -77,7 +77,7 @@ const HomeScreen = () => {
       return contentList;
 
       
-    },[])
+    },[isArtist])
    
    
     const swipeRight = async (cardInd) => {
@@ -90,11 +90,12 @@ const HomeScreen = () => {
     const buyClip = async () => {
         const contentSwiped = contents[cardIndex]
         let typeUser = isArtist?"artist":"users"
-        console.log("SDKJSAIDHAIDHIDFHIAFDHIAHFDIAHDFIHIHI")
+      console.log(typeUser)
         //acquisto singolo content
         setDoc(doc(db,typeUser,user.uid,"gody",contentSwiped.id),contentSwiped)
         const artistSelected = await (await getDoc(doc(db,"artist",contentSwiped.authorId))).data()
         //acquisto subscription
+        console.log("vediamo artistSele ", artistSelected,loggedInProfile,user.uid)
         setDoc(doc(db,"subscriptions",generateId(user.uid,contentSwiped.authorId)),{
           users: {
             [user.uid]:loggedInProfile,

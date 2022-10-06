@@ -59,7 +59,6 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
                 artistName:authorName,
                 artistPhoto:authorPhoto,
                 artistId:authorId,
-                artistContents:allContents.filter((content)=>content.authorId === authorId)
 
             })
     }

@@ -12,13 +12,13 @@ export const WalletProvider = ({children}) => {
 
     const getWallet = async () => {
         const wllt = await loadWallet("PRIVATE_KEY","")
-        console.log("quindi qui... ", wllt)
+      
         setWallet(wllt);
     }
 
     const createWllt = async () => {
         const wllt = await createWallet()
-        console.log("ma allora qua che cazzo ritorna?", wllt)
+      
         setWallet(wllt)
     }
     

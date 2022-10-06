@@ -10,7 +10,12 @@ const ReceiverMessage = ({msg}) => {
                 style={tw("h-10 w-10 rounded-full absolute bottom-0 -left-14")}
                 source={{uri:msg.photoURL}}
             />
-            <Text style={tw("text-white")}>{msg.message}</Text>
+            {msg.type && msg.type.includes('media')
+                ?
+                <Image source={{uri:msg.message}} style={tw("w-30 h-45")}/>
+                :
+                <Text style={tw("text-white")}>{msg.message}</Text>
+            }
         </View>
     )
 }

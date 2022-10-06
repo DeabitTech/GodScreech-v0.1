@@ -43,7 +43,7 @@ const ProfileScreen = () => {
     }
 
     const goToYourPage = () => {
-        navigation.navigate("ArtistContents",{artistName:user?.displayName, artistPhoto:user?.photoURL})
+        navigation.navigate("ArtistContents",{artistName:user?.displayName, artistPhoto:user?.photoURL,artistId:user?.uid})
     }
 
     const getShrunkWalletAddress = (addr) => {

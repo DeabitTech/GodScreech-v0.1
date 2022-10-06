@@ -32,7 +32,7 @@ const ChatRow = ({subscribedDetails}) => {
             })}
         >
             <Image
-                style={[tw("rounded-full h-16 w-16 mr-4"),{fontFamily:'Nunito_600SemiBold'}]}
+                style={tw("rounded-full h-16 w-16 mr-4")}
                 source={{uri:subscribedUserInfo?.photoURL}}
             />
             <View>

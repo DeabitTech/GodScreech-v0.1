@@ -12,8 +12,8 @@ const AuthContext = createContext({
 
 const config = {
     
-    //androidStandaloneAppClientId:"374895391001-l5mh0hviqoa7bmrsimn1eek7p2vvg52c.apps.googleusercontent.com",
-    androidClientId:"374895391001-mrrn9tralrgl7u3q4128c9erle3hdq7s.apps.googleusercontent.com",
+    //androidClientId:"374895391001-mrrn9tralrgl7u3q4128c9erle3hdq7s.apps.googleusercontent.com",
+    androidStandaloneAppClientId:"374895391001-l5mh0hviqoa7bmrsimn1eek7p2vvg52c.apps.googleusercontent.com",
     scopes: ["profile","email"],
     permissions: ["public_profile","email","gender","location"],
 }
@@ -44,8 +44,8 @@ export const AuthProvider = ({children}) => {
 
     const logout = () => {
         setLoading(true)
-        console.log('alloraaaaaaa ',  auth)
-        signOut(auth).catch(err=>console.log('ma che roba eeeeee ', err)).finally(()=>setLoading(true));
+      
+        signOut(auth).catch(err=>console.log('logout', err)).finally(()=>setLoading(true));
     }
 
     const signInWithGoogle = async () => {

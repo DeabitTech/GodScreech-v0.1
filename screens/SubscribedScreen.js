@@ -6,7 +6,7 @@ const SubscribedScreen = () => {
     const navigation = useNavigation()
     const {params} = useRoute()
     const {loggedInProfile,artistSelected} = params;
-    console.log(loggedInProfile,artistSelected)
+  
 
     return (
         <View style={[tw("h-full bg-green-500 pt-2"),{opacity:0.89}]}>
@@ -31,7 +31,11 @@ const SubscribedScreen = () => {
             <TouchableOpacity style={tw("bg-white m-5 px-10 py-8 rounded-full mt-20 items-center")} 
                 onPress={()=>{
                     navigation.goBack()
-                    navigation.navigate("ArtistContents")
+                    navigation.navigate("ArtistContents",{
+                        artistName:artistSelected.displayName,
+                        artistPhoto:artistSelected.photoURL,
+                        
+                    })
                 }}>
                 <Text>See the content now!</Text>
             </TouchableOpacity>

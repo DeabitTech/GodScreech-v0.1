@@ -24,7 +24,7 @@ const ChatList = () => {
                 )
             )
     },[user])
-
+    console.log(subscriChats)
    
     return subscriChats.length > 0 ? 
         (

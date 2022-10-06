@@ -14,7 +14,7 @@ const ClipDetailComponent = ({clip}) => {
     })
 
     const updatePlaybackCallback = async (status) => {
-        console.log("lo status ", status)
+     
         if(status.isLoaded){
             setPlaybackInstanceInfo(_oldPlaybackInstanceInfo => ({
                 ..._oldPlaybackInstanceInfo,
@@ -55,13 +55,14 @@ const ClipDetailComponent = ({clip}) => {
 
 
   return (
-    <View style={[tw("h-4/7 justify-between overflow-hidden  bg-white mx-8 my-8 rounded-lg"),styles.cardShadow]}>
+    <View style={[tw("justify-between overflow-hidden  bg-white mx-8 my-8 rounded-lg"),styles.cardShadow]}>
         {clip &&
             <Video 
             ref={playbackInstance}
             source={{uri:clip}} 
             onPlaybackStatusUpdate={updatePlaybackCallback}
             shouldPlay={false}
+            resizeMode="cover"
             style={tw("w-full h-full rounded-xl")}/>
         }
 

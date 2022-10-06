@@ -4,7 +4,7 @@ import tw from 'tailwind-rn'
 import { AntDesign } from '@expo/vector-icons'; 
 import { MaterialIcons } from '@expo/vector-icons';
 import { Feather } from '@expo/vector-icons';
-const ProfileMenu = ({goToUploadClipScreen,goToYourWallet}) => {
+const ProfileMenu = ({goToYourPage,goToUploadClipScreen,goToYourWallet}) => {
     return (
         <View>
             <View style={tw("flex-col justify-between py-3 px-5 bg-white mx-3 my-1 rounded-lg")}>
@@ -14,7 +14,7 @@ const ProfileMenu = ({goToUploadClipScreen,goToYourWallet}) => {
                     Subscribers
                 </Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 h-20 items-center")} >
+                <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 h-20 items-center")}  onPress={goToYourPage}>
                 <MaterialIcons name="video-collection" size={24} color="black" />
                 <Text style={[tw("text-xl ml-3"),{fontFamily:'Nunito_600SemiBold'}]}>
                     La tua pagina

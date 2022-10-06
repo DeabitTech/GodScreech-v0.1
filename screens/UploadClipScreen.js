@@ -58,7 +58,7 @@ const UploadClipScreen = () => {
     
 
     const recordVideo = async () => {
-        console.log("qui c'è ")
+      
         if(cameraRef){
             try{
                 const options = {maxDuration:180,quality:Camera.Constants.VideoQuality['720']}

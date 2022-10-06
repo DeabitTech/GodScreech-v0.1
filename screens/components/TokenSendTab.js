@@ -16,7 +16,7 @@ const TokenSendTab = () => {
     
     const getBalance = async () => { let balanceToken = await getTokenBalance(wallet); setTokenBalance(balanceToken)} 
     const sendAssetNative = async () => {
-        console.log(typeAsset)
+     
         let tx
         tx = await sendAsset(wallet,addressTo,amountSend,"GOS");
         setTransaction(tx)

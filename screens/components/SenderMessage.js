@@ -6,7 +6,12 @@ const SenderMessage = ({msg}) => {
         <View
             style={[tw("bg-yellow-300 rounded-lg rounded-tr-none px-5 py-3 mx-3 my-2"),{alignSelf:"flex-start",marginLeft:"auto"}]}
         >
-            <Text style={tw("text-white")}>{msg?.message}</Text>
+            {msg.type && msg.type.includes('media')
+                ?
+                <Image source={{uri:msg.message}} style={tw("w-30 h-45")}/>
+                :
+                <Text style={tw("text-white")}>{msg.message}</Text>
+            }
         </View>
     )
 }

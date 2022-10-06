@@ -10,7 +10,7 @@ export const useSaveClip = () => {
     const {user} = useAuth()
     const uid = uidClip()
     const saveClip = (description,price,video,preview) => {
-        console.log(description,price,video)
+    
         let allSavePromises = Promise.all([
             saveMediaToStorage(video,`clips/${user.uid}/${uid}/clip`),
             saveMediaToStorage(preview,`clips/${user.uid}/${uid}/preview`)
@@ -27,11 +27,15 @@ export const useSaveClip = () => {
                     preview:media[1],
                     timestamp:serverTimestamp()
                 })
+            
     
             })
             
             .catch(
-                (e)=>{return false})
+                (e)=>{
+                    console.log("cath saveClip: ", e)    
+                    return false
+                })
     
         return true
 

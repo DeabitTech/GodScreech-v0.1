@@ -18,7 +18,7 @@ const NativeSendTab = () => {
     const sendAssetNative = async () => {
         let tx
         tx = await sendAsset(wallet,addressTo,amountSend,"ETH"); 
-        console.log(tx)
+    
         setTransaction(tx)
     }
     

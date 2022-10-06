@@ -2,14 +2,15 @@ import { View,FlatList, Image, TouchableOpacity, ScrollView} from 'react-native'
 import React,{useRef,useState} from 'react'
 import tw from 'tailwind-rn'
 import BottomSheet, {BottomSheetView} from '@gorhom/bottom-sheet'
-import {Video} from 'expo-av'
+
 import ClipDetailComponent from './ClipDetailComponent'
+import ReusableBottomSheet from './ReusableBottomSheet'
 
 const ArtistClips = ({clips}) => {
   const sheetRef = useRef(null)
   const [isOpen,setIsOpen] = useState(false)
   const [clipSelected,setClipSelected] = useState({})
-  const snapPoints = ["95%"]
+  const snapPoints = ["75%","100%"]
 
   
 
@@ -39,17 +40,16 @@ const ArtistClips = ({clips}) => {
               renderItem={renderItem}
               keyExtractor={item=>item.id}
               />
-      <BottomSheet 
-          ref={sheetRef}
+      <ReusableBottomSheet 
+          sheetRef={sheetRef}
           snapPoints={snapPoints}
-          enablePanDownToClose={true}
-          onClose={()=> setIsOpen(!isOpen)}
-          
+          isOpen={isOpen}
+          setIsOpen={setIsOpen}   
       >
-        <BottomSheetView>
+       
           <ClipDetailComponent clip={clipSelected?.video}/>
-        </BottomSheetView>
-      </BottomSheet>
+       
+      </ReusableBottomSheet>
         
     </View>
     </>  

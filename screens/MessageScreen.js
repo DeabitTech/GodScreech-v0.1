@@ -53,21 +53,20 @@ const MessageScreen = () => {
     const sendMediaMessage = () => {
         addDoc(collection(db,"subscriptions",subscribedDetails.id,"messages"),{
             timestamp:serverTimestamp(),
-            type:'media',
+            type:String(imageSelected).includes(".mp4") ? 'video' : 'img',
             userId:user.uid,
             displayName:user.displayName,
             photoURL: subscribedDetails.users[user.uid].photoURL,
             message:imageSelected,
         })
+        sheetRef.current?.snapToIndex(-1);
+        setIsOpen(false);
     }
 
     const pickFromGallery = async () => {
        
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes:ImagePicker.MediaTypeOptions.All,
-            
-            aspect:[16,9],
-            quality: 5
         })
         console.log('ma stu result ', result)
         if(!result.cancelled){

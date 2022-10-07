@@ -3,6 +3,7 @@ import { View, Text,Image } from 'react-native'
 import { Video } from 'expo-av'
 import tw from 'tailwind-rn'
 const ReceiverMessage = ({msg}) => {
+    //console.log('vediamo ', msg.message, msg.type);
     return (
         <View
         style={[tw("bg-green-500 rounded-lg rounded-tl-none px-5 py-3 mx-3 my-2 ml-14"),{alignSelf:"flex-start"}]}

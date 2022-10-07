@@ -28,27 +28,30 @@ const HomeScreen = () => {
     const {wallet} = useWallet()
     const {height} = useCorrectHeight()
     const swipeRef = useRef(null)
-
+  console.log(user)
     useLayoutEffect(()=>{
-      onSnapshot(doc(db,"users",user.uid),snapshotUser=>{
-        if(snapshotUser.exists() && !wallet){
-          navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:false,wallet:wallet})
-          return;
-        }
-        else if(!snapshotUser.exists()){
-          onSnapshot(doc(db,"artist",user.uid),snapshotArtist=>{
-            setIsArtist(!isArtist)
-            if(!snapshotArtist.exists()){
-              
-              navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:snapshotArtist.exists(),wallet:wallet})
-            }
-            else if(snapshotArtist.exists() && !wallet){
-           
-              navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:snapshotArtist.exists(),wallet:wallet})
-            }
-          })
-        }
-      })
+     
+        onSnapshot(doc(db,"users",user.uid),snapshotUser=>{
+          if(snapshotUser.exists() && !wallet){
+            navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:false,wallet:wallet})
+            return;
+          }
+          else if(!snapshotUser.exists()){
+            onSnapshot(doc(db,"artist",user.uid),snapshotArtist=>{
+              setIsArtist(!isArtist)
+              if(!snapshotArtist.exists()){
+                
+                navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:snapshotArtist.exists(),wallet:wallet})
+              }
+              else if(snapshotArtist.exists() && !wallet){
+             
+                navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:snapshotArtist.exists(),wallet:wallet})
+              }
+            })
+          }
+        })
+
+      
     },[])
     
     useEffect(()=>{

@@ -1,6 +1,7 @@
 import React, { createContext,useContext,useEffect,useMemo,useState} from 'react';
-import { View, Text } from 'react-native';
+
 import * as Google from 'expo-google-app-auth';
+
 import {GoogleAuthProvider, onAuthStateChanged, signInWithCredential, signOut} from '@firebase/auth'
 import {auth} from '../firebase'
 import { useWallet } from './useWallet';
@@ -12,7 +13,7 @@ const AuthContext = createContext({
 
 const config = {
     
-    //androidClientId:"374895391001-mrrn9tralrgl7u3q4128c9erle3hdq7s.apps.googleusercontent.com",
+    //androidClientId:"374895391001-mrrn9tralrgl7u3q4128c9erle3hdq7s.apps.googleusercontent.com", 
     androidStandaloneAppClientId:"374895391001-l5mh0hviqoa7bmrsimn1eek7p2vvg52c.apps.googleusercontent.com",
     scopes: ["profile","email"],
     permissions: ["public_profile","email","gender","location"],
@@ -21,10 +22,10 @@ const config = {
 export const AuthProvider = ({children}) => {
     const {getWallet} = useWallet()
     const [error,setError] = useState(null)
-    const [user,setUser] = useState(null)
+    const [user,setUser] = useState({uid:"0QTKDsvy2CQziWotlFEg74vwv5B2",age:25,artistType:"ASMR",displayName:"Matteo Curatolo",photoURL:"https://www.hotblockradio.it/wp-content/uploads/2021/11/La-foto-profilo-di-Lil-Baby-vale-150mila-dollari-1024x1017.jpg"})
     const [loadingInitial,setLoadingInitial] = useState(true)
     const [loading,setLoading] = useState(false)
-
+ 
     useEffect(()=>{
         getWallet()
         onAuthStateChanged(auth, (usr)=>{
@@ -33,7 +34,7 @@ export const AuthProvider = ({children}) => {
                 setUser(usr)
             }
             else{
-                setUser(null)
+                //setUser(null)
             }
             setLoadingInitial(false)
         })

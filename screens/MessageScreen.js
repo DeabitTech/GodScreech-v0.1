@@ -13,9 +13,12 @@ import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp } from 
 import { db } from '../firebase';
 import { AntDesign } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
+import { saveMediaToStorage } from '../lib/storageHelpers';
+import { uidClip } from '../lib/generateIdClip';
 
 
 const MessageScreen = () => {
+    
     const {height,behavior} = useCorrectHeight()
     const {user} = useAuth()
     const {params} = useRoute()
@@ -29,13 +32,14 @@ const MessageScreen = () => {
     let imgSel;
 
     useEffect(()=>{
-        onSnapshot(query(collection(db,"subscriptions",subscribedDetails.id,"messages"),
+        let subscription = onSnapshot(query(collection(db,"subscriptions",subscribedDetails.id,"messages"),
         orderBy("timestamp","desc")),
         snapshot=> setMessages(snapshot.docs.map(doc=>({
             id:doc.id,
             ...doc.data(),
         })))
         )
+        return subscription;
     },[subscribedDetails,db])
     
     const sendMessage = () => {
@@ -51,15 +55,18 @@ const MessageScreen = () => {
       
     }
     const sendMediaMessage = () => {
-        addDoc(collection(db,"subscriptions",subscribedDetails.id,"messages"),{
-            timestamp:serverTimestamp(),
-            type:String(imageSelected).includes(".mp4") ? 'video' : 'img',
-            userId:user.uid,
-            displayName:user.displayName,
-            photoURL: subscribedDetails.users[user.uid].photoURL,
-            message:imageSelected,
-        })
-        sheetRef.current?.snapToIndex(-1);
+        let promiseMediaStored = Promise.resolve(saveMediaToStorage(imageSelected,`messages/${subscribedDetails.id}/${user.uid}/${uidClip()}`))
+        promiseMediaStored.then((media)=>{
+            addDoc(collection(db,"subscriptions",subscribedDetails.id,"messages"),{
+                timestamp:serverTimestamp(),
+                type:String(imageSelected).includes(".mp4") ? 'video' : 'img',
+                userId:user.uid,
+                displayName:user.displayName,
+                photoURL: subscribedDetails.users[user.uid].photoURL,
+                message:media,
+            })
+        });   
+        sheetRef.current?.close();
         setIsOpen(false);
     }
 
@@ -68,12 +75,12 @@ const MessageScreen = () => {
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes:ImagePicker.MediaTypeOptions.All,
         })
-        console.log('ma stu result ', result)
+       
         if(!result.cancelled){
             console.log(result.uri)
             imgSel = result.uri
             setImageSelected(result.uri);
-            sheetRef.current?.snapToIndex(0);
+            sheetRef.current?.snapToIndex(1);
         }
     }
     

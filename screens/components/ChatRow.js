@@ -39,7 +39,7 @@ const ChatRow = ({subscribedDetails}) => {
                 <Text style={[tw("text-lg font-semibold"),{fontFamily:'Nunito_600SemiBold'}]}>
                     {subscribedUserInfo?.displayName}
                 </Text>
-                <Text style={[tw("text-lg"),{fontFamily:'Nunito_600SemiBold'}]}>{(lastMessage.includes(".mp4")||lastMessage.includes(".jpg"))?'media':lastMessage}</Text>
+                <Text style={[tw("text-lg"),{fontFamily:'Nunito_600SemiBold'}]}>{lastMessage.includes("http")?'media':lastMessage}</Text>
             </View>
         </TouchableOpacity>
     )

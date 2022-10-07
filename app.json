@@ -5,7 +5,9 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "plugins": ["@config-plugins/react-native-google-cast"],
+    "plugins": [
+      "@config-plugins/react-native-google-cast"
+    ],
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -30,6 +32,11 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "797da187-9cba-417b-a60e-cf899017b5f3"
+      }
     }
   }
 }

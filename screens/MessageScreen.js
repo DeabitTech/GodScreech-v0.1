@@ -1,0 +1,157 @@
+import React, { useEffect, useState,useRef } from 'react'
+import { SafeAreaView, View, Text, TextInput, Button,KeyboardAvoidingView, Keyboard,TouchableWithoutFeedback, FlatList,TouchableOpacity, Image } from 'react-native'
+import { useRoute } from '@react-navigation/core'
+import tw from 'tailwind-rn'
+import { useAuth } from '../hooks/useAuth';
+import { useCorrectHeight } from '../hooks/useCorrectHeader';
+import getSubscribedUserInfo from '../lib/getSubscribedUserInfo';
+import HeaderChat from './components/HeaderChat';
+import SenderMessage from './components/SenderMessage';
+import ReceiverMessage from './components/ReceiverMessage';
+import ReusableBottomSheet from './components/ReusableBottomSheet';
+import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp } from 'firebase/firestore';
+import { db } from '../firebase';
+import { AntDesign } from '@expo/vector-icons';
+import * as ImagePicker from 'expo-image-picker';
+import { saveMediaToStorage } from '../lib/storageHelpers';
+import { uidClip } from '../lib/generateIdClip';
+
+
+const MessageScreen = () => {
+    
+    const {height,behavior} = useCorrectHeight()
+    const {user} = useAuth()
+    const {params} = useRoute()
+    const {subscribedDetails} = params;
+    const [input,setInput] = useState("")
+    const [messages,setMessages] = useState([])
+    const [imageSelected,setImageSelected] = useState(null);
+    const sheetRef = useRef(null)
+    const [isOpen,setIsOpen] = useState(false)
+    const snapPoints = ["75%","90%"]
+    let imgSel;
+
+    useEffect(()=>{
+        let subscription = onSnapshot(query(collection(db,"subscriptions",subscribedDetails.id,"messages"),
+        orderBy("timestamp","desc")),
+        snapshot=> setMessages(snapshot.docs.map(doc=>({
+            id:doc.id,
+            ...doc.data(),
+        })))
+        )
+        return subscription;
+    },[subscribedDetails,db])
+    
+    const sendMessage = () => {
+        addDoc(collection(db,"subscriptions",subscribedDetails.id,"messages"),{
+            timestamp:serverTimestamp(),
+            type:'text',
+            userId:user.uid,
+            displayName:user.displayName,
+            photoURL: subscribedDetails.users[user.uid].photoURL,
+            message:input,
+        })
+        setInput("")
+      
+    }
+    const sendMediaMessage = () => {
+        let promiseMediaStored = Promise.resolve(saveMediaToStorage(imageSelected,`messages/${subscribedDetails.id}/${user.uid}/${uidClip()}`))
+        promiseMediaStored.then((media)=>{
+            addDoc(collection(db,"subscriptions",subscribedDetails.id,"messages"),{
+                timestamp:serverTimestamp(),
+                type:String(imageSelected).includes(".mp4") ? 'video' : 'img',
+                userId:user.uid,
+                displayName:user.displayName,
+                photoURL: subscribedDetails.users[user.uid].photoURL,
+                message:media,
+            })
+        });   
+        sheetRef.current?.close();
+        setIsOpen(false);
+    }
+
+    const pickFromGallery = async () => {
+       
+        let result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes:ImagePicker.MediaTypeOptions.All,
+        })
+       
+        if(!result.cancelled){
+            console.log(result.uri)
+            imgSel = result.uri
+            setImageSelected(result.uri);
+            sheetRef.current?.snapToIndex(1);
+        }
+    }
+    
+    return (
+        <SafeAreaView style={[tw("flex-1"),{paddingTop:height}]}>
+            <HeaderChat title={getSubscribedUserInfo(subscribedDetails.users,user.uid).displayName} callEnabled/>
+            <KeyboardAvoidingView
+                behavior={behavior}
+                style={tw("flex-1")}
+                keyboardVerticalOffset={10}
+            >
+                <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+                    <FlatList
+                        data={messages}
+                        inverted={-1}
+                        style={tw("pl-4")}
+                        keyExtractor={item=>item.id}
+                        renderItem={
+                            ({item:message})=>
+                            message.userId === user.uid ? 
+                            (
+                                <SenderMessage key={message.id} msg={message}/>
+                            ):
+                            (
+                                <ReceiverMessage key={message.id} msg={message}/>
+                            )
+
+                        }   
+                    />
+                </TouchableWithoutFeedback>
+            <View 
+                style={tw("flex-row justify-between items-center border-t border-gray-200 px-5 py-2")}
+            >   
+                <TouchableOpacity style={tw("mx-1")} onPress={pickFromGallery} >
+                    <AntDesign name="pluscircle" size={28} color="#48bb78" />
+                </TouchableOpacity>
+                <TextInput
+                    style={tw("h-10 text-lg")}
+                    placeholder="Send Message..."
+                    onChangeText={setInput}
+                    onSubmitEditing={sendMessage}
+                    value={input}
+
+                />
+                <Button onPress={sendMessage} title='Send' color="#48bb78"/>
+            </View>
+            </KeyboardAvoidingView>
+            <ReusableBottomSheet
+                    sheetRef={sheetRef}
+                    snapPoints={snapPoints}
+                    isOpen={isOpen}
+                    setIsOpen={setIsOpen}   
+            >
+                <View style={tw("justify-center px-4 w-full")}>
+                   
+                    <View style={tw("mt-10 h-5/6 overflow-hidden  bg-indigo-500 mx-2  rounded-lg")}>
+                        <Image style={tw("flex-1 h-full")} source={{uri:imageSelected}}/>
+                    </View>
+                   
+                    
+                    
+                    <TouchableOpacity style={tw("w-full p-3 rounded-xl bg-green-400 items-center mt-5")} onPress={sendMediaMessage}>
+                        <Text style={tw("text-center text-white text-xl")}>
+                            Send Picture
+                        </Text>
+                    </TouchableOpacity>
+                </View>
+
+            </ReusableBottomSheet>
+        </SafeAreaView>
+    )
+}
+
+export default MessageScreen

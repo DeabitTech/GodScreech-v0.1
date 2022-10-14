@@ -89,6 +89,7 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
                     playbackInstanceInfo={playbackInstanceInfo}
                     setPlaybackInstanceInfo={setPlaybackInstanceInfo}
                     togglePlay={togglePlay}
+                    isHome={true}
                 />                    
             </View>
             <View style={tw("absolute w-full bottom-4 flex-row justify-evenly ")}>

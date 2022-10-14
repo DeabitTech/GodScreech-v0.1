@@ -1,14 +1,16 @@
 import React from 'react';
-import { View, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, ActivityIndicator ,Text} from 'react-native';
 import FontAwesome from "react-native-vector-icons/FontAwesome";
 import MaterialIcons from "react-native-vector-icons/MaterialIcons";
+import { Entypo } from '@expo/vector-icons';
 
 const ClipControls = ({
     state,
     togglePlay,
     playbackInstanceInfo,
     setPlaybackInstanceInfo,
-    playbackInstance
+    playbackInstance,
+    isHome
     }) => {
 
     function renderIcon() {
@@ -27,6 +29,9 @@ const ClipControls = ({
             <View tint="dark" intensity={42} style={styles.innerContainer}>
                 <TouchableOpacity style={styles.iconWrapper} onPress={state === 'Buffering' ? null : togglePlay}>
                     {renderIcon()}
+                </TouchableOpacity>
+                <TouchableOpacity style={isHome ? styles.fullScreenHome : styles.fullScreenDetail} onPress={()=>playbackInstance.presentFullscreenPlayer()}>
+                    <Entypo name="resize-full-screen" size={28} color="white"/>
                 </TouchableOpacity>
                
               
@@ -63,5 +68,27 @@ const styles = StyleSheet.create({
     flex: 1,
     marginHorizontal: 20
     },
+    fullScreenHome:{
+        backgroundColor:'rgba(0, 0, 0, 0.4)',
+        borderRadius:50,
+        height:50,
+        width:50,
+        justifyContent:'center',
+        alignItems:'center',
+        position:'relative',
+        left:80,
+        bottom:240
+    },
+    fullScreenDetail:{
+        backgroundColor:'rgba(0, 0, 0, 0.4)',
+        borderRadius:50,
+        height:50,
+        width:50,
+        justifyContent:'center',
+        alignItems:'center',
+        position:'relative',
+        left:60,
+        bottom:195
+    }
     });
     

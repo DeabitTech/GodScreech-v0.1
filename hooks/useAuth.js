@@ -20,9 +20,10 @@ const config = {
 }
 
 export const AuthProvider = ({children}) => {
+    //{uid:"0QTKDsvy2CQziWotlFEg74vwv5B2",age:25,artistType:"ASMR",displayName:"Matteo Curatolo",photoURL:"https://www.hotblockradio.it/wp-content/uploads/2021/11/La-foto-profilo-di-Lil-Baby-vale-150mila-dollari-1024x1017.jpg"}
     const {getWallet} = useWallet()
     const [error,setError] = useState(null)
-    const [user,setUser] = useState({uid:"0QTKDsvy2CQziWotlFEg74vwv5B2",age:25,artistType:"ASMR",displayName:"Matteo Curatolo",photoURL:"https://www.hotblockradio.it/wp-content/uploads/2021/11/La-foto-profilo-di-Lil-Baby-vale-150mila-dollari-1024x1017.jpg"})
+    const [user,setUser] = useState()
     const [loadingInitial,setLoadingInitial] = useState(true)
     const [loading,setLoading] = useState(false)
  
@@ -34,7 +35,7 @@ export const AuthProvider = ({children}) => {
                 setUser(usr)
             }
             else{
-                //setUser(null)
+                setUser(null)
             }
             setLoadingInitial(false)
         })

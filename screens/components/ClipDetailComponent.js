@@ -3,27 +3,15 @@ import React,{useRef,useState} from 'react'
 import {Video} from 'expo-av'
 import tw from 'tailwind-rn'
 import ClipControls from './ClipControls'
-import { CastButton, useRemoteMediaClient } from 'react-native-google-cast'
+
 const ClipDetailComponent = ({clip}) => {
-    const client = useRemoteMediaClient();
     const playbackInstance = useRef(null)
     const [playbackInstanceInfo,setPlaybackInstanceInfo] = useState({
         position: 0,
         duration: 0,
         state: 'Buffering'
     })
-    if (client) {
-        // Send the media to your Cast device as soon as we connect to a device
-        // (though you'll probably want to call this later once user clicks on a video or something)
-        client.loadMedia({
-          mediaInfo: {
-            contentUrl:
-             clip,
-            contentType: 'video/mp4',
-          },
-        })
-      }
-
+   
     const updatePlaybackCallback = async (status) => {
      
         if(status.isLoaded){
@@ -84,9 +72,10 @@ const ClipDetailComponent = ({clip}) => {
                     playbackInstanceInfo={playbackInstanceInfo}
                     setPlaybackInstanceInfo={setPlaybackInstanceInfo}
                     togglePlay={togglePlay}
+                    isHome={false}
                 />                    
         </View>
-        <CastButton  />
+     
       
     </View>
   )

@@ -174,7 +174,7 @@ const HomeScreen = () => {
                   <HomeClip key={card?.id} allContents={contents} video={card?.video} authorId={card?.authorId} authorName={card?.authorName} authorPhoto={card?.authorPhoto} style={styles.cardShadow} swipeRef={swipeRef}/>
                     
                 ):(
-                  <View style={[tw("relative bg-white h-full rounded-xl"),styles.cardShadow]}>
+                  <View style={[tw("relative bg-white h-full"),styles.cardShadow]}>
                     <Image
                       style={tw(" flex-1 w-full h-full self-center my-8")}
                       source={{uri:"https://links.papareact.com/6gb"}}
@@ -197,6 +197,7 @@ export default HomeScreen
 const styles = StyleSheet.create({
  
   cardShadow:{
+    borderRadius:30,
     shadowColor: "#000",
     shadowOffset:{
       width: 0,

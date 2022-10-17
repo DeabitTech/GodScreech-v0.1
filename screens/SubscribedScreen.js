@@ -7,7 +7,7 @@ const SubscribedScreen = () => {
     const {params} = useRoute()
     const {loggedInProfile,artistSelected} = params;
   
-
+    
     return (
         <View style={[tw("h-full bg-green-500 pt-2"),{opacity:0.89}]}>
             <View style={tw("justify-center px-10 pt-20")}>
@@ -34,10 +34,11 @@ const SubscribedScreen = () => {
                     navigation.navigate("ArtistContents",{
                         artistName:artistSelected.displayName,
                         artistPhoto:artistSelected.photoURL,
+                        artistId:artistSelected.id
                         
                     })
                 }}>
-                <Text>See the content now!</Text>
+                <Text style={tw("text-white text-center mt-1")}>See the content now!</Text>
             </TouchableOpacity>
         </View>
     )

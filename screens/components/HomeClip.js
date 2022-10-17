@@ -67,14 +67,14 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
     
 
   return (
-        <View style={[tw("relative bg-white h-full rounded-xl"),style]}>
+        <View style={[tw("relative bg-white h-full"),style]}>
             <Video 
                 ref={playbackInstance}
                 source={{uri:video}} 
                 onPlaybackStatusUpdate={updatePlaybackCallback}
                 resizeMode="cover"
                 volume={5.0} 
-                style={tw("w-full h-full rounded-xl")}/>
+                style={[tw("w-full h-full"),{borderRadius:30}]}/>
         
             <View style={tw("absolute w-full h-20 rounded-xl px-4 py-3 flex-row")}>
                 <TouchableOpacity onPress={goToArtistContent}>

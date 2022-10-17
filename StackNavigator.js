@@ -11,6 +11,7 @@ import MessageScreen from './screens/MessageScreen';
 import ProfileScreen from './screens/ProfileScreen';
 import UploadClipScreen from './screens/UploadClipScreen';
 import WalletScreen from './screens/WalletScreen';
+import SubscribedListScreen from './screens/SubscribedListScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -36,6 +37,7 @@ const StackNavigator = () => {
             <Stack.Screen name="Profile" component={ProfileScreen}/>
             <Stack.Screen name="UploadClip" component={UploadClipScreen}/>
             <Stack.Screen name="Wallet" component={WalletScreen}/>
+            <Stack.Screen name="SubscribedList" component={SubscribedListScreen}/>
             </Stack.Group>
             <Stack.Group screenOptions={{presentation:"modal"}}>
                 <Stack.Screen name="Register" component={RegisterScreen}/> 

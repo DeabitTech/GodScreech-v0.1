@@ -4,11 +4,11 @@ import tw from 'tailwind-rn'
 import { AntDesign } from '@expo/vector-icons'; 
 import { MaterialIcons } from '@expo/vector-icons';
 import { Feather } from '@expo/vector-icons';
-const ProfileMenu = ({goToYourPage,goToUploadClipScreen,goToYourWallet}) => {
+const ProfileMenu = ({goToYourPage,goToUploadClipScreen,goToYourWallet, goToYourSubscribedList}) => {
     return (
         <View>
             <View style={tw("flex-col justify-between py-3 px-5 bg-white mx-3 my-1 rounded-lg")}>
-                <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 h-20 items-center")}>
+                <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 h-20 items-center")} onPress={goToYourSubscribedList}>
                 <AntDesign name="staro" size={24} color="black" />   
                 <Text style={[tw("text-xl ml-3"),{fontFamily:'Nunito_600SemiBold'}]}>
                     Subscribers

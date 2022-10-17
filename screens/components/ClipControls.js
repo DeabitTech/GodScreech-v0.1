@@ -27,6 +27,7 @@ const ClipControls = ({
     return (
         <View style={styles.container}>
             <View tint="dark" intensity={42} style={styles.innerContainer}>
+                
                 <TouchableOpacity style={styles.iconWrapper} onPress={state === 'Buffering' ? null : togglePlay}>
                     {renderIcon()}
                 </TouchableOpacity>
@@ -57,7 +58,7 @@ const styles = StyleSheet.create({
     height:'100%'
     },
     iconWrapper: {
-    backgroundColor:'rgba(0, 0, 0, 0.4)',
+    backgroundColor:'rgba(0, 0, 0, 0.3)',
     justifyContent:'center',
     alignItems:'center',
     height:80,
@@ -69,7 +70,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 20
     },
     fullScreenHome:{
-        backgroundColor:'rgba(0, 0, 0, 0.4)',
+        backgroundColor:'rgba(0, 0, 0, 0.3)',
         borderRadius:50,
         height:50,
         width:50,
@@ -80,7 +81,7 @@ const styles = StyleSheet.create({
         bottom:240
     },
     fullScreenDetail:{
-        backgroundColor:'rgba(0, 0, 0, 0.4)',
+        backgroundColor:'rgba(0, 0, 0, 0.3)',
         borderRadius:50,
         height:50,
         width:50,

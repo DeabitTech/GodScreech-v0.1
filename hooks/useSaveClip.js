@@ -12,8 +12,8 @@ export const useSaveClip = () => {
     const saveClip = (description,price,video,preview) => {
     
         let allSavePromises = Promise.all([
-            saveMediaToStorage(video,`clips/${user.uid}/${uid}/clip`),
-            saveMediaToStorage(preview,`clips/${user.uid}/${uid}/preview`)
+            saveMediaToStorage(video,`clips/${user.uid}/${uid}/clip`,true),
+            saveMediaToStorage(preview,`clips/${user.uid}/${uid}/preview`,false)
         ])
         allSavePromises
             .then((media)=> {

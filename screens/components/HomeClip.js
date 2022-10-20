@@ -70,7 +70,7 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
         <View style={[tw("relative bg-white h-full"),style]}>
             <Video 
                 ref={playbackInstance}
-                source={{uri:"https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_2MB.mp4"}} 
+                source={{uri:"https://firebasestorage.googleapis.com/v0/b/godscreech-d699f.appspot.com/o/clips%2F0QTKDsvy2CQziWotlFEg74vwv5B2%2Fl8tvlta26rzv9mmio7q%2Fclip?alt=media&token=ff8c1f28-bf75-430e-ba50-b1be8ff7205d"}} 
                 onPlaybackStatusUpdate={updatePlaybackCallback}
                 resizeMode="cover"
                 volume={5.0} 

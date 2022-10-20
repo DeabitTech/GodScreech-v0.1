@@ -12,7 +12,8 @@ const AuthContext = createContext({
 })
 
 const config = {
-    iosClientId:"374895391001-e84me6icrpl7o1rvd71j0997varlr634.apps.googleusercontent.com",
+    iosStandaloneAppClientId:"374895391001-ic26j2l7s483q6p0ars3ca1qsjaus1ig.apps.googleusercontent.com",
+    //iosClientId:"374895391001-e84me6icrpl7o1rvd71j0997varlr634.apps.googleusercontent.com",
     androidClientId:"374895391001-mrrn9tralrgl7u3q4128c9erle3hdq7s.apps.googleusercontent.com", 
     //androidStandaloneAppClientId:"374895391001-l5mh0hviqoa7bmrsimn1eek7p2vvg52c.apps.googleusercontent.com",
     scopes: ["profile","email"],

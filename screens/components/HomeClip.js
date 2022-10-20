@@ -70,7 +70,7 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
         <View style={[tw("relative bg-white h-full"),style]}>
             <Video 
                 ref={playbackInstance}
-                source={{uri:video}} 
+                source={{uri:"https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_2MB.mp4"}} 
                 onPlaybackStatusUpdate={updatePlaybackCallback}
                 resizeMode="cover"
                 volume={5.0} 

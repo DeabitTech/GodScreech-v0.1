@@ -58,7 +58,7 @@ const ClipDetailComponent = ({clip}) => {
         {clip &&
             <Video 
             ref={playbackInstance}
-            source={{uri:clip}} 
+            source={{uri:clip , overrideFileExtensionAndroid:".mp4"}} 
             onPlaybackStatusUpdate={updatePlaybackCallback}
             shouldPlay={false}
             resizeMode="cover"

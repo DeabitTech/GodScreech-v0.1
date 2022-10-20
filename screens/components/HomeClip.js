@@ -71,7 +71,7 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
             <Video 
                 
                 ref={playbackInstance}
-                source={{uri:"https://firebasestorage.googleapis.com/v0/b/godscreech-d699f.appspot.com/o/clips%2F0QTKDsvy2CQziWotlFEg74vwv5B2%2Fl9h224f1cpl22mjx81w%2Fclip?alt=media&token=7ec09c96-6576-4812-b5fb-f032c0cac159", overrideFileExtensionAndroid:".mp4"}}  
+                source={{uri:video, overrideFileExtensionAndroid:".mp4"}}  
                 onPlaybackStatusUpdate={updatePlaybackCallback   }
                 resizeMode="cover"
                 volume={5.0} 

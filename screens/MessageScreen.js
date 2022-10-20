@@ -57,7 +57,7 @@ const MessageScreen = () => {
     const sendMediaMessage = () => {
         console.log("ma qua ci arriva")
         let promiseMediaStored = Promise.resolve(saveMediaToStorage(imageSelected,`messages/${subscribedDetails.id}/${user.uid}/${uidClip()}`, String(imageSelected).includes(".mp4") ? true : false))
-        cons
+        console.log("e qua");
         promiseMediaStored.then((media)=>{
             addDoc(collection(db,"subscriptions",subscribedDetails.id,"messages"),{
                 timestamp:serverTimestamp(),

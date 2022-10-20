@@ -16,7 +16,7 @@ const ReceiverMessage = ({msg}) => {
                 ?
                 <Image source={{uri:msg.message}} style={[tw("w-44 h-52  rounded-lg"),{resizeMode: 'cover'}]}/>
                 :msg.type && msg.type.includes('video') ?
-                <Video source={{uri:msg.message}}
+                <Video source={{uri:msg.message , overrideFileExtensionAndroid:".mp4"}}
                     resizeMode="cover"
                     useNativeControls={true}
                     volume={5.0} 

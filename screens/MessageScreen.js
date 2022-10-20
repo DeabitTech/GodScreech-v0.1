@@ -65,7 +65,7 @@ const MessageScreen = () => {
                 photoURL: subscribedDetails.users[user.uid].photoURL,
                 message:media,
             })
-        });   
+        }).catch((e)=>console.log('error ', e));   
         sheetRef.current?.close();
         setIsOpen(false);
     }

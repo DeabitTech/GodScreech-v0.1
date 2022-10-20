@@ -55,7 +55,7 @@ const MessageScreen = () => {
       
     }
     const sendMediaMessage = () => {
-        console.log("ma qua ci arriva")
+        console.log("ma qua ci arriva", imageSelected, subscribedDetails.id, user.uid, uidClip())
         let promiseMediaStored = Promise.resolve(saveMediaToStorage(imageSelected,`messages/${subscribedDetails.id}/${user.uid}/${uidClip()}`, String(imageSelected).includes(".mp4") ? true : false))
         console.log("e qua");
         promiseMediaStored.then((media)=>{

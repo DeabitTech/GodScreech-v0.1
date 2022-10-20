@@ -55,6 +55,7 @@ const MessageScreen = () => {
       
     }
     const sendMediaMessage = () => {
+        console.log("ma qua ci arriva")
         let promiseMediaStored = Promise.resolve(saveMediaToStorage(imageSelected,`messages/${subscribedDetails.id}/${user.uid}/${uidClip()}`))
         promiseMediaStored.then((media)=>{
             addDoc(collection(db,"subscriptions",subscribedDetails.id,"messages"),{
@@ -66,6 +67,7 @@ const MessageScreen = () => {
                 message:media,
             })
         }).catch((e)=>console.log('error ', e));   
+        console.log("e qua invece")
         sheetRef.current?.close();
         setIsOpen(false);
     }

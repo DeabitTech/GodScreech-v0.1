@@ -69,9 +69,9 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
   return (
         <View style={[tw("relative bg-white h-full"),style]}>
             <Video 
-                overrideFileExtensionAndroid
+                
                 ref={playbackInstance}
-                source={{uri:"https://firebasestorage.googleapis.com/v0/b/godscreech-d699f.appspot.com/o/clips%2F0QTKDsvy2CQziWotlFEg74vwv5B2%2Fl8tvlta26rzv9mmio7q%2Fclip?alt=media&token=ff8c1f28-bf75-430e-ba50-b1be8ff7205d.mp4"}}  
+                source={{uri:"https://firebasestorage.googleapis.com/v0/b/godscreech-d699f.appspot.com/o/clips%2F0QTKDsvy2CQziWotlFEg74vwv5B2%2Fl9h224f1cpl22mjx81w%2Fclip?alt=media&token=7ec09c96-6576-4812-b5fb-f032c0cac159", overrideFileExtensionAndroid:".mp4"}}  
                 onPlaybackStatusUpdate={updatePlaybackCallback   }
                 resizeMode="cover"
                 volume={5.0} 

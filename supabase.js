@@ -9,7 +9,7 @@ const supaKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
 export const supabase = createClient(supaUrl, supaKey, {
     auth: {
       storage: SecureStore,
-      autoRefreshToken: true,
+      autoRefreshToken: true, 
       persistSession: true,
       detectSessionInUrl: false,
     },

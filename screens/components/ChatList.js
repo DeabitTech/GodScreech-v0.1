@@ -5,24 +5,27 @@ import ChatRow from './ChatRow'
 import tw from 'tailwind-rn'
 import { db } from '../../firebase'
 import { useAuth } from '../../hooks/useAuth'
+import useDataStorage from '../../hooks/useDataStorage'
 
 const ChatList = () => {
     const {user} = useAuth()
-    const [subscriChats,setSubscriChats] = useState([])
-
+   
+    const {fetchSubscribersChats,subscriChats} = useDataStorage()
     useEffect(()=>{
-        onSnapshot(query(
-            collection(db,"subscriptions"),
-            where("usersInSubscription","array-contains",user.uid) 
-            ), 
-            (snapshot)=>
-                setSubscriChats(
-                    snapshot.docs.map((doc)=>({
-                        id:doc.id,
-                        ...doc.data()
-                    }))
-                )
-            )
+        // onSnapshot(query(
+        //     collection(db,"subscriptions"),
+        //     where("usersInSubscription","array-contains",user.uid) 
+        //     ), 
+        //     (snapshot)=>
+        //         setSubscriChats(
+        //             snapshot.docs.map((doc)=>({
+        //                 id:doc.id,
+        //                 ...doc.data()
+        //             }))
+        //         )
+        //     )
+        let chats = fetchSubscribersChats(user.id);
+        return chats;
     },[user])
     console.log(subscriChats)
    

@@ -4,29 +4,51 @@ import { useAuth } from './useAuth';
 import { uidClip } from '../lib/generateIdClip';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db } from '../firebase';
+import { supabase } from '../supabase';
+import useDataStorage from './useDataStorage';
+
 
 
 export const useSaveClip = () => {
+    const {addNewContent} = useDataStorage()
     const {user} = useAuth()
     const uid = uidClip()
-    const saveClip = (description,price,video,preview) => {
-    
+    const saveClip = (description,price,videoPath,previewPath) => {
+        const videoForm = {
+            uri: videoPath,
+            type: "video/mp4",
+            name: uid
+        }
+        const video = new FormData();
+        video.append('video', videoForm);
+        const previewForm = {
+            uri: previewPath,
+            type: "image/jpg",
+            name: uid
+        }
+        const preview = new FormData();
+        preview.append('image', previewForm);
+
         let allSavePromises = Promise.all([
-            saveMediaToStorage(video,`clips/${user.uid}/${uid}/clip`,true),
-            saveMediaToStorage(preview,`clips/${user.uid}/${uid}/preview`,false)
+            saveMediaToStorage(video,`${user.id}/${uid}/clip`,true),
+            saveMediaToStorage(preview,`${user.id}/${uid}/preview`,false)
         ])
         allSavePromises
             .then((media)=> {
-                setDoc(doc(db,'contents',uid),{
-                    authorId:user.uid,
-                    authorName:user.displayName,
-                    authorPhoto:user.photoURL,
-                    description,
-                    price,
-                    video:media[0],
-                    preview:media[1],
-                    timestamp:serverTimestamp()
-                })
+                
+               addNewContent(
+                uid,
+                new Date(),
+                user.id,
+                user.displayName,
+                user.photoURL,
+                description,
+                price,
+                media[1],
+                media[0]
+               );
+
+               return true;
             
     
             })
@@ -36,11 +58,27 @@ export const useSaveClip = () => {
                     console.log("cath saveClip: ", e)    
                     return false
                 })
-    
-        return true
+        
+        
 
     } 
 
-    return {saveClip};    
+    const saveClipSupa = async (descriptionClip,priceClip,sourceVideoSelected,preview) => {
+        console.log(sourceVideoSelected)
+        
+        
+        const video = {
+            uri: sourceVideoSelected,
+            type: "video/mp4",
+            name: uid
+        }
+        const formData = new FormData();
+        formData.append('video', video);
+        let allSavePromises =Promise.all([saveMediaToStorage(formData, `${user.id}/${uid}/clip`),])
+       allSavePromises.then((boo)=>console.log('non sooo ', boo))
+        return true
+    }
+
+    return {saveClip,saveClipSupa};    
 
 }

@@ -2,7 +2,7 @@ import React from 'react'
 import { View, Text,TouchableOpacity } from 'react-native'
 import tw from 'tailwind-rn'
 
-const SubscriptionModule = ({amount,amountFee,totalAmount,setIsVisible,isVisible,setPayed,buyClip}) => {
+const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyClip}) => {
     
     return (
         <View style={tw("mt-3")}>
@@ -25,10 +25,10 @@ const SubscriptionModule = ({amount,amountFee,totalAmount,setIsVisible,isVisible
             </View>
             </View>
                 <View style={tw("flex-row justify-between")}>
-                    <TouchableOpacity style={tw("w-32 p-3 rounded-xl bg-green-400 items-center mt-5")} onPress={()=>{buyClip(); setIsVisible(!isVisible)}}>
+                    <TouchableOpacity style={tw("w-32 p-3 rounded-xl bg-green-400 items-center mt-5")} onPress={()=>{buyClip(); sheetRef.current?.close()}}>
                         <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>Subscribe</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={()=>setIsVisible(!isVisible)} style={tw("w-32 p-3 bg-yellow-300 rounded-xl items-center mt-5")}>
+                    <TouchableOpacity onPress={()=>sheetRef.current?.close()} style={tw("w-32 p-3 bg-yellow-300 rounded-xl items-center mt-5")}>
                         <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>Cancel</Text>
                     </TouchableOpacity>
                 </View>

@@ -33,7 +33,7 @@ const UploadClipScreen = () => {
     const [descriptionClip,setDescriptionClip] = useState("")
     const [preview,setPreview] = useState("")
     const [priceClip,setPriceClip] = useState(0)
-    const {saveClip} = useSaveClip()
+    const {saveClip,saveClipSupa} = useSaveClip()
 
     const setPermissions = async() =>{
         const cameraStatus = await Camera.requestCameraPermissionsAsync()
@@ -93,6 +93,7 @@ const UploadClipScreen = () => {
             quality: 5
         })
         if(!result.cancelled){
+            console.log('vediamo  ', result)
             setSourceVideoSelected(result?.uri) 
             await generatePreview(result?.uri)
             enableCamera ?? setEnableCamera(!enableCamera)
@@ -118,12 +119,10 @@ const UploadClipScreen = () => {
         }
     }
     
-    const save = (e) => {
+    const save = async (e) => {
         e.preventDefault()
-        let isSaved = saveClip(descriptionClip,priceClip,sourceVideoSelected,preview);
-        console.log("arriva o no ", isSaved)
+        await saveClip(descriptionClip,priceClip,sourceVideoSelected,preview);
         setEnablePreview(!enablePreview)
-        isSaved ? alert("Upload succesfull!") : alert("Upload unsuccessfull :/")
     }
 
     const isFocused = useIsFocused()
@@ -135,7 +134,7 @@ const UploadClipScreen = () => {
         {!hasCameraPerimissions || !hasAudioPerimissions || !hasGalleryPerimissions ?
             
             <>
-            <SafeAreaView style={[tw("flex-1 items-center "),{paddingTop:height}]}>
+            <SafeAreaView style={[tw("flex-1 items-center "),{paddingTop:height-height+10}]}>
                 <TouchableOpacity onPress={setPermissions} style={[tw("w-64 p-3 rounded-xl bg-yellow-500 items-center my-8")]} >
                     <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>Click here to enable Permissions</Text>
                 </TouchableOpacity>

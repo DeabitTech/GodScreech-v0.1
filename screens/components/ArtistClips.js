@@ -1,4 +1,4 @@
-import { View,FlatList, Image, TouchableOpacity, ScrollView} from 'react-native'
+import { View,FlatList, Image, TouchableOpacity, ScrollView, SafeAreaView} from 'react-native'
 import React,{useRef,useState} from 'react'
 import tw from 'tailwind-rn'
 import BottomSheet, {BottomSheetView} from '@gorhom/bottom-sheet'
@@ -6,7 +6,7 @@ import BottomSheet, {BottomSheetView} from '@gorhom/bottom-sheet'
 import ClipDetailComponent from './ClipDetailComponent'
 import ReusableBottomSheet from './ReusableBottomSheet'
 
-const ArtistClips = ({clips}) => {
+const ArtistClips = ({clips,height}) => {
   const sheetRef = useRef(null)
   const [isOpen,setIsOpen] = useState(false)
   const [clipSelected,setClipSelected] = useState({})
@@ -29,8 +29,8 @@ const ArtistClips = ({clips}) => {
    
 
   return (
-    <>
-    <View style={tw("flex-1 ")}>
+    <SafeAreaView style={[tw("flex-1"),{paddingTop:height}]}>
+    <View style={tw("flex-1")}>
         <FlatList
               initialNumToRender={2}
               maxToRenderPerBatch={2}
@@ -40,19 +40,20 @@ const ArtistClips = ({clips}) => {
               renderItem={renderItem}
               keyExtractor={item=>item.id}
               />
+        
+    </View>
       <ReusableBottomSheet 
           sheetRef={sheetRef}
           snapPoints={snapPoints}
           isOpen={isOpen}
-          setIsOpen={setIsOpen}   
+          setIsOpen={setIsOpen}
+         
       >
        
           <ClipDetailComponent clip={clipSelected?.video}/>
        
       </ReusableBottomSheet>
-        
-    </View>
-    </>  
+    </SafeAreaView>  
   )
 }
 

@@ -1,47 +1,48 @@
-import React from 'react'
+import React,{useRef,useState} from 'react'
 import tw from 'tailwind-rn'
 import { View, Text,StyleSheet,TouchableOpacity, Button } from 'react-native'
-import Modal from 'react-native-modal';
+import ReusableBottomSheet from './ReusableBottomSheet';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import SubscriptionModule from './SubscriptionModule';
 import PaymentStandAloneModule from './PaymentStandAloneModule';
 
 const Tab = createMaterialTopTabNavigator();
 
-const Tabs = ({amount,setIsVisible,isVisible,amountFee,totalAmount,setPayed,buyClip}) => {
+const Tabs = ({amount,amountFee,totalAmount, sheetRef,setPayed,buyClip}) => {
     return (
       <Tab.Navigator screenOptions={{tabBarLabelStyle: { fontSize: 16,fontFamily:'Nunito_600SemiBold' }}}>
         <Tab.Screen name="Subscribe">
-          {()=><SubscriptionModule buyClip={buyClip} amount={amount} amountFee={amountFee} setIsVisible={setIsVisible} isVisible={isVisible} setPayed={setPayed}/>}
+          {()=><SubscriptionModule buyClip={buyClip} amount={amount} amountFee={amountFee} sheetRef={sheetRef} setPayed={setPayed}/>}
         </Tab.Screen>
         <Tab.Screen name="Pay Just a Clip">
-        {()=><PaymentStandAloneModule amount={amount} amountFee={amountFee} setIsVisible={setIsVisible} isVisible={isVisible}/>}
+        {()=><PaymentStandAloneModule amount={amount} amountFee={amountFee} />}
         </Tab.Screen>
       </Tab.Navigator>
     );
   }
 
-const ModalPayment = ({isVisible,setIsVisible,amount,amountFee,totalAmount,setPayed,buyClip}) => {
+const ModalPayment = ({sheetRef,isOpen,setIsOpen,amount,amountFee,totalAmount,setPayed,buyClip}) => {
 
+  const snapPoints = ["42%","75%"]
   
    
     const _renderModalContent = () => (
         <View style={styles.modalContent}>
-          <Tabs buyClip={buyClip} amount={amount} setIsVisible={setIsVisible} isVisible={isVisible} amountFee={amountFee} totalAmount={totalAmount} setPayed={setPayed} />
+          <Tabs buyClip={buyClip} amount={amount} sheetRef={sheetRef} amountFee={amountFee} totalAmount={totalAmount} setPayed={setPayed} />
           
         </View>
     )
 
     return (
-        <Modal
-        isVisible={isVisible}
-        style={styles.bottomModal}
-        animationIn="slideInUp"
-        animationOut="slideOutDown"
+        <ReusableBottomSheet
+        sheetRef={sheetRef}
+        snapPoints={snapPoints}
+        isOpen={isOpen}
+        setIsOpen={setIsOpen} 
         
         >
           {_renderModalContent()}
-        </Modal>
+        </ReusableBottomSheet>
     )
 }
 

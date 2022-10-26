@@ -1,6 +1,6 @@
 import React from 'react'
-import BottomSheet, {BottomSheetView} from '@gorhom/bottom-sheet'
-const ReusableBottomSheet = ({sheetRef,snapPoints,setIsOpen,isOpen,children}) => {
+import BottomSheet, {BottomSheetScrollView, BottomSheetView} from '@gorhom/bottom-sheet'
+const ReusableBottomSheet = ({sheetRef,snapPoints,setIsOpen,isOpen,children, onDismiss=()=>{}}) => {
   
   return (
     snapPoints &&
@@ -8,12 +8,12 @@ const ReusableBottomSheet = ({sheetRef,snapPoints,setIsOpen,isOpen,children}) =>
         ref={sheetRef}
         snapPoints={snapPoints}
         enablePanDownToClose={true}
-        onClose={()=> setIsOpen(false)}
+        onClose={()=> {setIsOpen(false); onDismiss()}}
         index={-1}
     >
-        <BottomSheetView>
+        <BottomSheetScrollView showsVerticalScrollIndicator={true}>
             {children}
-        </BottomSheetView>
+        </BottomSheetScrollView>
     </BottomSheet>
   )
 }

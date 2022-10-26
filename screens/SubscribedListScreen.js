@@ -13,7 +13,7 @@ const SubscribedListScreen = () => {
 
     
     return (
-        <SafeAreaView style={[tw("flex-1"),{paddingTop:height}]}>
+        <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
             <HeaderProfile title="Profile"/>
             <SubscribedList />
         </SafeAreaView>

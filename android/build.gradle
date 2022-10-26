@@ -3,12 +3,12 @@
 buildscript {
     ext {
 // @generated begin react-native-google-cast-version - expo prebuild (DO NOT MODIFY) sync-db817f4a724fb91198c6371e63f6b1188e44e98d
-        castFrameworkVersion = "+"
+        castFrameworkVersion = "21.0.0"
 // @generated end react-native-google-cast-version
         buildToolsVersion = "29.0.3"
         minSdkVersion = 21
         compileSdkVersion = 31
-        targetSdkVersion = 31
+        targetSdkVersion = 30
     }
     repositories {
         google()

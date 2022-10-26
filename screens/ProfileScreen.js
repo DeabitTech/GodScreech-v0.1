@@ -43,7 +43,7 @@ const ProfileScreen = () => {
     }
 
     const goToYourPage = () => {
-        navigation.navigate("ArtistContents",{artistName:user?.displayName, artistPhoto:user?.photoURL,artistId:user?.uid})
+        navigation.navigate("ArtistContents",{artistName:user?.displayName, artistPhoto:user?.photoURL,artistId:user?.id})
     }
 
     const goToYourSubscribedList = () => {
@@ -56,7 +56,7 @@ const ProfileScreen = () => {
 
     
     return (
-        <SafeAreaView style={[tw("flex-1 "),{paddingTop:height}]}>
+        <SafeAreaView style={[tw("flex-1 "),{paddingTop:height-height+10}]}>
             <HeaderProfile title="Profile" logout={logout}/>
             <View style={tw("flex-row justify-between items-center px-14")}>
                 <TouchableOpacity onPress={logout}>

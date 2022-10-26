@@ -10,7 +10,7 @@ import { useFonts,Nunito_600SemiBold,Nunito_200ExtraLight,Nunito_700Bold } from 
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 
 export default function App() {
-  let fontLoaded = useFonts({
+  let [fontLoaded] = useFonts({
     Nunito_600SemiBold,
     Nunito_200ExtraLight,
     Nunito_700Bold

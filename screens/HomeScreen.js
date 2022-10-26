@@ -1,7 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Text,SafeAreaView, View, TouchableOpacity, Image,StyleSheet } from 'react-native'
-import { collection, doc, getDoc, onSnapshot, serverTimestamp, setDoc } from '@firebase/firestore';
-import { db } from '../firebase';
 import generateId from '../lib/generateIdSubscription'
 import {Ionicons} from '@expo/vector-icons'
 import tw from 'tailwind-rn'
@@ -12,7 +10,11 @@ import { useCorrectHeight } from '../hooks/useCorrectHeader';
 import ModalPayment from './components/ModalPayment'
 import { useWallet } from '../hooks/useWallet';
 import HomeClip from './components/HomeClip';
+import {MaterialCommunityIcons} from '@expo/vector-icons';
+import useDataStorage from '../hooks/useDataStorage';
+import Cassette from '../assets/Cassette.svg'
 
+import GoogleCastComponent from './components/GoogleCastComponent';
 
 
 
@@ -21,117 +23,93 @@ const HomeScreen = () => {
     const [isVisible,setIsVisible] = useState(false)
     const [payed,setPayed] = useState(false)
     const [cardIndex,setCardIndex] = useState()
-    const [contents,setContents] = useState([])
     const [loggedInProfile,setLoggedInProfile] = useState({})
     const navigation = useNavigation();
-    const {logout,user} = useAuth()
+    const {logout,user,session} = useAuth();
+    const {contents,userSelected, fetchContents,fetchUser,addGodyBadyMatch,addNewSubscription} = useDataStorage()
     const {wallet} = useWallet()
     const {height} = useCorrectHeight()
     const swipeRef = useRef(null)
-  console.log(user)
+    const sheetRef = useRef(null)
+    const [isOpen,setIsOpen] = useState(false)
     useLayoutEffect(()=>{
-     
-        onSnapshot(doc(db,"users",user.uid),snapshotUser=>{
-          if(snapshotUser.exists() && !wallet){
-            navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:false,wallet:wallet})
-            return;
-          }
-          else if(!snapshotUser.exists()){
-            onSnapshot(doc(db,"artist",user.uid),snapshotArtist=>{
-              setIsArtist(!isArtist)
-              if(!snapshotArtist.exists()){
+        // onSnapshot(doc(db,"users",user.id),snapshotUser=>{
+        //   if(snapshotUser.exists() && !wallet){
+        //     navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:false,wallet:wallet})
+        //     return;
+        //   }
+        //   else if(!snapshotUser.exists()){
+        //     onSnapshot(doc(db,"artist",user.id),snapshotArtist=>{
+        //       setIsArtist(!isArtist)
+        //       if(!snapshotArtist.exists()){
                 
-                navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:snapshotArtist.exists(),wallet:wallet})
-              }
-              else if(snapshotArtist.exists() && !wallet){
+        //         navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:snapshotArtist.exists(),wallet:wallet})
+        //       }
+        //       else if(snapshotArtist.exists() && !wallet){
              
-                navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:snapshotArtist.exists(),wallet:wallet})
-              }
-            })
-          }
-        })
+        //         navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:snapshotArtist.exists(),wallet:wallet})
+        //       }
+        //     })
+        //   }
+        // })
+
+        
 
       
     },[])
     
     useEffect(()=>{
-      let contentList;
-      let usrType = isArtist ? "artist":"users";
-      const setLogged = async () => {setLoggedInProfile(await (await getDoc(doc(db,usrType,user.uid))).data()); console.log('vediamo sto logged in ', await (await getDoc(doc(db,usrType,user.uid))).data())} 
+      setLoggedInProfile(user);
+      fetchContents(user.id);
       
-      const fetchContents = async () =>{
-        contentList = onSnapshot(collection(db,"contents"),snapshot=>{
-          
-         setContents(
-           snapshot.docs
-            .filter(doc=>doc.data().authorId !== user.uid)
-            .map(doc=>({
-              id:doc.id,
-              ...doc.data()
-            })) 
-         )
-
-      })
-    }
-    
-
-      fetchContents();
-      setLogged()
-      return contentList;
-
-      
-    },[isArtist])
+    },[])
    
    
     const swipeRight = async (cardInd) => {
       if(!contents[cardInd]) return;
-      setIsVisible(!isVisible)
       setCardIndex(cardInd)
+      sheetRef.current?.snapToIndex(0);
       
     }
 
     const buyClip = async () => {
-        const contentSwiped = contents[cardIndex]
-        let typeUser = isArtist?"artist":"users"
-      console.log(typeUser)
-        //acquisto singolo content
-        setDoc(doc(db,typeUser,user.uid,"gody",contentSwiped.id),contentSwiped)
-        const artistSelected = await (await getDoc(doc(db,"artist",contentSwiped.authorId))).data()
-        //acquisto subscription
-        console.log("vediamo artistSele ", artistSelected,loggedInProfile,user.uid)
-        setDoc(doc(db,"subscriptions",generateId(user.uid,contentSwiped.authorId)),{
-          users: {
-            [user.uid]:loggedInProfile,
-            [contentSwiped.authorId]:artistSelected
-          },
-          usersInSubscription:[user.uid,contentSwiped.authorId],
-          timestamp:serverTimestamp()
-        }).catch(err=>{console.log("vediamo ",err)})
-        navigation.navigate("Subscribed",{loggedInProfile,artistSelected})
+      const contentSwiped = contents[cardIndex]
+      //acquisto singolo content
+      //addGodyBadyMatch(user.id,contentSwiped.id,contentSwiped,'gody')
+      
+      //acquisto subscription
+      const artistSelected = await fetchUser(contentSwiped.authorId);
+      addNewSubscription(loggedInProfile,artistSelected,generateId(user.id,contentSwiped.authorId));
+      navigation.navigate("Subscribed",{loggedInProfile,artistSelected})
      
     }
     
     const swipeLeft = (cardIndex) => {
       if(!contents[cardIndex]) return;
       const contentSwiped = contents[cardIndex]
-      let typeUser = isArtist?"artist":"users"
-      setDoc(doc(db,typeUser,user.uid,"bady",contentSwiped.id),contentSwiped)
+      addGodyBadyMatch(user.id,contentSwiped.id,contentSwiped,'bady');
     }
 
     
    
    
     return (
-        <SafeAreaView style={[tw("flex-1"),{paddingTop:height}]}>
+        <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
 
             <View style={tw("flex-row justify-between items-center px-5")}>
                 <TouchableOpacity onPress={()=>navigation.navigate("Profile")}>
-                    <Image style={tw("w-10 h-10 rounded-full")} source={{uri:user?.photoURL}}/>
+                    {user.photoURL?
+
+                      <Image style={tw("w-10 h-10 rounded-full")} source={{uri:user?.photoURL}}/>
+                      :
+                      <MaterialCommunityIcons name="apple-keyboard-command" size={24} color={tw("text-yellow-300")} />
+                    }
                 </TouchableOpacity>
-                <TouchableOpacity onPress={()=>setIsVisible(!isVisible)} style={tw("flex-row items-center")}>
+                <TouchableOpacity style={tw("flex-row items-center")}>
                   <Text style={[tw("text-3xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>God</Text>
                   <Text style={[tw("text-3xl text-yellow-300"),{fontFamily:'Nunito_600SemiBold'}]}>Screech</Text>
                 </TouchableOpacity>
+                <GoogleCastComponent clip={contents[0]?.video}/>
                 <TouchableOpacity onPress={()=>navigation.navigate("Chat")}>
                     <Ionicons name="chatbox" size={30} color="#48bb78"/>
                 </TouchableOpacity>
@@ -174,19 +152,23 @@ const HomeScreen = () => {
                   <HomeClip key={card?.id} allContents={contents} video={card?.video} authorId={card?.authorId} authorName={card?.authorName} authorPhoto={card?.authorPhoto} style={styles.cardShadow} swipeRef={swipeRef}/>
                     
                 ):(
-                  <View style={[tw("relative bg-white h-full"),styles.cardShadow]}>
-                    <Image
-                      style={tw(" flex-1 w-full h-full self-center my-8")}
-                      source={{uri:"https://links.papareact.com/6gb"}}
-                    />
-                  </View>
+                  <View style={[tw("relative bg-white h-full overflow-hidden"),styles.cardShadow]}>
+                  <Cassette height="100%" width="100%" viewBox="0 50 230 148"
+                    
+                  />
+                </View>
                 )
                 }
                 
                 />
             </View>
             
-           <ModalPayment buyClip={buyClip} isVisible={isVisible} setIsVisible={setIsVisible} setPayed={setPayed} amount="0.2"/>
+           <ModalPayment 
+              buyClip={buyClip} 
+              sheetRef={sheetRef}
+              isOpen={isOpen} 
+              setIsOpen={setIsOpen} 
+              setPayed={setPayed} amount={contents[cardIndex]?.price}/>
           
         </SafeAreaView>
     )

@@ -38,7 +38,7 @@ const SubscribedScreen = () => {
                         
                     })
                 }}>
-                <Text style={tw("text-white text-center mt-1")}>See the content now!</Text>
+                <Text style={tw("text-black text-center mt-1")}>See the content now!</Text>
             </TouchableOpacity>
         </View>
     )

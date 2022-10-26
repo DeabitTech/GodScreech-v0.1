@@ -5,6 +5,7 @@ import tw from 'tailwind-rn'
 import ClipControls from './ClipControls'
 
 const ClipDetailComponent = ({clip}) => {
+    console.log('ma insomma ', clip)
     const playbackInstance = useRef(null)
     const [playbackInstanceInfo,setPlaybackInstanceInfo] = useState({
         position: 0,
@@ -54,28 +55,31 @@ const ClipDetailComponent = ({clip}) => {
 
 
   return (
-    <View style={[tw("justify-between overflow-hidden  bg-white mx-8 my-8 rounded-lg"),styles.cardShadow]}>
-        {clip &&
-            <Video 
-            ref={playbackInstance}
-            source={{uri:clip , overrideFileExtensionAndroid:".mp4"}} 
-            onPlaybackStatusUpdate={updatePlaybackCallback}
-            shouldPlay={false}
-            resizeMode="cover"
-            style={tw("w-full h-full rounded-xl")}/>
-        }
+    <View style={[tw("relative bg-white")]}>
+        <View style={[tw(" bg-white h-full mx-8 my-8"),styles.cardShadow,{borderRadius:30,height:550}]}>
+           
+            {clip &&
+                <Video 
+                ref={playbackInstance}
+                source={{uri:clip , overrideFileExtensionAndroid:".mp4"}} 
+                onPlaybackStatusUpdate={updatePlaybackCallback}
+                shouldPlay={false}
+                resizeMode="cover"
+                style={[tw("w-full h-full"),{borderRadius:30}]}/>
+            }
 
-        <View style={tw("absolute top-48 left-24")}>
-                <ClipControls 
-                    state={playbackInstanceInfo.state}
-                    playbackInstance={playbackInstance.current}
-                    playbackInstanceInfo={playbackInstanceInfo}
-                    setPlaybackInstanceInfo={setPlaybackInstanceInfo}
-                    togglePlay={togglePlay}
-                    isHome={false}
-                />                    
-        </View>
+            <View style={tw("absolute top-48 left-24")}>
+                    <ClipControls 
+                        state={playbackInstanceInfo.state}
+                        playbackInstance={playbackInstance.current}
+                        playbackInstanceInfo={playbackInstanceInfo}
+                        setPlaybackInstanceInfo={setPlaybackInstanceInfo}
+                        togglePlay={togglePlay}
+                        isHome={false}
+                        />                    
+            </View>
      
+        </View>
       
     </View>
   )

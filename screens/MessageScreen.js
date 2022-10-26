@@ -15,6 +15,8 @@ import { AntDesign } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { saveMediaToStorage } from '../lib/storageHelpers';
 import { uidClip } from '../lib/generateIdClip';
+import useDataStorage from '../hooks/useDataStorage';
+import { supabase } from '../supabase';
 
 
 const MessageScreen = () => {
@@ -23,8 +25,8 @@ const MessageScreen = () => {
     const {user} = useAuth()
     const {params} = useRoute()
     const {subscribedDetails} = params;
+    const {messages,fetchMessages,addNewMessage,fetchInsertMsgEvent} = useDataStorage()
     const [input,setInput] = useState("")
-    const [messages,setMessages] = useState([])
     const [imageSelected,setImageSelected] = useState(null);
     const sheetRef = useRef(null)
     const [isOpen,setIsOpen] = useState(false)
@@ -32,45 +34,78 @@ const MessageScreen = () => {
     let imgSel;
 
     useEffect(()=>{
-        let subscription = onSnapshot(query(collection(db,"subscriptions",subscribedDetails.id,"messages"),
-        orderBy("timestamp","desc")),
-        snapshot=> setMessages(snapshot.docs.map(doc=>({
-            id:doc.id,
-            ...doc.data(),
-        })))
-        )
-        return subscription;
-    },[subscribedDetails,db])
+        // let subscription = onSnapshot(query(collection(db,"subscriptions",subscribedDetails.id,"messages"),
+        // orderBy("timestamp","desc")),
+        // snapshot=> setMessages(snapshot.docs.map(doc=>({
+        //     id:doc.id,
+        //     ...doc.data(),
+        // })))
+        // )
+        // return subscription;
+        let msgs = fetchMessages(subscribedDetails.id);
+        return msgs;
+
+    },[subscribedDetails])
+
+    useEffect(()=>{
+        const sub = fetchInsertMsgEvent();
+       
+        return () => {
+            supabase.removeChannel(sub)
+        }
+
+    },[])
     
     const sendMessage = () => {
-        addDoc(collection(db,"subscriptions",subscribedDetails.id,"messages"),{
-            timestamp:serverTimestamp(),
-            type:'text',
-            userId:user.uid,
-            displayName:user.displayName,
-            photoURL: subscribedDetails.users[user.uid].photoURL,
-            message:input,
-        })
+        // addDoc(collection(db,"subscriptions",subscribedDetails.id,"messages"),{
+        //     timestamp:serverTimestamp(),
+        //     type:'text',
+        //     userId:user.uid,
+        //     displayName:user.displayName,
+        //     photoURL: subscribedDetails.users[user.uid].photoURL,
+        //     message:input,
+        // })
+        
+        let message = {
+                timestamp:new Date(),
+                type:'text',
+                userId:user.id,
+                displayName:user.displayName,
+                photoURL: subscribedDetails.users[user.id].photoURL,
+                message:input,
+            }
+        addNewMessage(subscribedDetails.id,message);
         setInput("")
       
     }
-    const sendMediaMessage = () => {
+    const sendMediaMessage = async () => {
         console.log("ma qua ci arriva", imageSelected, subscribedDetails.id, user.uid, uidClip())
-        let promiseMediaStored = Promise.resolve(saveMediaToStorage(imageSelected,`messages/${subscribedDetails.id}/${user.uid}/${uidClip()}`, String(imageSelected).includes(".mp4") ? true : false))
+        let uid = uidClip()
+        const videoForm = {
+            uri: imageSelected,
+            type: String(imageSelected).includes(".mp4") ? "video/mp4" : "image/jpg",
+            name: uid
+        }
+        const video = new FormData();
+        video.append('video',videoForm);
+        let promiseMediaStored = Promise.resolve(saveMediaToStorage(video,`messages/${subscribedDetails.id}/${user.id}/${uid}`, String(imageSelected).includes(".mp4") ? true : false))
         console.log("e qua");
         promiseMediaStored.then((media)=>{
-            addDoc(collection(db,"subscriptions",subscribedDetails.id,"messages"),{
-                timestamp:serverTimestamp(),
+            console.log('vediamo media ', media)
+           let message = {
+                timestamp:new Date(),
                 type:String(imageSelected).includes(".mp4") ? 'video' : 'img',
-                userId:user.uid,
+                userId:user.id,
                 displayName:user.displayName,
-                photoURL: subscribedDetails.users[user.uid].photoURL,
+                photoURL: subscribedDetails.users[user.id].photoURL,
                 message:media,
-            })
+            }
+            addNewMessage(subscribedDetails.id,message)
+            alert('caricamento effettuato')
         }).catch((e)=>console.log('error ', e));   
         console.log("e qua invece")
-        sheetRef.current?.close();
-        setIsOpen(false);
+        //sheetRef.current?.close();
+        //setIsOpen(false);
     }
 
     const pickFromGallery = async () => {
@@ -88,7 +123,7 @@ const MessageScreen = () => {
     }
     
     return (
-        <SafeAreaView style={[tw("flex-1"),{paddingTop:height}]}>
+        <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
             <HeaderChat title={getSubscribedUserInfo(subscribedDetails.users,user.uid).displayName} callEnabled/>
             <KeyboardAvoidingView
                 behavior={behavior}
@@ -102,13 +137,13 @@ const MessageScreen = () => {
                         style={tw("pl-4")}
                         keyExtractor={item=>item.id}
                         renderItem={
-                            ({item:message})=>
-                            message.userId === user.uid ? 
+                            ({item:message, index})=>
+                            message.userId === user.id ? 
                             (
-                                <SenderMessage key={message.id} msg={message}/>
+                                <SenderMessage key={message[index]} msg={message}/>
                             ):
                             (
-                                <ReceiverMessage key={message.id} msg={message}/>
+                                <ReceiverMessage key={message[index]} msg={message}/>
                             )
 
                         }   
@@ -139,7 +174,7 @@ const MessageScreen = () => {
             >
                 <View style={tw("justify-center px-4 w-full")}>
                    
-                    <View style={tw("mt-10 h-5/6 overflow-hidden  bg-indigo-500 mx-2  rounded-lg")}>
+                    <View style={[tw("mt-10 h-5/6 overflow-hidden  bg-indigo-500 mx-2 "),{borderRadius:30,height:560}]}>
                         <Image style={tw("flex-1 h-full")} source={{uri:imageSelected}}/>
                     </View>
                    

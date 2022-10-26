@@ -9,7 +9,7 @@ const ChatScreen = () => {
     const {height} = useCorrectHeight()
     
     return (
-        <SafeAreaView style={[tw("flex-1"),{paddingTop:height}]}>
+        <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
             <HeaderChat title="Chats"/>
             <ChatList/>
         </SafeAreaView> 

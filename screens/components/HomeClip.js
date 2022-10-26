@@ -1,11 +1,12 @@
 import { View, Text,TouchableOpacity,Image } from 'react-native';
-import React,{useRef,useState} from 'react';
+import React,{useEffect, useRef,useState} from 'react';
 import {Video} from 'expo-av';
 import tw from 'tailwind-rn'
 import { useNavigation } from '@react-navigation/core'
 import ClipControls from './ClipControls';
 import {AntDesign, Entypo, Ionicons} from '@expo/vector-icons'
 const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allContents}) => {
+
     const navigation = useNavigation();  
     const playbackInstance = useRef(null)
     const [playbackInstanceInfo,setPlaybackInstanceInfo] = useState({
@@ -13,8 +14,19 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
         duration: 0,
         state: 'Buffering'
     })
+    const [status,setStatus] = useState()
+
+    useEffect(()=>{
+        (async()=>{
+            if(playbackInstance.current){
+                //await playbackInstance.current.loadAsync({uri:video, overrideFileExtensionAndroid:".mp4"},status,true)
+            }
+        })()
+    },[playbackInstance,status])
 
     const updatePlaybackCallback = async (status) => {
+       
+        setStatus(status)
         if(status.isLoaded){
             setPlaybackInstanceInfo({
                 ...playbackInstanceInfo,
@@ -72,9 +84,9 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
                 
                 ref={playbackInstance}
                 source={{uri:video, overrideFileExtensionAndroid:".mp4"}}  
-                onPlaybackStatusUpdate={updatePlaybackCallback   }
+                onPlaybackStatusUpdate={updatePlaybackCallback}
                 resizeMode="cover"
-                volume={5.0} 
+                volume={1.0} 
                 style={[tw("w-full h-full"),{borderRadius:30}]}/>
         
             <View style={tw("absolute w-full h-20 rounded-xl px-4 py-3 flex-row")}>
@@ -82,6 +94,7 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
                     <Image style={tw("w-10 h-10  rounded-full")} source={{uri:authorPhoto}}/>
                 </TouchableOpacity>
                 <Text style={[tw("text-white text-center top-2 left-2"),{fontFamily:'Nunito_600SemiBold'}]}>{authorName}</Text>
+                
             </View>
             <View style={tw("absolute top-60 left-24")}>
                 <ClipControls 
@@ -94,11 +107,11 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
                 />                    
             </View>
             <View style={tw("absolute w-full bottom-4 flex-row justify-evenly ")}>
-              <TouchableOpacity  style={tw("items-center justify-center rounded-full w-16 h-16 bg-red-200")}
+              <TouchableOpacity  style={tw("items-center justify-center rounded-full w-16 h-16 border-2 border-red-200")}
               onPress={()=>swipeRef.current.swipeLeft()}>
                 <Entypo name="cross" size={24} color="red"/>
               </TouchableOpacity>
-              <TouchableOpacity style={tw("items-center justify-center rounded-full w-16 h-16 bg-green-200")}
+              <TouchableOpacity style={tw("items-center justify-center rounded-full w-16 h-16 border-2 border-green-200")}
               onPress={()=>swipeRef.current.swipeRight()}>
                 <AntDesign name="heart" size={24} color="green"/>
               </TouchableOpacity>

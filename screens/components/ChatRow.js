@@ -6,6 +6,7 @@ import { useAuth } from '../../hooks/useAuth'
 import getSubscribedUserInfo from '../../lib/getSubscribedUserInfo'
 import { collection, onSnapshot, orderBy, query } from 'firebase/firestore'
 import { db } from '../../firebase'
+import { supabase } from '../../supabase'
 
 const ChatRow = ({subscribedDetails}) => {
     const [subscribedUserInfo,setSubscribedUserInfo] = useState();
@@ -14,14 +15,22 @@ const ChatRow = ({subscribedDetails}) => {
     const {user} = useAuth()
 
     useEffect(()=>{
-        setSubscribedUserInfo(getSubscribedUserInfo(subscribedDetails?.users,user.uid))
+        setSubscribedUserInfo(getSubscribedUserInfo(subscribedDetails?.users,user.id))
     },
     [subscribedDetails,user])
 
     useEffect(()=>{
-        onSnapshot(query(collection(db,"subscriptions",subscribedDetails.id,"messages"),
-        orderBy("timestamp","desc")),
-        snapshot=>setLastMessage(snapshot.docs[0]?.data()?.message) )
+        // onSnapshot(query(collection(db,"subscriptions",subscribedDetails.id,"messages"),
+        // orderBy("timestamp","desc")),
+        // snapshot=>setLastMessage(snapshot.docs[0]?.data()?.message) )
+        let lst = supabase.from('subscriptions').select('messages').single()
+        .then((data)=>{
+            let lastMsg = Object.values(data.data?.messages).sort((a,b)=>new Date(b.timestamp).getTime()- new Date(a.timestamp).getTime())[0].message
+            setLastMessage(lastMsg);
+        })
+
+        return lst;
+
     },[subscribedDetails,db])
 
     return (
@@ -39,7 +48,7 @@ const ChatRow = ({subscribedDetails}) => {
                 <Text style={[tw("text-lg font-semibold"),{fontFamily:'Nunito_600SemiBold'}]}>
                     {subscribedUserInfo?.displayName}
                 </Text>
-                <Text style={[tw("text-lg"),{fontFamily:'Nunito_600SemiBold'}]}>{lastMessage.includes("http")?'media':lastMessage}</Text>
+                <Text style={[tw("text-lg"),{fontFamily:'Nunito_600SemiBold'}]}>{lastMessage?.includes("http")?'media':lastMessage}</Text>
             </View>
         </TouchableOpacity>
     )

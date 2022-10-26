@@ -61,7 +61,7 @@ const RegisterScreen = () => {
 
     
     return (
-        <SafeAreaView style={[tw("flex-1 items-center pt-1"),{paddingTop:height}]}>
+        <SafeAreaView style={[tw("flex-1 items-center pt-1"),{paddingTop:height-height+10}]}>
            <TouchableOpacity style={tw("flex-row mt-5")}>
                 <Text style={[tw("text-4xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>God</Text>
                 <Text style={[tw("text-4xl text-yellow-300"),{fontFamily:'Nunito_600SemiBold'}]}>Screech</Text>
@@ -89,7 +89,7 @@ const RegisterScreen = () => {
                 />
             <Text style={[tw("text-center p-4 text-xl text-red-400"),{fontFamily:'Nunito_600SemiBold'}]}>Step 2: Quanti anni hai?</Text>
             <TextInput 
-                style={[tw("text-center text-xl pb-2"),{fontFamily:'Nunito_600SemiBold'}]} 
+                style={[tw("text-center text-xl pb-2 w-44 border-b-2"),{fontFamily:'Nunito_600SemiBold'}]} 
                 placeholder="Inserisci la tua età" 
                 keyboardType='numeric'
                 value={age.toString()}

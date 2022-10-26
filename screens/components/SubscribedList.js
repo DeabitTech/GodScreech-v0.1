@@ -5,31 +5,32 @@ import SubscribedRow from './SubscribedRow'
 import tw from 'tailwind-rn'
 import { db } from '../../firebase'
 import { useAuth } from '../../hooks/useAuth'
+import useDataStorage from '../../hooks/useDataStorage'
 
 const SubscribedList = () => {
     const {user} = useAuth()
-    const [subscribedUsers,setSubscribedUsers] = useState([])
-
+   
+    const {fetchSubscribers,subscribedUsers} = useDataStorage()
     useEffect(()=>{
-
-        onSnapshot(query(
-            collection(db,"subscriptions"),
-            where("usersInSubscription","array-contains",user.uid) 
-            ), 
-            (snapshot)=>{
+        fetchSubscribers(user.id)
+        // onSnapshot(query(
+        //     collection(db,"subscriptions"),
+        //     where("usersInSubscription","array-contains",user.uid) 
+        //     ), 
+        //     (snapshot)=>{
 
                
-                setSubscribedUsers(
-                    snapshot.docs.map((doc)=>({
+        //         setSubscribedUsers(
+        //             snapshot.docs.map((doc)=>({
                         
-                        ...doc.data().users[doc.data().usersInSubscription[1]]
-                    }))
-                )
-            }
-        )
+        //                 ...doc.data().users[doc.data().usersInSubscription[1]]
+        //             }))
+        //         )
+        //     }
+        // )
 
     },[user])
-    console.log(subscribedUsers)
+   
    
     return subscribedUsers.length > 0 ? 
         (

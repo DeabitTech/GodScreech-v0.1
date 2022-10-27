@@ -15,6 +15,7 @@ import useDataStorage from '../hooks/useDataStorage';
 import Cassette from '../assets/Cassette.svg'
 
 import GoogleCastComponent from './components/GoogleCastComponent';
+import useVideoSelected from '../hooks/useVideoSelected'
 
 
 
@@ -29,6 +30,7 @@ const HomeScreen = () => {
     const {contents,userSelected, fetchContents,fetchUser,addGodyBadyMatch,addNewSubscription} = useDataStorage()
     const {wallet} = useWallet()
     const {height} = useCorrectHeight()
+    const { videoSelected} = useVideoSelected();
     const swipeRef = useRef(null)
     const sheetRef = useRef(null)
     const [isOpen,setIsOpen] = useState(false)
@@ -62,7 +64,7 @@ const HomeScreen = () => {
       setLoggedInProfile(user);
       fetchContents(user.id);
       
-    },[])
+    },[videoSelected])
    
    
     const swipeRight = async (cardInd) => {
@@ -92,7 +94,7 @@ const HomeScreen = () => {
 
     
    
-   
+   console.log('vediamo qua ' , videoSelected)
     return (
         <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
 
@@ -109,7 +111,7 @@ const HomeScreen = () => {
                   <Text style={[tw("text-3xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>God</Text>
                   <Text style={[tw("text-3xl text-yellow-300"),{fontFamily:'Nunito_600SemiBold'}]}>Screech</Text>
                 </TouchableOpacity>
-                <GoogleCastComponent clip={contents[0]?.video}/>
+                <GoogleCastComponent clip={videoSelected}/>
                 <TouchableOpacity onPress={()=>navigation.navigate("Chat")}>
                     <Ionicons name="chatbox" size={30} color="#48bb78"/>
                 </TouchableOpacity>

@@ -5,8 +5,11 @@ import tw from 'tailwind-rn'
 import { useNavigation } from '@react-navigation/core'
 import ClipControls from './ClipControls';
 import {AntDesign, Entypo, Ionicons} from '@expo/vector-icons'
-const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allContents}) => {
+import useVideoSelected from '../../hooks/useVideoSelected';
 
+const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allContents}) => {
+    const {getVideoSelected} = useVideoSelected()
+    
     const navigation = useNavigation();  
     const playbackInstance = useRef(null)
     const [playbackInstanceInfo,setPlaybackInstanceInfo] = useState({
@@ -16,13 +19,7 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
     })
     const [status,setStatus] = useState()
 
-    useEffect(()=>{
-        (async()=>{
-            if(playbackInstance.current){
-                //await playbackInstance.current.loadAsync({uri:video, overrideFileExtensionAndroid:".mp4"},status,true)
-            }
-        })()
-    },[playbackInstance,status])
+    useEffect(()=>{getVideoSelected(video)},[video])
 
     const updatePlaybackCallback = async (status) => {
        

@@ -10,7 +10,7 @@ const GoogleCastComponent = ({clip}) => {
       console.log('poi entra qui??')
         client.loadMedia({
             mediaInfo: {
-                contentUrl:'https://commondatastorage.googleapis.com/gtv-videos-bucket/CastVideos/mp4/BigBuckBunny.mp4',
+                contentUrl:clip,
                 contentType: 'video/mp4',
             },
         }).catch((e)=>console.log('cazzo e ', e))

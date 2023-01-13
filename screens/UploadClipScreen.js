@@ -1,5 +1,5 @@
 import React,{useLayoutEffect,useState} from 'react'
-import { View, Text,SafeAreaView,TouchableOpacity,Image, TextInput, ScrollView, KeyboardAvoidingView } from 'react-native'
+import { View, Text,SafeAreaView,TouchableOpacity,Image, TextInput, ScrollView, KeyboardAvoidingView,StatusBar } from 'react-native'
 import tw from 'tailwind-rn';
 import { useCorrectHeight } from '../hooks/useCorrectHeader';
 import {Audio} from 'expo-av';
@@ -131,10 +131,11 @@ const UploadClipScreen = () => {
     
     return (
         <>
+        <StatusBar barStyle="dark-content" backgroundColor="#68d391" />
         {!hasCameraPerimissions || !hasAudioPerimissions || !hasGalleryPerimissions ?
             
             <>
-            <SafeAreaView style={[tw("flex-1 items-center "),{paddingTop:height-height+10}]}>
+            <SafeAreaView style={[tw("flex-1 items-center bg-green-400"),{paddingTop:height-height+10}]}>
                 <TouchableOpacity onPress={setPermissions} style={[tw("w-64 p-3 rounded-xl bg-yellow-500 items-center my-8")]} >
                     <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>Click here to enable Permissions</Text>
                 </TouchableOpacity>
@@ -142,7 +143,7 @@ const UploadClipScreen = () => {
             </>
             :
             <>
-            <SafeAreaView style={[tw("flex-1 bg-green-400"),{paddingTop:height}]}>
+            <SafeAreaView style={[tw("flex-1 bg-green-400"),{paddingTop:height-height+10}]}>
                 <View style={tw("flex-row justify-between items-center px-5")}>
                     <TouchableOpacity onPress={()=>navigation.navigate("Profile")}>
                         <Image style={tw("w-10 h-10 rounded-full")} source={{uri:user?.photoURL}}/>

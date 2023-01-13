@@ -1,5 +1,5 @@
 import React from 'react'
-import { SafeAreaView} from 'react-native'
+import { SafeAreaView, StatusBar} from 'react-native'
 import tw from 'tailwind-rn'
 import HeaderChat from './components/HeaderChat'
 import { useCorrectHeight } from '../hooks/useCorrectHeader';
@@ -10,6 +10,7 @@ const ChatScreen = () => {
     
     return (
         <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
+            <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
             <HeaderChat title="Chats"/>
             <ChatList/>
         </SafeAreaView> 

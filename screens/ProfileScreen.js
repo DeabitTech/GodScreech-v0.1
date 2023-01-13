@@ -1,7 +1,7 @@
 import React from 'react'
 import tw from 'tailwind-rn'
-import { View, Text,SafeAreaView,Image,TouchableOpacity } from 'react-native'
-import { AntDesign } from '@expo/vector-icons'; 
+import { View, Text,SafeAreaView,Image,TouchableOpacity,StatusBar } from 'react-native'
+
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 
 import { useCorrectHeight } from '../hooks/useCorrectHeader';
@@ -57,6 +57,7 @@ const ProfileScreen = () => {
     
     return (
         <SafeAreaView style={[tw("flex-1 "),{paddingTop:height-height+10}]}>
+            <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
             <HeaderProfile title="Profile" logout={logout}/>
             <View style={tw("flex-row justify-between items-center px-14")}>
                 <TouchableOpacity onPress={logout}>

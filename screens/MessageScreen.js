@@ -1,5 +1,5 @@
 import React, { useEffect, useState,useRef } from 'react'
-import { SafeAreaView, View, Text, TextInput, Button,KeyboardAvoidingView, Keyboard,TouchableWithoutFeedback, FlatList,TouchableOpacity, Image } from 'react-native'
+import { SafeAreaView, View, Text, TextInput, Button,KeyboardAvoidingView, Keyboard,TouchableWithoutFeedback, FlatList,TouchableOpacity, Image, StatusBar } from 'react-native'
 import { useRoute } from '@react-navigation/core'
 import tw from 'tailwind-rn'
 import { useAuth } from '../hooks/useAuth';
@@ -124,6 +124,7 @@ const MessageScreen = () => {
     
     return (
         <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
+            <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
             <HeaderChat title={getSubscribedUserInfo(subscribedDetails.users,user.uid).displayName} callEnabled/>
             <KeyboardAvoidingView
                 behavior={behavior}

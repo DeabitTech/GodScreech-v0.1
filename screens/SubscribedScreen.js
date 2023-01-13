@@ -1,6 +1,6 @@
 import { useNavigation, useRoute } from '@react-navigation/core'
 import React from 'react'
-import { View, Text, Image, TouchableOpacity } from 'react-native'
+import { View, Text, Image, TouchableOpacity, StatusBar } from 'react-native'
 import tw from 'tailwind-rn'
 const SubscribedScreen = () => {
     const navigation = useNavigation()
@@ -10,6 +10,7 @@ const SubscribedScreen = () => {
     
     return (
         <View style={[tw("h-full bg-green-500 pt-2"),{opacity:0.89}]}>
+            <StatusBar barStyle="dark-content" backgroundColor="rgb(34 197 94)" opacity="0.89" />
             <View style={tw("justify-center px-10 pt-20")}>
                 <Image 
                     style={tw("h-20 w-full rounded-full")}

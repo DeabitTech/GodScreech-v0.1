@@ -1,6 +1,6 @@
 import React,{useLayoutEffect,useState,useRef} from 'react'
 import { useRoute } from '@react-navigation/core';
-import { View, Text,SafeAreaView,TouchableOpacity,Image } from 'react-native'
+import { View, Text,SafeAreaView,TouchableOpacity,Image, StatusBar } from 'react-native'
 import tw from 'tailwind-rn'
 import { useCorrectHeight } from '../hooks/useCorrectHeader';
 import HeaderArtist from './components/HeaderArtist';
@@ -49,6 +49,7 @@ const ArtistScreen = () => {
     
     return (
         <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
+            <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
             <HeaderArtist title={artistName}/>
             <View style={tw("flex-row justify-between items-center px-14 mb-1")}>
                 <TouchableOpacity>

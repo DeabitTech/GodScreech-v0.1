@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import {doc,serverTimestamp,setDoc} from '@firebase/firestore'
-import {  Text,SafeAreaView,TouchableOpacity, Image,TextInput, View } from 'react-native'
+import {  Text,SafeAreaView,TouchableOpacity,TextInput, View, StatusBar } from 'react-native'
 import Checkbox from "expo-checkbox"
 import { useCorrectHeight } from '../hooks/useCorrectHeader';
 import { useAuth } from '../hooks/useAuth';
@@ -62,6 +62,7 @@ const RegisterScreen = () => {
     
     return (
         <SafeAreaView style={[tw("flex-1 items-center pt-1"),{paddingTop:height-height+10}]}>
+            <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
            <TouchableOpacity style={tw("flex-row mt-5")}>
                 <Text style={[tw("text-4xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>God</Text>
                 <Text style={[tw("text-4xl text-yellow-300"),{fontFamily:'Nunito_600SemiBold'}]}>Screech</Text>

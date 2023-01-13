@@ -1,5 +1,5 @@
 import React, { useState,useRef } from 'react'
-import { SafeAreaView,View, Text,Button, ImageBackground, TouchableOpacity,Image } from 'react-native'
+import { SafeAreaView,View, Text,StatusBar, TouchableOpacity } from 'react-native'
 import { useAuth } from '../hooks/useAuth'
 import { useCorrectHeight } from '../hooks/useCorrectHeader';
 import tw from 'tailwind-rn'
@@ -28,6 +28,7 @@ const LoginScreen = () => {
   
     return (
         <SafeAreaView style={[tw("flex-1 items-center mt-5"),{paddingTop:height-height+10}]}>
+            <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
             <TouchableOpacity style={tw("flex-row")}>
                 <Text style={[tw("text-3xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>God</Text>
                 <Text style={[tw("text-3xl text-yellow-300"),{fontFamily:'Nunito_600SemiBold'}]}>Screech</Text>

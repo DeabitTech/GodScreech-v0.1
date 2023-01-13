@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, SafeAreaView,Text } from 'react-native'
+import { View, SafeAreaView, StatusBar  } from 'react-native'
 import { useCorrectHeight } from '../hooks/useCorrectHeader';
 import TokenSendTab from './components/TokenSendTab';
 import NativeSendTab from './components/NativeSendTab';
@@ -21,6 +21,7 @@ const WalletScreen = () => {
 
     return (
         <SafeAreaView style={[tw("flex-1 "),{paddingTop:height-height+10}]}>
+            <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
             <HeaderWallet title="Wallet"/>
             <Tabs/>
         </SafeAreaView>

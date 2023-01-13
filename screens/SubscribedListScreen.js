@@ -1,4 +1,4 @@
-import { View, Text, SafeAreaView } from 'react-native'
+import { View, Text, SafeAreaView, StatusBar } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import { collection, doc, getDoc, onSnapshot, serverTimestamp, setDoc } from '@firebase/firestore';
 import { db } from '../firebase';
@@ -14,6 +14,7 @@ const SubscribedListScreen = () => {
     
     return (
         <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
+            <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
             <HeaderProfile title="Profile"/>
             <SubscribedList />
         </SafeAreaView>

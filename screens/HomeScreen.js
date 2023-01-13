@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Text,SafeAreaView, View, TouchableOpacity, Image,StyleSheet } from 'react-native'
+import { Text,SafeAreaView, View, TouchableOpacity, Image,StyleSheet,StatusBar } from 'react-native'
 import generateId from '../lib/generateIdSubscription'
 import {Ionicons} from '@expo/vector-icons'
 import tw from 'tailwind-rn'
@@ -97,7 +97,7 @@ const HomeScreen = () => {
    console.log('vediamo qua ' , videoSelected)
     return (
         <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
-
+            <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
             <View style={tw("flex-row justify-between items-center px-5")}>
                 <TouchableOpacity onPress={()=>navigation.navigate("Profile")}>
                     {user.photoURL?

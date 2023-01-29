@@ -3,7 +3,7 @@ import tw from 'tailwind-rn'
 import { View, Text,SafeAreaView,Image,TouchableOpacity,StatusBar } from 'react-native'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-
+import * as Clipboard from 'expo-clipboard';
 import { useCorrectHeight } from '../hooks/useCorrectHeader';
 import { useWallet } from '../hooks/useWallet';
 import { useAuth } from '../hooks/useAuth';
@@ -13,6 +13,7 @@ import HeaderProfile from './components/HeaderProfile';
 import TokenSendTab from './components/TokenSendTab';
 import NativeSendTab from './components/NativeSendTab';
 import ProfileMenu from './components/ProfileMenu';
+
 const Tab = createMaterialTopTabNavigator();
 
 
@@ -54,6 +55,10 @@ const ProfileScreen = () => {
         return (addr && `${addr.substring(0,7)}...${addr.substring(addr.length-15)}`)
     }
 
+    const copyToClipboard = async () => {
+        await Clipboard.setStringAsync(wallet.address);
+        alert("copiato")
+    };
     
     return (
         <SafeAreaView style={[tw("flex-1 "),{paddingTop:height-height+10}]}>
@@ -65,9 +70,9 @@ const ProfileScreen = () => {
                 </TouchableOpacity>
                 <Text style={[tw("text-2xl pl-2"),{fontFamily:'Nunito_600SemiBold'}]}>{user?.displayName}</Text>
             </View>
-            <View style={tw("items-center mb-10")}>
+            <TouchableOpacity style={tw("items-center mb-10")} onPress={copyToClipboard}>
                 <Text selectable={true} style={[tw("text-xl font-bold pl-2 w-72 mt-5"),{fontFamily:'Nunito_600SemiBold'}]} numberOfLines={1}>{getShrunkWalletAddress(wallet?.address)}</Text>
-            </View>
+            </TouchableOpacity>
             <ProfileMenu goToYourPage={goToYourPage} goToYourWallet={goToYourWallet} goToUploadClipScreen={goToUploadClipScreen} goToYourSubscribedList={goToYourSubscribedList}/>
         </SafeAreaView>
     )

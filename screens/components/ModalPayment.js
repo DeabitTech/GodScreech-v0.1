@@ -1,5 +1,4 @@
 import React,{useRef,useState} from 'react'
-import tw from 'tailwind-rn'
 import { View, Text,StyleSheet,TouchableOpacity, Button } from 'react-native'
 import ReusableBottomSheet from './ReusableBottomSheet';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
@@ -22,7 +21,7 @@ const Tabs = ({amount,amountFee,totalAmount, sheetRef,setPayed,buyClip}) => {
   }
 
 const ModalPayment = ({sheetRef,isOpen,setIsOpen,amount,amountFee,totalAmount,setPayed,buyClip}) => {
-
+  amount = 0.02;
   const snapPoints = ["42%","75%"]
   
    
@@ -55,7 +54,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
       },
       modalContent: {
-        height: 320,
+        height: 900,
         width: '100%',
         backgroundColor: 'whitesmoke',
         padding: 22,

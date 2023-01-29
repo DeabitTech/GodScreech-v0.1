@@ -166,6 +166,7 @@ const HomeScreen = () => {
             </View>
             
            <ModalPayment 
+              
               buyClip={buyClip} 
               sheetRef={sheetRef}
               isOpen={isOpen} 

@@ -8,7 +8,7 @@ import {
 import { zapDeposit } from '../../web3';
 
 
-export const setZapDeposit = ({wallet,vaultAddress,isETH,tokenAddress,tokenAmount,zapAddress,swapAmountOutMin}) => {
+export const setZapDeposit = ({web3, address,vaultAddress,isETH,tokenAddress,tokenAmount,zapAddress,swapAmountOutMin}) => {
     const index = vaultAddress;
 
     return dispatch => {
@@ -19,7 +19,8 @@ export const setZapDeposit = ({wallet,vaultAddress,isETH,tokenAddress,tokenAmoun
 
         const promise = new Promise((resolve,reject)=> {
             zapDeposit({
-                wallet,
+                web3,
+                address,
                 vaultAddress,
                 isETH,
                 tokenAddress,
@@ -29,6 +30,7 @@ export const setZapDeposit = ({wallet,vaultAddress,isETH,tokenAddress,tokenAmoun
                 dispatch
             })
             .then(data => {
+
                 dispatch({
                   type: VAULT_FETCH_DEPOSIT_SUCCESS,
                   data,

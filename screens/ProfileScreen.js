@@ -57,7 +57,7 @@ const ProfileScreen = () => {
 
     const copyToClipboard = async () => {
         await Clipboard.setStringAsync(wallet.address);
-        alert("copiato")
+        
     };
     
     return (

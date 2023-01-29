@@ -4,16 +4,18 @@ import tw from 'tailwind-rn'
 import { useWallet } from '../../hooks/useWallet'
 import { useGetVaultsData,useGetBalances } from '../../features/redux/vault/hooks';
 import DepositSection from './vaultComponents/DepositSection'
+import { useConnectWallet } from '../../features/redux/home/connectWallet';
 const FETCH_INTERVAL_MS = 15 * 1000;
 const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyClip,artistName}) => {
     const {vaults, getVaultsData, getVaultsDataPending,getVaultsDataDone } = useGetVaultsData();
     const { tokens, getBalances, getBalancesPending, getBalancesDone } = useGetBalances();
+    const {web3} = useConnectWallet();
     const {wallet} = useWallet();
 
     useEffect(() => {
         const fetch = () => {
           if (wallet && !getBalancesPending) {
-            console.log("eccolooo ",wallet.address)
+           
             getBalances({ address:wallet?.address, tokens });
           }
           if (!getVaultsDataPending) {
@@ -34,7 +36,7 @@ const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyC
     return (
         <View style={tw("mt-3")}>
             <View style={tw("flex-col justify-between py-3 px-5 bg-white mx-3 my-1 rounded-lg")}>
-                <DepositSection wallet={wallet} vault={vault} amountSub={amount}/>
+                <DepositSection wallet={wallet} vault={vault} amountSub={amount} web3={web3}/>
                 <View style={tw("flex-row justify-between")}>
                 <Text style={[tw("text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>Amount</Text>
                 <Text style={[tw("text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>{amount} GOS</Text>

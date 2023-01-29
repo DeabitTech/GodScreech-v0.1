@@ -4,12 +4,12 @@ import BigNumber from 'bignumber.js';
 import { ethers } from 'ethers'
 
 
-export const approval = ({wallet, address, tokenAddress, contractAddress, dispatch}) => {
+export const approval = ({web3, wallet, address, tokenAddress, contractAddress, dispatch}) => {
     return new Promise((resolve,reject)=>{
 
-        const contract = new ethers.Contract(tokenAddress,erc20ABI,wallet);
-        contract.deployed();
-        contract
+        const contract = new web3.eth.Contract(erc20ABI,tokenAddress);
+     
+        contract.methods
         .approve(contractAddress, '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff')
         .on('transactionHash', function (hash) {
             alert(`yee ${hash}`)

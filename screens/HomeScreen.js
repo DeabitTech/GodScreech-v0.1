@@ -16,6 +16,7 @@ import Cassette from '../assets/Cassette.svg'
 
 import GoogleCastComponent from './components/GoogleCastComponent';
 import useVideoSelected from '../hooks/useVideoSelected'
+import { useConnectWallet } from '../features/redux/home/connectWallet'
 
 
 
@@ -34,7 +35,9 @@ const HomeScreen = () => {
     const swipeRef = useRef(null)
     const sheetRef = useRef(null)
     const [isOpen,setIsOpen] = useState(false)
+    const {connectWallet} = useConnectWallet()
     useLayoutEffect(()=>{
+        connectWallet()
         // onSnapshot(doc(db,"users",user.id),snapshotUser=>{
         //   if(snapshotUser.exists() && !wallet){
         //     navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:false,wallet:wallet})

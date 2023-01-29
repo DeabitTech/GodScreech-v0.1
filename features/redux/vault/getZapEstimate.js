@@ -10,12 +10,12 @@ import { convertAmountToRawNumber } from '../../helpers/decimalHelper';
 import BigNumber from 'bignumber.js';
 import Web3 from 'web3';
 export function getZapDepositEstimate({
+    web3,
     wallet,
     zapAddress,
     vaultAddress,
     tokenAddress,
     tokenAmount,
-    web3,
   }) {
     return dispatch => {
       dispatch({
@@ -30,7 +30,7 @@ export function getZapDepositEstimate({
       const promise = new Promise((resolve, reject) => {
         zapDepositEstimate({ wallet, zapAddress, vaultAddress, tokenAddress, tokenAmount,web3 })
           .then(data => {
-            console.log("eeeeee ti vedooo ", data)
+          
             dispatch({
               type: VAULT_FETCH_ZAP_ESTIMATE_SUCCESS,
               data: { zapEstimate: data },

@@ -11,7 +11,7 @@ export const zapDepositEstimate = ({
 }) => {
   const contract = new web3.eth.Contract(uniV3ZapABI,zapAddress);
   
-  console.log("arrivaaaa ",vaultAddress, tokenAddress, tokenAmount)
+ 
   return contract.methods.estimateSwap(vaultAddress, tokenAddress, tokenAmount).call({from:wallet.address});
   // { swapAmountIn uint256, swapAmountOut uint256, swapTokenOut address }
 };

@@ -9,9 +9,9 @@ import { convertAmountToRawNumber } from '../../../features/helpers/decimalHelpe
 import tw from 'tailwind-rn'
 //import { AmmButtonContainer, ButtonMainAction, CheckboxGroup, Container, DepositForm,DepositTitle, FeeInfoSection, FeeSingleInfo, HiddenCheckbox, InputValueContainer, StyledCheckbox, StyledCheckboxContainer, StyledCheckboxLabel } from './style';
 //import { useSnackbar } from 'notistack';
-import Pressable from 'react-native/Libraries/Components/Pressable/Pressable';
-import { View,Text,TouchableOpacity } from 'react-native';
-const DepositSection = ({vault,wallet,amountSub}) => {
+
+import { View,Text,TouchableOpacity,Pressable,ActivityIndicator } from 'react-native';
+const DepositSection = ({vault,wallet,amountSub,web3}) => {
   
     const [checked,setChecked] = useState(false)
     //const {enqueueSnackbar} = useSnackbar()
@@ -22,6 +22,7 @@ const DepositSection = ({vault,wallet,amountSub}) => {
     const {setDeposit,setDepositNativeCoin,setDepositPending} = useSetDeposit();
     const {setZapDeposit,setZapDepositPending} = useSetZapDeposit();
     const { getZapDepositEstimate, getZapEstimatePending } = useGetZapEstimate();
+    const [loading,setLoading] = useState(false);
     //const {getPerformanceFee} = useLastHarvest();
     const {zap,eligibleTokens} = useMemo(()=>{
         const zap = vault.zap;
@@ -40,7 +41,7 @@ const DepositSection = ({vault,wallet,amountSub}) => {
             ],
         };
     },[vault.logo, vault.name, vault.token, vault.tokenAddress, vault.tokenDecimals, vault.zap]);
-    
+   
     const disableDeposit = !vault.zapEstimate && eligibleTokens.length>1
     const [depositSettings,setDepositSettings] = useState({
         tokenIndex: 0,
@@ -195,16 +196,16 @@ const DepositSection = ({vault,wallet,amountSub}) => {
         }));
     };
 
-    const handleApproval = () => {
-        getApproval({
+    const handleApproval = async () => {
+        await getApproval({
             address:wallet.address,
             wallet,
           tokenAddress: depositSettings.token.address,
           contractAddress: depositSettings.depositAddress,
           tokenSymbol: depositSettings.token.symbol,
         })
-          .then(() =>alert(`success`))
-          .catch(error => alert(`success`));
+        .catch(error =>console.log("yeaah"));
+        alert("success")
     };
 
     const handleDepositAmount = e => {
@@ -232,16 +233,19 @@ const DepositSection = ({vault,wallet,amountSub}) => {
                 tokenAmount: convertAmountToRawNumber(deposit.amount, deposit.token.decimals),
                 zapAddress: deposit.depositAddress,
                 swapAmountOutMin: swapAmountOutMin.toFixed(0),
-                wallet
+                address:wallet.address,
+                web3,
+                
             };
-
+            setLoading(!loading);
             setZapDeposit(zapDepositArgs)
-                .then(()=>{
+                .then((res)=>{
+                    setLoading(false);
+                    alert("subscribtion successfull")
                     getBalances({address,web3,tokens});
-                    alert(`success`);
                 })
                 .catch(error=>{
-                    alert(`success`);
+                   
                 })
         }
         else {
@@ -256,17 +260,17 @@ const DepositSection = ({vault,wallet,amountSub}) => {
                 setDeposit(depositArgs)
                   .then(() => {
                     getBalances({ address, web3, tokens });
-                    alert(`success`);
+                    enqueueSnackbar(t('Vault-DepositSuccess'), { variant: 'success' });
                   })
-                  .catch(error => alert(`success`));
+                  .catch(error => enqueueSnackbar(t('Vault-DepositError', { error }), { variant: 'error' }));
               } else {
                 setDepositNativeCoin(depositArgs)
                   .then(() => {
                       getBalances({ address, web3, tokens });
-                      alert(`success`);
+                      enqueueSnackbar(t('Vault-DepositSuccess'), { variant: 'success' });
                   })
                   .catch(error =>
-                    alert(`success`)
+                    enqueueSnackbar(t('Vault-DepositError', { error }), { variant: 'error' })
                   );
               }
         }
@@ -331,13 +335,13 @@ const DepositSection = ({vault,wallet,amountSub}) => {
             <View style={tw("flex flex-row items-center justify-center")}>
                {depositSettings.isNeedApproval ?
                     (
-                        <TouchableOpacity style={tw("w-full p-3 rounded-xl bg-green-400 items-center mt-5 text-white")} onPress={handleApproval}><Text>approva</Text></TouchableOpacity>
+                        <TouchableOpacity style={tw("w-full p-3 rounded-xl bg-green-400 items-center mt-5 text-white")} onPress={handleApproval}><Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>{loading ? <ActivityIndicator size={30} color="white"/> : 'approve'}</Text></TouchableOpacity>
                     )
                     :
                     (
                         <TouchableOpacity  style={tw("w-full p-3 rounded-xl bg-yellow-300 items-center mt-5 text-white")} onPress={handleDepositAmount} disabled={disableDeposit}>
                             {/* {t('Vault-DepositButton')} */}
-                            <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>{disableDeposit ? 'attempt estimate...' : 'deposit now'}</Text>
+                            <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>{disableDeposit ? <ActivityIndicator size={30} color="white"/> : loading ? <ActivityIndicator size={30} color="white"/> : 'deposit now'}</Text>
                         </TouchableOpacity>
                         
                     )

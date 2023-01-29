@@ -7,7 +7,7 @@ import {
 } from './constants';
 import {approval} from '../../web3/approval';
 
-export const getApproval = ({address,wallet,tokenAddress,contractAddress,tokenSymbol}) => {
+export const getApproval = ({web3,address,wallet,tokenAddress,contractAddress,tokenSymbol}) => {
     console.log("ehioooo ", address, wallet, tokenAddress)
     return dispatch => {
         dispatch({
@@ -17,6 +17,7 @@ export const getApproval = ({address,wallet,tokenAddress,contractAddress,tokenSy
 
         const promise = new Promise((resolve,reject)=> {
             approval({
+                web3,
                 wallet,
                 address,
                 tokenAddress,
@@ -24,6 +25,7 @@ export const getApproval = ({address,wallet,tokenAddress,contractAddress,tokenSy
                 dispatch
             })
             .then(data => {
+                alert("approve success")
                 dispatch({
                     type: VAULT_FETCH_APPROVAL_SUCCESS,
                     data: {allowance: data},

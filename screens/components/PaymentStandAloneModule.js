@@ -2,7 +2,7 @@ import React from 'react'
 import { View, Text,TouchableOpacity } from 'react-native'
 import tw from 'tailwind-rn'
 
-const PaymentStandAloneModule = ({isVisible,setIsVisible,amount,amountFee,totalAmount}) => {
+const PaymentStandAloneModule = ({isVisible,setIsVisible,amount,amountFee,totalAmount, rentModuleLabels}) => {
     return (
         <View style={tw("mt-3")}>
             <View style={tw("flex-col justify-between py-3 px-5 bg-white mx-3 my-1 rounded-lg")}>

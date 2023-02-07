@@ -2,7 +2,7 @@ import React from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import tw from 'tailwind-rn'
 
-const ArtistPoolPreview = ({artistPhoto,artistName}) => {
+const ArtistPoolPreview = ({artistPhoto,artistName,artistPoolPreviewLabels}) => {
   return (
     <View style={tw("justify-start w-full p-5")}>
         <View style={tw("bg-green-400  flex-col rounded-xl w-full h-full")}>
@@ -12,19 +12,19 @@ const ArtistPoolPreview = ({artistPhoto,artistName}) => {
             </View>
             <View style={tw("flex-col px-10 mt-10")}>
                 <View style={tw("flex-row w-full justify-between mb-5")}>
-                    <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>Deposito</Text>
+                    <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>{artistPoolPreviewLabels?.deposit}</Text>
                     <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>10000</Text>
                 </View>
                 <View style={tw("flex-row w-full justify-between mb-5")}>
-                    <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>Balance</Text>
+                    <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>{artistPoolPreviewLabels?.balance}</Text>
                     <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>10000</Text>
                 </View>
                 <View style={tw("flex-row w-full justify-between mb-5")}>
-                    <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>APY</Text>
+                    <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>{artistPoolPreviewLabels?.apy}</Text>
                     <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>10000</Text>
                 </View>
                 <View style={tw("flex-row w-full justify-between mb-5")}>
-                    <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>TVL</Text>
+                    <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>{artistPoolPreviewLabels?.tvl}</Text>
                     <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>10000</Text>
                 </View>
                 <View style={tw("flex-row w-full justify-between mb-5")}>

@@ -7,27 +7,29 @@ import PaymentStandAloneModule from './PaymentStandAloneModule';
 
 const Tab = createMaterialTopTabNavigator();
 
-const Tabs = ({amount,amountFee,totalAmount, sheetRef,setPayed,buyClip}) => {
+const Tabs = ({amount,amountFee,totalAmount, sheetRef,setPayed,buyClip, modalPaymentLabels, subscriptionModuleLabels, rentModuleLabels}) => {
+  
     return (
       <Tab.Navigator screenOptions={{tabBarLabelStyle: { fontSize: 16,fontFamily:'Nunito_600SemiBold' }}}>
-        <Tab.Screen name="Subscribe">
-          {()=><SubscriptionModule buyClip={buyClip} amount={amount} amountFee={amountFee} sheetRef={sheetRef} setPayed={setPayed}/>}
+        <Tab.Screen name={modalPaymentLabels?.subsTitle}>
+          {()=><SubscriptionModule buyClip={buyClip} amount={amount} amountFee={amountFee} sheetRef={sheetRef} setPayed={setPayed} subscriptionModuleLabels={subscriptionModuleLabels}/>}
         </Tab.Screen>
-        <Tab.Screen name="Pay Just a Clip">
-        {()=><PaymentStandAloneModule amount={amount} amountFee={amountFee} />}
+        <Tab.Screen name={modalPaymentLabels?.rentTitle}>
+        {()=><PaymentStandAloneModule amount={amount} amountFee={amountFee} rentModuleLabels={rentModuleLabels} />}
         </Tab.Screen>
       </Tab.Navigator>
     );
   }
 
-const ModalPayment = ({sheetRef,isOpen,setIsOpen,amount,amountFee,totalAmount,setPayed,buyClip}) => {
+const ModalPayment = ({sheetRef,isOpen,setIsOpen,amount,amountFee,totalAmount,setPayed,buyClip,modalPaymentLabels}) => {
+  
   amount = 0.02;
   const snapPoints = ["42%","75%"]
   
    
-    const _renderModalContent = () => (
+    const _renderModalContent = (modalPaymentLabels) => (
         <View style={styles.modalContent}>
-          <Tabs buyClip={buyClip} amount={amount} sheetRef={sheetRef} amountFee={amountFee} totalAmount={totalAmount} setPayed={setPayed} />
+          <Tabs buyClip={buyClip} amount={amount} sheetRef={sheetRef} amountFee={amountFee} totalAmount={totalAmount} setPayed={setPayed} modalPaymentLabels={modalPaymentLabels} />
           
         </View>
     )
@@ -40,7 +42,7 @@ const ModalPayment = ({sheetRef,isOpen,setIsOpen,amount,amountFee,totalAmount,se
         setIsOpen={setIsOpen} 
         
         >
-          {_renderModalContent()}
+          {_renderModalContent(modalPaymentLabels)}
         </ReusableBottomSheet>
     )
 }

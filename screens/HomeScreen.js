@@ -17,10 +17,12 @@ import Cassette from '../assets/Cassette.svg'
 import GoogleCastComponent from './components/GoogleCastComponent';
 import useVideoSelected from '../hooks/useVideoSelected'
 import { useConnectWallet } from '../features/redux/home/connectWallet'
+import { cms } from '../cms'
 
 
 
 const HomeScreen = () => {
+    const {homeScreen} =  cms
     const [isArtist,setIsArtist] = useState(false)
     const [isVisible,setIsVisible] = useState(false)
     const [payed,setPayed] = useState(false)
@@ -111,8 +113,8 @@ const HomeScreen = () => {
                     }
                 </TouchableOpacity>
                 <TouchableOpacity style={tw("flex-row items-center")}>
-                  <Text style={[tw("text-3xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>God</Text>
-                  <Text style={[tw("text-3xl text-yellow-300"),{fontFamily:'Nunito_600SemiBold'}]}>Screech</Text>
+                  <Text style={[tw("text-3xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>{homeScreen?.mainTitle0}</Text>
+                  <Text style={[tw("text-3xl text-yellow-300"),{fontFamily:'Nunito_600SemiBold'}]}>{homeScreen?.mainTitle1}</Text>
                 </TouchableOpacity>
                 <GoogleCastComponent clip={videoSelected}/>
                 <TouchableOpacity onPress={()=>navigation.navigate("Chat")}>
@@ -169,12 +171,14 @@ const HomeScreen = () => {
             </View>
             
            <ModalPayment 
-              
               buyClip={buyClip} 
               sheetRef={sheetRef}
               isOpen={isOpen} 
               setIsOpen={setIsOpen} 
-              setPayed={setPayed} amount={contents[cardIndex]?.price}/>
+              setPayed={setPayed} amount={contents[cardIndex]?.price}
+              modalPaymentLabels={homeScreen?.modalPaymentLabels}
+              subscriptionModuleLabels={homeScreen?.subscriptionModule}
+              rentModuleLabels={homeScreen?.rentModuleLabels}/>
           
         </SafeAreaView>
     )

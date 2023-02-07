@@ -11,7 +11,7 @@ import tw from 'tailwind-rn'
 //import { useSnackbar } from 'notistack';
 
 import { View,Text,TouchableOpacity,Pressable,ActivityIndicator } from 'react-native';
-const DepositSection = ({vault,wallet,amountSub,web3}) => {
+const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDisableButton}) => {
   
     const [checked,setChecked] = useState(false)
     //const {enqueueSnackbar} = useSnackbar()
@@ -59,6 +59,7 @@ const DepositSection = ({vault,wallet,amountSub,web3}) => {
         swapAmountOut: vault.zapEstimate?.swapAmountOut,
     })
 
+
     useDeepCompareEffect(()=>{
         if (depositSettings.amount.isZero()) return;
         if (depositSettings.isZap) {
@@ -86,7 +87,11 @@ const DepositSection = ({vault,wallet,amountSub,web3}) => {
           isNeedApproval: allowance.isZero() || prevState.amount.isGreaterThan(allowance),
           amount:new BigNumber(amountSub).decimalPlaces(18)
         }));
-        console.log("ma almeno ce passaa da qua  ", depositSettings.isZap)
+        setDepositSubSettings(prevState => ({
+            ...prevState,
+            isNeedApproval: allowance.isZero() || prevState.amount.isGreaterThan(allowance),
+            amount:new BigNumber(amountSub).decimalPlaces(18)
+          }));
         if (depositSettings.isZap) {
             getZapDepositEstimate({
                     wallet,
@@ -98,6 +103,12 @@ const DepositSection = ({vault,wallet,amountSub,web3}) => {
                     depositSettings.token.decimals
                     ),
                 });
+            console.log("vediamo qua la presenza ", (!vault.zapEstimate && eligibleTokens.length>1), vault.zapEstimate)
+            setDepositSubSettings(prevState=>({
+                ...prevState,
+                swapAmountOut: vault.zapEstimate?.swapAmountOut
+            }))
+            setDisableButton(!vault.zapEstimate && eligibleTokens.length>1)    
             
         }
     }, [depositSettings.depositAddress, depositSettings.token.symbol, tokens]);
@@ -138,63 +149,74 @@ const DepositSection = ({vault,wallet,amountSub,web3}) => {
         depositAddress: spender,
         isNeedApproval: allowance.isZero(),
         }));
+        setDepositSubSettings(prevState => ({
+            ...prevState,
+            tokenIndex: eligibleTokens.findIndex(tok=>tok.symbol===token.symbol),
+            isZap: isZap,
+            token: token,
+            //amount: new BigNumber(0), it's necessary put here the price calculated in whitch token selected
+             slider: 0,
+            input: '0.0',
+            depositAddress: spender,
+            isNeedApproval: allowance.isZero(),
+        }));
     }
 
-    const handleSliderChange = event => {
+    // const handleSliderChange = event => {
        
-        let sliderInt = Number(event.target.value); 
-        handleSliderChangeCommitted(sliderInt)
-    };
+    //     let sliderInt = Number(event.target.value); 
+    //     handleSliderChangeCommitted(sliderInt)
+    // };
 
-    const handleSliderChangeCommitted = (sliderInt) => {
-        const total = tokenBalance(depositSettings.token.symbol);
-        let amount = new BigNumber(0);
-        if (sliderInt > 0 && sliderInt < 100) {
-          amount = total.times(sliderInt).div(100).decimalPlaces(8);
-        }
-        if (sliderInt === 100) {
-          amount = total;
-        }
-        const allowance = new BigNumber(
-          tokens[depositSettings.token.symbol].allowance[depositSettings.depositAddress]
-        );
+    // const handleSliderChangeCommitted = (sliderInt) => {
+    //     const total = tokenBalance(depositSettings.token.symbol);
+    //     let amount = new BigNumber(0);
+    //     if (sliderInt > 0 && sliderInt < 100) {
+    //       amount = total.times(sliderInt).div(100).decimalPlaces(8);
+    //     }
+    //     if (sliderInt === 100) {
+    //       amount = total;
+    //     }
+    //     const allowance = new BigNumber(
+    //       tokens[depositSettings.token.symbol].allowance[depositSettings.depositAddress]
+    //     );
     
-        setDepositSettings(prevState => ({
-          ...prevState,
-          amount: amount,
-          slider: sliderInt,
-          input: amount.toFormat(),
-          isNeedApproval: allowance.isZero(),
-        }));
-    };
+    //     setDepositSettings(prevState => ({
+    //       ...prevState,
+    //       amount: amount,
+    //       slider: sliderInt,
+    //       input: amount.toFormat(),
+    //       isNeedApproval: allowance.isZero(),
+    //     }));
+    // };
 
-    const handleMax = (e) => {
-        e.preventDefault();
-        handleSliderChangeCommitted(100);
-    };
+    // const handleMax = (e) => {
+    //     e.preventDefault();
+    //     handleSliderChangeCommitted(100);
+    // };
 
-    const handleInputAmountChange = event => {
-        const input = event.target.value.replace(/[,]+/, '').replace(/[^0-9.]+/, '');
-        let amount = new BigNumber(input);
-        const total = tokenBalance(depositSettings.token.symbol);
-        if (amount.isNaN()) amount = new BigNumber(0);
+    // const handleInputAmountChange = event => {
+    //     const input = event.target.value.replace(/[,]+/, '').replace(/[^0-9.]+/, '');
+    //     let amount = new BigNumber(input);
+    //     const total = tokenBalance(depositSettings.token.symbol);
+    //     if (amount.isNaN()) amount = new BigNumber(0);
     
-        amount = amount.decimalPlaces(depositSettings.token.decimals);
-        if (amount.isGreaterThan(total)) amount = total;
+    //     amount = amount.decimalPlaces(depositSettings.token.decimals);
+    //     if (amount.isGreaterThan(total)) amount = total;
     
-        const sliderInt = total.isZero() ? 0 : amount.times(100).dividedToIntegerBy(total).toNumber();
-        const allowance = new BigNumber(
-          tokens[depositSettings.token.symbol].allowance[depositSettings.depositAddress]
-        );
+    //     const sliderInt = total.isZero() ? 0 : amount.times(100).dividedToIntegerBy(total).toNumber();
+    //     const allowance = new BigNumber(
+    //       tokens[depositSettings.token.symbol].allowance[depositSettings.depositAddress]
+    //     );
     
-        setDepositSettings(prevState => ({
-          ...prevState,
-          amount: amount,
-          slider: sliderInt,
-          input: amount.isEqualTo(input) ? input : amount.toFormat(),
-          isNeedApproval: allowance.isZero(),
-        }));
-    };
+    //     setDepositSettings(prevState => ({
+    //       ...prevState,
+    //       amount: amount,
+    //       slider: sliderInt,
+    //       input: amount.isEqualTo(input) ? input : amount.toFormat(),
+    //       isNeedApproval: allowance.isZero(),
+    //     }));
+    // };
 
     const handleApproval = async () => {
         await getApproval({
@@ -277,29 +299,28 @@ const DepositSection = ({vault,wallet,amountSub,web3}) => {
     }
     
    
-
+    const tokenSelectionClassess = "text-center text-xl"
 
     return (
         <View>
             <View style={tw("flex flex-col")}>
                 <Text style={[tw("text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>Subscribe with your LP or ZAP</Text>
                 
-                <View style={tw("flex justify-start w-full flex-col")} >
+                <View style={tw("flex justify-center items-center w-full flex-col")} >
                     {
                         eligibleTokens.map((token,i) => (
-                            <Pressable style={tw("text-center")} key={i} onPress={()=>handleTokenChange(token)}>
-                                {/* <View id={token.symbol} name='token-zap' value={i} class={tw("form-check-input appearance-none rounded-full h-4 w-4 border border-gray-300 bg-white checked:bg-blue-600 checked:border-blue-600 focus:outline-none transition duration-200 mt-1 align-top bg-no-repeat bg-center bg-contain float-left mr-2 cursor-pointer")} type="radio" checked={depositSettings.tokenIndex ===i? true : false}>
-
-                                </View> */}
-                                <Text style={[tw(""),{fontFamily:'Nunito_600SemiBold'}]} for="flexRadioDefault2">
+                            <TouchableOpacity style={tw(tokenSelectionClassess)} key={i} onPress={()=>{handleTokenChange(token);}}>
+                               
+                                
+                                <Text style={[tw("text-left"),{fontFamily:'Nunito_600SemiBold'}]} for="flexRadioDefault2">
                                 {tokenBalance(token.symbol.toUpperCase()).decimalPlaces(8, BigNumber.ROUND_DOWN).toFormat()}{' '}{token.symbol}
                                 </Text>
-                            </Pressable>
+                            </TouchableOpacity>
                         ))
                     }
                 </View>
                 <View style={tw("flex flex-row")}>
-                    <TouchableOpacity style={tw("w-1/2 p-3 rounded-xl bg-green-400 items-center mt-5")} onPress={()=>window.open(vault.buyTokenUrl)}>
+                    <TouchableOpacity style={tw("w-1/2 p-3 rounded-xl bg-green-400 items-center mt-5 ")} onPress={()=>window.open(vault.buyTokenUrl)}>
                         {/* {t('Buy-Token')} */}
                         <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>
                         Buy token
@@ -339,10 +360,11 @@ const DepositSection = ({vault,wallet,amountSub,web3}) => {
                     )
                     :
                     (
-                        <TouchableOpacity  style={tw("w-full p-3 rounded-xl bg-yellow-300 items-center mt-5 text-white")} onPress={handleDepositAmount} disabled={disableDeposit}>
-                            {/* {t('Vault-DepositButton')} */}
-                            <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>{disableDeposit ? <ActivityIndicator size={30} color="white"/> : loading ? <ActivityIndicator size={30} color="white"/> : 'deposit now'}</Text>
-                        </TouchableOpacity>
+                        null
+                        // <TouchableOpacity  style={tw("w-full p-3 rounded-xl bg-yellow-300 items-center mt-5 text-white")} onPress={handleDepositAmount} disabled={disableDeposit}>
+                        //     {/* {t('Vault-DepositButton')} */}
+                        //     <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>{disableDeposit ? <ActivityIndicator size={30} color="white"/> : loading ? <ActivityIndicator size={30} color="white"/> : 'deposit now'}</Text>
+                        // </TouchableOpacity>
                         
                     )
 

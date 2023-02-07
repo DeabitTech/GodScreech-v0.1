@@ -7,7 +7,7 @@ import { db } from '../../firebase'
 import { useAuth } from '../../hooks/useAuth'
 import useDataStorage from '../../hooks/useDataStorage'
 
-const ChatList = () => {
+const ChatList = ({chatListLabels}) => {
     const {user} = useAuth()
    
     const {fetchSubscribersChats,subscriChats} = useDataStorage()
@@ -39,7 +39,7 @@ const ChatList = () => {
         ) :
         (
          <View style={tw("p-5")}>
-             <Text style={tw("text-center text-lg")}>Non hai subscription attive al momento</Text>
+             <Text style={tw("text-center text-lg")}>{chatListLabels.chatListEmpty}</Text>
          </View>   
         )
     

@@ -13,6 +13,7 @@ import ReusableBottomSheet from './components/ReusableBottomSheet';
 import ArtistPoolPreview from './components/ArtistPoolPreview';
 import useDataStorage from '../hooks/useDataStorage';
 import { useAuth } from '../hooks/useAuth';
+import { cms } from '../cms';
 
 const Tab = createMaterialTopTabNavigator();
 const Tabs = () => {
@@ -27,6 +28,7 @@ const Tabs = () => {
 
 
 const ArtistScreen = () => {
+    const {artistScreen} = cms;
     const {user} = useAuth()
     const {height} = useCorrectHeight()
     const {params} = useRoute()
@@ -57,11 +59,11 @@ const ArtistScreen = () => {
                 </TouchableOpacity>
                 <View style={tw("flex-row justify-between")}>
                     <TouchableOpacity style={tw("flex-col mr-5")}>
-                        <Text style={[tw("text-lg pl-2"),{fontFamily:'Nunito_600SemiBold'}]}>Contents</Text>
+                        <Text style={[tw("text-lg pl-2"),{fontFamily:'Nunito_600SemiBold'}]}>{artistScreen?.titleContents}</Text>
                         <Text style={[tw("text-xl text-center pl-2"),{fontFamily:'Nunito_700Bold'}]}>{`${filteredContents?.length}`}</Text> 
                     </TouchableOpacity>
                     <TouchableOpacity style={tw("flex-col")}>
-                        <Text style={[tw("text-lg pl-2"),{fontFamily:'Nunito_600SemiBold'}]}>Follower</Text>
+                        <Text style={[tw("text-lg pl-2"),{fontFamily:'Nunito_600SemiBold'}]}>{artistScreen?.titleFollower}</Text>
                         <Text style={[tw("text-xl text-center pl-2"),{fontFamily:'Nunito_700Bold'}]}>{followers ? `${followers}`: `0`}</Text> 
                     </TouchableOpacity>
 
@@ -70,17 +72,17 @@ const ArtistScreen = () => {
             <View style={tw("flex-row items-center justify-between px-3   mb-5")}>
                 {isSubscribed && 
                 <TouchableOpacity style={tw("w-44 p-3 rounded-xl bg-yellow-300 items-center mt-5")}>
-                    <Text style={tw("text-center text-white text-xl")}>Chat now</Text>
+                    <Text style={tw("text-center text-white text-xl")}>{artistScreen?.chatNow}</Text>
                 </TouchableOpacity>
                 }
                 {
                 !isLoggedUser ?
                 <TouchableOpacity style={tw("w-44 p-3 rounded-xl bg-green-400 items-center mt-5")} onPress={()=>{sheetRef.current?.snapToIndex(0), setIsOpen(true)}}>
-                    <Text style={tw("text-center text-white text-xl")}>{isSubscribed?'your subscription':'subscribe now'}</Text>
+                    <Text style={tw("text-center text-white text-xl")}>{isSubscribed?artistScreen?.yourSub:artistScreen?.subNow}</Text>
                 </TouchableOpacity>
                 :
                 <TouchableOpacity style={tw("w-44 p-3 rounded-xl bg-green-400 items-center mt-5")} onPress={()=>{sheetRef.current?.snapToIndex(0), setIsOpen(true)}}>
-                    <Text style={tw("text-center text-white text-xl")}>Your Pool</Text>
+                    <Text style={tw("text-center text-white text-xl")}>{arstistScreen?.yourPool}</Text>
                 </TouchableOpacity>
                 }
             </View>
@@ -92,7 +94,7 @@ const ArtistScreen = () => {
                  isOpen={isOpen}
                  setIsOpen={setIsOpen}   
             >
-                <ArtistPoolPreview artistPhoto={artistPhoto} artistName={artistName}/>
+                <ArtistPoolPreview artistPhoto={artistPhoto} artistName={artistName} artistPoolPreviewLabels={artistScreen?.artistPoolPreviewLabels}/>
             </ReusableBottomSheet>
         </SafeAreaView> 
     )

@@ -12,6 +12,7 @@ import ProfileScreen from './screens/ProfileScreen';
 import UploadClipScreen from './screens/UploadClipScreen';
 import WalletScreen from './screens/WalletScreen';
 import SubscribedListScreen from './screens/SubscribedListScreen';
+import ArtistVaultConfigScreen from './screens/ArtistVaultConfigScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -29,15 +30,15 @@ const StackNavigator = () => {
             {userLogged ?
             (<>
             <Stack.Group>
-
-            <Stack.Screen name="Home" component={HomeScreen}/>
-            <Stack.Screen name="Chat" component={ChatScreen}/>
-            <Stack.Screen name="Message" component={MessageScreen}/>
-            <Stack.Screen name="ArtistContents" component={ArtistScreen}/>
-            <Stack.Screen name="Profile" component={ProfileScreen}/>
-            <Stack.Screen name="UploadClip" component={UploadClipScreen}/>
-            <Stack.Screen name="Wallet" component={WalletScreen}/>
-            <Stack.Screen name="SubscribedList" component={SubscribedListScreen}/>
+                <Stack.Screen name="Home" component={HomeScreen}/>
+                <Stack.Screen name="Chat" component={ChatScreen}/>
+                <Stack.Screen name="Message" component={MessageScreen}/>
+                <Stack.Screen name="ArtistContents" component={ArtistScreen}/>
+                <Stack.Screen name="Profile" component={ProfileScreen}/>
+                <Stack.Screen name="UploadClip" component={UploadClipScreen}/>
+                <Stack.Screen name="Wallet" component={WalletScreen}/>
+                <Stack.Screen name="SubscribedList" component={SubscribedListScreen}/>
+                <Stack.Screen name="ArtistVaultConfig" component={ArtistVaultConfigScreen}/>
             </Stack.Group>
             <Stack.Group screenOptions={{presentation:"modal"}}>
                 <Stack.Screen name="Register" component={RegisterScreen}/> 

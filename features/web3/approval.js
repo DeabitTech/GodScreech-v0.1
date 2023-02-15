@@ -1,7 +1,7 @@
 import { erc20ABI} from '../config';
 import BigNumber from 'bignumber.js';
 
-import { ethers } from 'ethers'
+
 
 
 export const approval = ({web3, wallet, address, tokenAddress, contractAddress, dispatch}) => {
@@ -11,6 +11,7 @@ export const approval = ({web3, wallet, address, tokenAddress, contractAddress, 
      
         contract.methods
         .approve(contractAddress, '0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff')
+        .send({from:address})
         .on('transactionHash', function (hash) {
             alert(`yee ${hash}`)
              

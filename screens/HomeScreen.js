@@ -159,8 +159,8 @@ const HomeScreen = () => {
                   <HomeClip key={card?.id} allContents={contents} video={card?.video} authorId={card?.authorId} authorName={card?.authorName} authorPhoto={card?.authorPhoto} style={styles.cardShadow} swipeRef={swipeRef}/>
                     
                 ):(
-                  <View style={[tw("relative bg-white h-full overflow-hidden"),styles.cardShadow]}>
-                  <Cassette height="100%" width="100%" viewBox="0 50 230 148"
+                  <View style={[tw("relative h-3/4 w-full overflow-hidden"),styles.cardShadow]}>
+                  <Cassette height="100%" width="100%" 
                     
                   />
                 </View>
@@ -189,6 +189,7 @@ export default HomeScreen
 const styles = StyleSheet.create({
  
   cardShadow:{
+    
     borderRadius:30,
     shadowColor: "#000",
     shadowOffset:{

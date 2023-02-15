@@ -1,18 +1,18 @@
 import { vaultABI} from '../config';
-import { ethers } from 'ethers';
 
-export const deposit = async ({wallet,address,isAll,amount,contractAddress,dispatch}) => {
-    const contract = ethers.Contract(vaultABI,contractAddress,wallet);
-    const data = await _deposit({isAll,amount,contract,dispatch});
+
+export const deposit = async ({web3,address,isAll,amount,contractAddress,dispatch}) => {
+    const contract = new web3.eth.Contract(vaultABI,contractAddress);
+    const data = await _deposit({web3,address,isAll,amount,contract,dispatch});
     return data;
 }
 
-const _deposit = ({isAll,amount,contract,dispatch}) => {
+const _deposit = ({web3,address,isAll,amount,contract,dispatch}) => {
     return new Promise((resolve,reject)=>{
         if(isAll){
-            contract
+            contract.methods
                 .depositAll()
-                
+                .send({from:address})
                 .on('transactionHash', hash => {
                     
                 })
@@ -25,9 +25,9 @@ const _deposit = ({isAll,amount,contract,dispatch}) => {
                 })
         }
         else {
-            contract
+            contract.methods
                 .deposit(amount)
-                
+                .send({from:address})
                 .on('transactionHash', hash => {
                     
                 })

@@ -51,6 +51,10 @@ const ProfileScreen = () => {
         navigation.navigate("SubscribedList")
     }
 
+    const goToConfigvault = () => {
+        navigation.navigate("ArtistVaultConfig");
+    }
+
     const getShrunkWalletAddress = (addr) => {
         return (addr && `${addr.substring(0,7)}...${addr.substring(addr.length-15)}`)
     }
@@ -59,6 +63,8 @@ const ProfileScreen = () => {
         await Clipboard.setStringAsync(wallet.address);
         
     };
+
+
     
     return (
         <SafeAreaView style={[tw("flex-1 "),{paddingTop:height-height+10}]}>
@@ -73,7 +79,7 @@ const ProfileScreen = () => {
             <TouchableOpacity style={tw("items-center mb-10")} onPress={copyToClipboard}>
                 <Text selectable={true} style={[tw("text-xl font-bold pl-2 w-72 mt-5"),{fontFamily:'Nunito_600SemiBold'}]} numberOfLines={1}>{getShrunkWalletAddress(wallet?.address)}</Text>
             </TouchableOpacity>
-            <ProfileMenu goToYourPage={goToYourPage} goToYourWallet={goToYourWallet} goToUploadClipScreen={goToUploadClipScreen} goToYourSubscribedList={goToYourSubscribedList}/>
+            <ProfileMenu goToYourPage={goToYourPage} goToYourWallet={goToYourWallet} goToUploadClipScreen={goToUploadClipScreen} goToYourSubscribedList={goToYourSubscribedList} goToConfigvault={goToConfigvault} isArtist={user?.isArtist}/>
         </SafeAreaView>
     )
 }

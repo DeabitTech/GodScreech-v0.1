@@ -1,6 +1,9 @@
 import { reducer as connectWalletReducer } from './connectWallet';
+import {reducer as artistAMMConfigReducer} from './setArtistAMMConfig';
+import {reducer as artistStrategyConfigReducer} from './setArtistStrategyConfig';
+import {reducer as artistVaultConfigReducer} from './setArtistVaultConfig';
 
-const reducers = [connectWalletReducer];
+const reducers = [connectWalletReducer,artistAMMConfigReducer,artistStrategyConfigReducer,artistVaultConfigReducer];
 
 const initialState = {
   address: '',

@@ -164,7 +164,7 @@ export function useGetBalances() {
     );
   
     const tokenBalance = tokenSymbol => {
-      
+     // console.log("qui i token ",tokens["BNB"])
       return byDecimals(tokens[tokenSymbol]?.tokenBalance || 0, tokens[tokenSymbol]?.decimals);
     };
   

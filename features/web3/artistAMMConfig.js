@@ -1,13 +1,13 @@
 import { artistAMMConfigABI } from "../config/abi";
 import { getArtistConfigAddresses } from "../helpers/getNetworkData";
 
-export const artistAMMConfig = ({web3,tokenName,tokenSymbol,artistAddress}) => {
+export const artistAMMConfig = (web3,tokenName,tokenSymbol,artistAddress) => {
     const {artistAMMConfig} = getArtistConfigAddresses;
-
+    console.log("arrivo quii ");
     return new Promise((resolve,reject)=>{
         const contract = new web3.eth.Contract(artistAMMConfigABI,artistAMMConfig);
-        contract.methods.artistConfig(tokenName,tokenSymbol)
-        .send({from:artistAddress})
+        contract.methods.artistConf(tokenName,tokenSymbol)
+        .send({from:artistAddress,gas:4800000})
         .on('transactionHash', function (hash) {
             alert(`yee ${hash}`)
              
@@ -23,4 +23,16 @@ export const artistAMMConfig = ({web3,tokenName,tokenSymbol,artistAddress}) => {
                 reject(error);
             })
     })
+}
+
+
+export const getCoupleArtistAMMConfig = ({web3,artistAddress}) => {
+    const {artistAMMConfig} = getArtistConfigAddresses;
+    const contract = new web3.eth.Contract(artistAMMConfigABI,artistAMMConfig);
+    const artistCoupleAMMConfig = contract.methods.getArtistAMMBook().call({from:artistAddress});
+    return artistCoupleAMMConfig;
+
+        
+    
+
 }

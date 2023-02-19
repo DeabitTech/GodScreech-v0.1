@@ -70,6 +70,15 @@ contract ArtistAMMConfig is Ownable {
         router = _router;
     }
 
+    function getArtistAMMBook() external view returns (address pair,address artistToken){
+        address[] memory couple = artistsAMMBook[msg.sender];
+        pair = couple[1];
+        artistToken = couple[0];
+
+
+
+    }
+
     function setArtistStrategyConfManager(address _artistStrategyConfManager) external onlyOwner returns(bool isok) {
         artistStrategyConfManager = _artistStrategyConfManager;
         isok = true;

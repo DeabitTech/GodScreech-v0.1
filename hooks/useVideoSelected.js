@@ -7,7 +7,7 @@ export const VideoForCastProvider = ({children}) => {
     const [videoSelected,setVideoSelected] =  useState("");
     
     const getVideoSelected = (video) => {
-        console.log('vediamoooo ', video)
+      
         setVideoSelected(video);
     }
     

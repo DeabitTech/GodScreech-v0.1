@@ -6,6 +6,7 @@ import {reducer as getApproval} from './getApproval';
 import {reducer as setDeposit} from './setDeposit';
 import {reducer as setZapDeposit} from './setZapDeposit';
 import {reducer as getZapEstimate} from './getZapEstimate';
+import {reducer as getInitialVaultState} from './getInitialVaultState';
 // import {reducer as getHarvest} from './getHarvest';
 // import {reducer as getWithdraw} from './getWithdraw';
 // import {reducer as getLastHarvest} from './getLastHarvest';
@@ -19,6 +20,7 @@ const reducers = [
   setDeposit,
   setZapDeposit,
   getZapEstimate,
+  getInitialVaultState,
 //   getHarvest,
 //   getWithdraw,
 //   getLastHarvest,

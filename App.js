@@ -11,6 +11,7 @@ import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import { VideoForCastProvider } from './hooks/useVideoSelected';
 import {Provider} from 'react-redux';
 import store from './features/redux/store';
+import { getInitialVaultState } from './features/redux/vault/getInitialVaultState';
 
 export default function App() {
   let [fontLoaded] = useFonts({
@@ -18,9 +19,12 @@ export default function App() {
     Nunito_200ExtraLight,
     Nunito_700Bold
   })
+  
+  store.dispatch(getInitialVaultState);
 
 
-  return fontLoaded && (
+
+  return fontLoaded  && (
     <Provider store={store}>
       <NavigationContainer>
         <HeightProvider>

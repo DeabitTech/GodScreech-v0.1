@@ -1,13 +1,13 @@
 import { artistStrategyConfigABI } from "../config/abi";
 import { getArtistConfigAddresses } from "../helpers/getNetworkData";
 
-export const artistStrategyConfig = ({web3,artistAddress}) => {
-    const {artistStrategyConfig} = getArtistConfigAddresses;
+export const artistStrategyConfig = (web3,artistAddress) => {
+    const {artistStrategyConfigManager} = getArtistConfigAddresses;
 
     return new Promise((resolve,reject)=>{
-        const contract = new web3.eth.Contract(artistStrategyConfigABI,artistStrategyConfig);
+        const contract = new web3.eth.Contract(artistStrategyConfigABI,artistStrategyConfigManager);
         contract.methods.artistStrategy()
-        .send({from:artistAddress})
+        .send({from:artistAddress,gas:3500000})
         .on('transactionHash', function (hash) {
             alert(`yee ${hash}`)
              
@@ -23,4 +23,12 @@ export const artistStrategyConfig = ({web3,artistAddress}) => {
                 reject(error);
             })
     })
+}
+
+export const getCoupleArtistVaultConfig = (web3,artistAddress) => {
+    const {artistStrategyConfigManager} = getArtistConfigAddresses;
+    const contract = new web3.eth.Contract(artistStrategyConfigABI,artistStrategyConfigManager);
+    const artistCoupleAMMConfig = contract.methods.getArtistVaultBook().call({from:artistAddress});
+  
+    return artistCoupleAMMConfig;
 }

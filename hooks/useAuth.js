@@ -56,13 +56,13 @@ export const AuthProvider = ({children}) => {
         
         const {data } =supabase.auth.onAuthStateChange(
             async (_event,session)=>{
-                console.log("esploriamo gli eventi",_event)
+                //console.log("esploriamo gli eventi",_event)
                 if(_event==="SIGNED_IN"){
 
                     let usrDetails = Promise.all([getUserDetails(session.user.id)]);
                     
                     usrDetails.then(usr=>{
-                        console.log('allorrrraa ', usr[0])
+                        //console.log('allorrrraa ', usr[0])
                         usr[0] ? setUser(usr[0]) : setUser(session.user);
                     }) 
                 }

@@ -26,7 +26,7 @@ const HomeScreen = () => {
     const [isArtist,setIsArtist] = useState(false)
     const [isVisible,setIsVisible] = useState(false)
     const [payed,setPayed] = useState(false)
-    const [cardIndex,setCardIndex] = useState()
+    const [cardIndex,setCardIndex] = useState(0)
     const [loggedInProfile,setLoggedInProfile] = useState({})
     const navigation = useNavigation();
     const {logout,user,session} = useAuth();
@@ -99,7 +99,7 @@ const HomeScreen = () => {
 
     
    
-   console.log('vediamo qua ' , videoSelected)
+
     return (
         <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
             <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
@@ -169,17 +169,21 @@ const HomeScreen = () => {
                 
                 />
             </View>
+          {contents.length>0 &&(
+              <ModalPayment 
+                buyClip={buyClip} 
+                sheetRef={sheetRef}
+                isOpen={isOpen} 
+                setIsOpen={setIsOpen} 
+                setPayed={setPayed} 
+                amount={contents[cardIndex]?.price} 
+                artistId={contents[cardIndex]?.authorId}
+                modalPaymentLabels={homeScreen?.modalPaymentLabels}
+                subscriptionModuleLabels={homeScreen?.subscriptionModuleLabels}
+                rentModuleLabels={homeScreen?.rentModuleLabels}/>
             
-           <ModalPayment 
-              buyClip={buyClip} 
-              sheetRef={sheetRef}
-              isOpen={isOpen} 
-              setIsOpen={setIsOpen} 
-              setPayed={setPayed} amount={contents[cardIndex]?.price}
-              modalPaymentLabels={homeScreen?.modalPaymentLabels}
-              subscriptionModuleLabels={homeScreen?.subscriptionModule}
-              rentModuleLabels={homeScreen?.rentModuleLabels}/>
-          
+
+          )}  
         </SafeAreaView>
     )
 }

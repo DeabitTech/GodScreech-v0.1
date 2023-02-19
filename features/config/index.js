@@ -10,6 +10,8 @@ export {
     uniswapV2PairABI,
     uniswapV2RouterABI,
     masterchefABI,
+    WNativeABI,
+    artistTokenABI
   } from './abi';
   export { nativeCoins} from './native_coins';
   export {artistVaults} from './vaults';

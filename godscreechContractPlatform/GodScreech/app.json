@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "hardhat-project",
+    "slug": "hardhat-project",
+    "version": "1.0.0",
+    "sdkVersion": "45.0.0",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ]
+  }
+}

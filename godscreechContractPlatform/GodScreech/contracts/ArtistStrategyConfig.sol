@@ -27,6 +27,14 @@ contract ArtistStrategyConfig is Ownable {
         artistVaultConfManager = _artistVaultConfManager;
     } 
     
+    function getArtistVaultBook() external view returns (address strategy,address vault){
+        address[] memory couple = artistsVaultBook[msg.sender];
+        vault = couple[1];
+        strategy = couple[0];
+
+
+
+    }
 
     modifier onlyArtistVaultConfManager() {
         require(msg.sender == artistVaultConfManager,'artist strategy manager: not you');

@@ -35,9 +35,9 @@ export const getApiCacheBuster = () => {
 }
 
 export const getArtistConfigAddresses = {
-  artistAMMConfig:"0x1B0089BdA4e67AF3Cc44E697bcAB9653341D0A86",
-  artistStrategyConfig:"0x689951df885Cf9eedbd52640a7888a299f94e23C",
-  artistVaultConfig:"0xaCEBb7089575E04afF78eDA6eD8f8f0D8214434a"
+  artistAMMConfig:"0xb2239cf166951d4969E1915Eba12f92f035369aF",
+  artistStrategyConfigManager:"0x3B9C8AAE34E5Ddc3cC000D055dA63e9aeE603A7f",
+  artistVaultConfigManager:"0xbcc694d324fa80B6302d1BE9a8FaA39aCf1089d8"
 }
 
 export const getNetworkStables = () => {

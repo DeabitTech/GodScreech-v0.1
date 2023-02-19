@@ -31,16 +31,16 @@ const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDi
             zap,
             eligibleTokens: [
                 {
-                    name: vault.name,
-                    symbol: vault.token,
-                    address: vault.tokenAddress,
-                    decimals: vault.tokenDecimals,
+                    name: vault?.name,
+                    symbol: vault?.token,
+                    address: vault?.tokenAddress,
+                    decimals: vault?.tokenDecimals,
                     logoURI: vault?.logo,
                 },
                 ...(zap ? zap.tokens : []),
             ],
         };
-    },[vault.logo, vault.name, vault.token, vault.tokenAddress, vault.tokenDecimals, vault.zap]);
+    },[vault?.logo, vault?.name, vault?.token, vault?.tokenAddress, vault?.tokenDecimals, vault?.zap]);
    
     const disableDeposit = !vault.zapEstimate && eligibleTokens.length>1
     const [depositSettings,setDepositSettings] = useState({
@@ -103,7 +103,7 @@ const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDi
                     depositSettings.token.decimals
                     ),
                 });
-            console.log("vediamo qua la presenza ", (!vault.zapEstimate && eligibleTokens.length>1), vault.zapEstimate)
+
             setDepositSubSettings(prevState=>({
                 ...prevState,
                 swapAmountOut: vault.zapEstimate?.swapAmountOut

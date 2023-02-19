@@ -6,10 +6,10 @@ import { useNavigation } from '@react-navigation/core'
 import ClipControls from './ClipControls';
 import {AntDesign, Entypo, Ionicons} from '@expo/vector-icons'
 import useVideoSelected from '../../hooks/useVideoSelected';
-
+import { useGetVaultsData } from '../../features/redux/vault/hooks';
 const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allContents}) => {
     const {getVideoSelected} = useVideoSelected()
-    
+    const {vaults, getVaultsData, getVaultsDataPending,getVaultsDataDone } = useGetVaultsData();
     const navigation = useNavigation();  
     const playbackInstance = useRef(null)
     const [playbackInstanceInfo,setPlaybackInstanceInfo] = useState({
@@ -19,7 +19,12 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
     })
     const [status,setStatus] = useState()
 
-    useEffect(()=>{getVideoSelected(video)},[video])
+    useEffect(()=>{
+        getVideoSelected(video)
+      
+       // console.log('sono in home clip',v)
+        getVaultsData({undefined, vaults })
+    },[video])
 
     const updatePlaybackCallback = async (status) => {
        

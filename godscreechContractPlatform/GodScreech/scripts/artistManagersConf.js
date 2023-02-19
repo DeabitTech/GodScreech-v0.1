@@ -1,6 +1,6 @@
 const {ethers} = require("hardhat");
 const artistAMMManagerConfig = async () =>{
-    const artistAMMConfig = await ethers.getContractAt("ArtistAMMConfig","0x1B0089BdA4e67AF3Cc44E697bcAB9653341D0A86");
+    const artistAMMConfig = await ethers.getContractAt("ArtistAMMConfig","0xb2239cf166951d4969E1915Eba12f92f035369aF");
     
     await artistAMMConfig.artistConf("UMASTR","UMSTR")
     console.log("finisched first artist Manager settings")
@@ -8,12 +8,12 @@ const artistAMMManagerConfig = async () =>{
 }
 
 const artistStrategyManagerConfig = async () =>{
-    const artistStrategyConfig = await ethers.getContractAt("ArtistStrategyConfig","0x689951df885Cf9eedbd52640a7888a299f94e23C");
+    const artistStrategyConfig = await ethers.getContractAt("ArtistStrategyConfig","0x3B9C8AAE34E5Ddc3cC000D055dA63e9aeE603A7f");
     await artistStrategyConfig.artistStrategy();
     console.log("finisched second artist Manager settings")
 }
 const artistVaultManagerConfig = async () =>{
-    const artistVaultConfig = await ethers.getContractAt("ArtistVaultConfig","0xaCEBb7089575E04afF78eDA6eD8f8f0D8214434a");
+    const artistVaultConfig = await ethers.getContractAt("ArtistVaultConfig","0xbcc694d324fa80B6302d1BE9a8FaA39aCf1089d8");
     await artistVaultConfig.artistVault(`GodScreechUMSTR-BNB-LP`,`GodScreechUMSTR-BNB-LP`)
     console.log("finisched third artist Manager settings")
 }

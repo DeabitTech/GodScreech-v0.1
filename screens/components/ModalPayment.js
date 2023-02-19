@@ -7,12 +7,12 @@ import PaymentStandAloneModule from './PaymentStandAloneModule';
 
 const Tab = createMaterialTopTabNavigator();
 
-const Tabs = ({amount,amountFee,totalAmount, sheetRef,setPayed,buyClip, modalPaymentLabels, subscriptionModuleLabels, rentModuleLabels}) => {
+const Tabs = ({amount,amountFee,totalAmount, sheetRef,setPayed,buyClip, modalPaymentLabels, subscriptionModuleLabels, rentModuleLabels,artistId}) => {
   
     return (
       <Tab.Navigator screenOptions={{tabBarLabelStyle: { fontSize: 16,fontFamily:'Nunito_600SemiBold' }}}>
         <Tab.Screen name={modalPaymentLabels?.subsTitle}>
-          {()=><SubscriptionModule buyClip={buyClip} amount={amount} amountFee={amountFee} sheetRef={sheetRef} setPayed={setPayed} subscriptionModuleLabels={subscriptionModuleLabels}/>}
+          {()=><SubscriptionModule buyClip={buyClip} amount={amount} amountFee={amountFee} sheetRef={sheetRef} setPayed={setPayed} subscriptionModuleLabels={subscriptionModuleLabels} artistId={artistId}/>}
         </Tab.Screen>
         <Tab.Screen name={modalPaymentLabels?.rentTitle}>
         {()=><PaymentStandAloneModule amount={amount} amountFee={amountFee} rentModuleLabels={rentModuleLabels} />}
@@ -21,15 +21,28 @@ const Tabs = ({amount,amountFee,totalAmount, sheetRef,setPayed,buyClip, modalPay
     );
   }
 
-const ModalPayment = ({sheetRef,isOpen,setIsOpen,amount,amountFee,totalAmount,setPayed,buyClip,modalPaymentLabels}) => {
+const ModalPayment = ({
+                        sheetRef,
+                        isOpen,
+                        setIsOpen,
+                        amount,
+                        amountFee,
+                        totalAmount,
+                        setPayed,
+                        buyClip,
+                        modalPaymentLabels,
+                        subscriptionModuleLabels, 
+                        rentModuleLabels, artistId}) => {
   
+
+
   amount = 0.02;
   const snapPoints = ["42%","75%"]
   
    
     const _renderModalContent = (modalPaymentLabels) => (
         <View style={styles.modalContent}>
-          <Tabs buyClip={buyClip} amount={amount} sheetRef={sheetRef} amountFee={amountFee} totalAmount={totalAmount} setPayed={setPayed} modalPaymentLabels={modalPaymentLabels} />
+          <Tabs buyClip={buyClip} amount={amount} sheetRef={sheetRef} amountFee={amountFee} totalAmount={totalAmount} setPayed={setPayed} modalPaymentLabels={modalPaymentLabels} subscriptionModuleLabels={subscriptionModuleLabels} rentModuleLabels={rentModuleLabels} artistId={artistId}/>
           
         </View>
     )

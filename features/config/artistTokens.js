@@ -9,5 +9,15 @@ export const artistTokens = {
       "symbol": "UMSTR",
       "website": "https://umstr.io/",
     },
+    "HAO": {
+      "address": "0x9E38D742f42eb2A3664F622bAEC6916624Fd070e",
+      "chainId": 56,
+      "decimals": 18,
+      "description": "it's a beautiful token",
+      
+      "name": "Haio",
+      "symbol": "HAO",
+      "website": "https://umstr.io/",
+    }
 
 }

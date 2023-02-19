@@ -52,7 +52,7 @@ const ProfileScreen = () => {
     }
 
     const goToConfigvault = () => {
-        navigation.navigate("ArtistVaultConfig");
+        navigation.navigate("ArtistVaultConfig",{artistAddress:wallet.address,artistId:user?.id});
     }
 
     const getShrunkWalletAddress = (addr) => {

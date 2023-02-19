@@ -7,8 +7,9 @@ import DepositSection from './vaultComponents/DepositSection'
 import { useConnectWallet } from '../../features/redux/home/connectWallet';
 import { convertAmountToRawNumber } from '../../features/helpers/decimalHelper';
 import BigNumber from 'bignumber.js';
+import { artistVaults } from '../../features/config';
 const FETCH_INTERVAL_MS = 15 * 1000;
-const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyClip,artistName, subscriptionModuleLabels}) => {
+const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyClip,artistName, subscriptionModuleLabels,artistId}) => {
  
     const {vaults, getVaultsData, getVaultsDataPending,getVaultsDataDone } = useGetVaultsData();
     const { tokens, getBalances, getBalancesPending, getBalancesDone } = useGetBalances();
@@ -36,9 +37,10 @@ const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyC
         // Adding tokens and pools to this dep list, causes an endless loop, DDoSing the api
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [wallet,getBalances, getVaultsData,]);
+   console.log("sono in sub module ", vaults[1].token)
+    const vault = vaults?.find((vault,i)=>vault.id === artistId );
     
-    const vault = vaults.find((vault,i)=>i === 0 );
-    const [depositSubSettings, setDepositSubSettings] = useState({vaultAddress: vault.earnContractAddress,depositAddress: vault.earnContractAddress,slippageTolerance: 0.01});
+    const [depositSubSettings, setDepositSubSettings] = useState({vaultAddress: vault?.earnContractAddress,depositAddress: vault?.earnContractAddress,slippageTolerance: 0.01});
 
       const handleDepositAmount = e => {
         e.preventDefault();

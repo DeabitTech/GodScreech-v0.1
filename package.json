@@ -70,6 +70,7 @@
     "react-native-web": "0.17.7",
     "react-redux": "^7.2.1",
     "redux": "^4.0.5",
+    "redux-async-initial-state": "^0.3.0",
     "redux-thunk": "^2.3.0",
     "tailwind-rn": "^3.0.1",
     "use-deep-compare-effect": "^1.6.1",

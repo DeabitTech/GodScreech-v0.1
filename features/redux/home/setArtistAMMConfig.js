@@ -6,11 +6,11 @@ import {
     ARTIST_AMM_CONFIG_SUCCESS,
     ARTIST_AMM_CONFIG_FAILURE,
 } from './constants';
-import { artistAMMConfig } from '../../web3/artistAMMConfig';
+import { artistAMMConfig,getCoupleArtistAMMConfig } from '../../web3/artistAMMConfig';
 
 
 export const setArtistAMMConfig = (web3, tokenName,tokenSymbol,artistAddress)=>{
-   
+   console.log(web3)
     return dispatch => {
         dispatch({type: ARTIST_AMM_CONFIG_BEGIN});
         
@@ -38,16 +38,41 @@ export const setArtistAMMConfig = (web3, tokenName,tokenSymbol,artistAddress)=>{
 };
 
 
+export const getArtistAMMConfig = (web3, artistAddress) => {
+    return dispatch => {
+      dispatch({type: ARTIST_AMM_CONFIG_BEGIN});
+      
+          //const web3 = new Web3(new Web3(new Web3.providers.HttpProvider("https://data-seed-prebsc-1-s1.binance.org:8545/")))
+          const promise = new Promise((resolve,reject)=> {
+            getCoupleArtistAMMConfig({web3,artistAddress})
+              .then((couple)=>{
+                  dispatch({ type: ARTIST_AMM_CONFIG_SUCCESS});
+                  resolve(couple)
+              })
+              .catch(error=>{
+                  console.log(error)
+                  dispatch({ type: ARTIST_AMM_CONFIG_FAILURE });
+                  reject(error.message || error);
+              })
+
+          });
+
+          return promise;
+          
+      
+    }
+}
+
 
 export const useSetArtistAMMConfig = () => {
     const dispatch = useDispatch();
-    const {setArtistAMMConfigPendig,web3} = useSelector(state => ({
+    const {setArtistAMMConfigPendig} = useSelector(state => ({
         setArtistAMMConfigPendig: state.home.setArtistAMMConfigPendig,
-        web3: state.home.web3
     }));
   
-    const boundAction = useCallback(({tokenName,tokenSymbol,artistAddress}) => dispatch(setArtistAMMConfig(web3,tokenName,tokenSymbol,artistAddress),[dispatch]));
-    return { setArtistAMMConfigPendig , setArtistAMMConfig: boundAction };
+    const boundAction = useCallback((web3,tokenName,tokenSymbol,artistAddress) => dispatch(setArtistAMMConfig(web3,tokenName,tokenSymbol,artistAddress),[dispatch]));
+    const boundGetAction = useCallback((web3,artistAddress) => dispatch(getArtistAMMConfig(web3,artistAddress),[dispatch]));
+    return { setArtistAMMConfigPendig , setArtistAMMConfig: boundAction, getArtistAMMConfig:boundGetAction };
 
 };
 

@@ -2,10 +2,10 @@ import { View, Text } from 'react-native'
 import React from 'react'
 import {CastButton, useCastState, useRemoteMediaClient} from 'react-native-google-cast'
 const GoogleCastComponent = ({clip}) => {
-  console.log('arriva ', clip)
+ 
     const client = useRemoteMediaClient();
     const status = useCastState();
-    console.log(status)
+  
     if(client && clip){
       console.log('poi entra qui??')
         client.loadMedia({

@@ -33,8 +33,8 @@ export const getEligibleZap = vault => {
       tokenB = availableTokens[tokenBSymbol];
       //only in testnet
       tokenB.address = nativeCoin.address
-     console.log("adessooo ", vault.tokenAddress, zap.ammFactory, zap.ammPairInitHash, tokenA.address, tokenB.address,
-       computePairAddress(zap.ammFactory, zap.ammPairInitHash, tokenA.address, tokenB.address))
+    //  console.log("adessooo ", vault.tokenAddress, zap.ammFactory, zap.ammPairInitHash, tokenA.address, tokenB.address,
+    //    computePairAddress(zap.ammFactory, zap.ammPairInitHash, tokenA.address, tokenB.address))
       if (tokenA && tokenB) {
         return (
           vault.tokenAddress ===
@@ -58,7 +58,7 @@ export const getEligibleZap = vault => {
     if (!zap /*|| pairHasBurnToken*/) return undefined;
     tokenA.allowance = 0;
     tokenB.allowance = 0;
-  console.log("meeeeeee ",tokenA, tokenB, ...eligibleNativeCoin)
+ // console.log("meeeeeee ",tokenA, tokenB, ...eligibleNativeCoin)
     return {
       ...zap,
       tokens: [tokenA, tokenB, ...eligibleNativeCoin],

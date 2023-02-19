@@ -12,6 +12,8 @@ const useDataStorage = () => {
     const [subscribedUsers,setSubscribedUsers] = useState([])
     const [subscriChats,setSubscriChats] = useState([])
     const [messages,setMessages] = useState([])
+    const [vaults,setVaults] =  useState([])
+
     const fetchContents = async (userId) =>{
 
         const {data, error} = await supabase.from("contents").select();
@@ -126,6 +128,19 @@ const useDataStorage = () => {
         }).subscribe()
     }
 
+    const fetchVaults = async () => {
+        
+        const {data, error} = await supabase.from('vaults').select()
+        if(!error){
+            setVaults(
+                data
+            )
+        }
+        else{
+            alert(JSON.stringify(error))
+        }
+    }
+
     const addNewUser = (avatarUrl, name, age, isArtist, id) => {
         const previewForm = {
             uri: avatarUrl,
@@ -168,6 +183,22 @@ const useDataStorage = () => {
         })
     }
 
+    const addNewVault = async (vault) =>{
+        console.log('vediamo qua ',vault.token, vault.id)
+        if(vault.id){
+            console.log('ehii ',vault.earnedTokenAddress);
+            const {data,error} = await supabase.from('vaults').select().eq('id',vault.id);
+            console.log(data)
+            if(!data[0]){  
+                console.log('entri')
+                supabase.from('vaults').insert(vault).then((data,error)=>{
+                    console.log('insert content ', data);
+                })
+            }
+
+        } 
+    }
+
     const addGodyBadyMatch = (userId,id,contentSwiped,swipeType) =>{
         if(swipeType ==='bady'){
             let pastBady;
@@ -178,7 +209,7 @@ const useDataStorage = () => {
                 supabase.from('users').update({bady:pastBady? {...pastBady,[id]:contentSwiped}:{[id]:contentSwiped}})
                 .eq('id',userId)
                 .then((data,error)=>{
-                    console.log('vediamo qua ', data)
+                    //console.log('vediamo qua ', data)
                 })
            })
 
@@ -192,7 +223,7 @@ const useDataStorage = () => {
                  supabase.from('users').update({gody:pastGody ?{...pastGody,[id]:contentSwiped}:{[id]:contentSwiped}})
                  .eq('id',userId)
                  .then((data,error)=>{
-                     console.log('vediamo qua ', data)
+                     //console.log('vediamo qua ', data)
                  })
             })
         }
@@ -257,6 +288,7 @@ const useDataStorage = () => {
             subscribedUsers,
             subscriChats,
             messages,
+            vaults,
             fetchContents,
             fetchContentsByArtist,
             fetchContentsByUser,
@@ -265,8 +297,10 @@ const useDataStorage = () => {
             fetchSubscribersChats,
             fetchMessages,
             fetchInsertMsgEvent,
+            fetchVaults,
             addNewUser,
             addNewContent,
+            addNewVault,
             addGodyBadyMatch,
             addNewSubscription,
             addNewMessage,

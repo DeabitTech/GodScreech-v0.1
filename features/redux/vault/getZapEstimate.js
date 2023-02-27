@@ -30,7 +30,7 @@ export function getZapDepositEstimate({
       const promise = new Promise((resolve, reject) => {
         zapDepositEstimate({ wallet, zapAddress, vaultAddress, tokenAddress, tokenAmount,web3 })
           .then(data => {
-          
+            //console.log("eeee qua quando arriva")
             dispatch({
               type: VAULT_FETCH_ZAP_ESTIMATE_SUCCESS,
               data: { zapEstimate: data },

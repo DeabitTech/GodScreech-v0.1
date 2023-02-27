@@ -37,7 +37,7 @@ const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyC
         // Adding tokens and pools to this dep list, causes an endless loop, DDoSing the api
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [wallet,getBalances, getVaultsData,]);
-   console.log("sono in sub module ", vaults[1].token)
+   //console.log("sono in sub module ", vaults[1].token)
     const vault = vaults?.find((vault,i)=>vault.id === artistId );
     
     const [depositSubSettings, setDepositSubSettings] = useState({vaultAddress: vault?.earnContractAddress,depositAddress: vault?.earnContractAddress,slippageTolerance: 0.01});
@@ -47,12 +47,14 @@ const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyC
        depositAssets(depositSettings);
     };
 
-    const depositAssets = deposit => {
+    const depositAssets =  async deposit => {
+        console.log(deposit)
+        let resp = false;
         if(vault.depositPaused) {
             console.error('Deposits paused!');
             return;
         }
-
+        
         if(deposit.isZap) {
 
            
@@ -61,7 +63,7 @@ const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyC
                 swapAmountOut - swapAmountOut * deposit.slippageTolerance
             );
             const zapDepositArgs = {
-                vaultAddress: deposit.vaultAddress,
+                vaultAddress: deposit.vaultAddress ? deposit.vaultAddress : vault?.earnContractAddress,
                 isETH: !!deposit.token.wrappedSymbol,
                 tokenAddress: deposit.token.address,
                 tokenAmount: convertAmountToRawNumber(deposit.amount, deposit.token.decimals),
@@ -75,12 +77,15 @@ const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyC
             setZapDeposit(zapDepositArgs)
                 .then((res)=>{
                     setLoading(false);
-                    alert("subscribtion successfull")
+                    buyClip().then(()=>alert("subscribtion successfull")).catch((error)=>alert(error.message))
+                    
                     getBalances({address,web3,tokens});
+                    
                 })
                 .catch(error=>{
                    
                 })
+                
         }
         else {
             const depositArgs = {
@@ -108,13 +113,15 @@ const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyC
                   );
               }
         }
+
     }
 
-    const subscribe = () => {
+    const subscribe = async () => {
         console.log(depositSubSettings);
-        depositAssets(depositSubSettings)
-        // buyClip(); 
-        // sheetRef.current?.close()
+        const depositResponse = await depositAssets(depositSubSettings)
+       
+        depositResponse &&  
+        sheetRef.current?.close()
     }
 
     return (
@@ -123,7 +130,7 @@ const SubscriptionModule = ({amount,amountFee,totalAmount,sheetRef,setPayed,buyC
                 <DepositSection wallet={wallet} vault={vault} amountSub={amount} web3={web3} setDepositSubSettings={setDepositSubSettings} setDisableButton={setDisableButton}/>
                 <View style={tw("flex-row justify-between")}>
                 <Text style={[tw("text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>{subscriptionModuleLabels?.amount}</Text>
-                <Text style={[tw("text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>{amount} GOS</Text>
+                <Text style={[tw("text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>{amount} BNB</Text>
                 </View>
                 <View style={tw("flex-row justify-between")}>
                 <Text style={[tw("text-xs"),{fontFamily:'Nunito_200ExtraLight'}]}>{subscriptionModuleLabels?.networkFee}</Text>

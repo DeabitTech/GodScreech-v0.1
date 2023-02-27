@@ -13,7 +13,10 @@ export const useSaveClip = () => {
     const {addNewContent} = useDataStorage()
     const {user} = useAuth()
     const uid = uidClip()
-    const saveClip = (description,price,videoPath,previewPath) => {
+
+
+
+    const saveClip = async (description,price,videoPath,previewPath,setLoading) => {
         const videoForm = {
             uri: videoPath,
             type: "video/mp4",
@@ -30,34 +33,35 @@ export const useSaveClip = () => {
         preview.append('image', previewForm);
 
         let allSavePromises = Promise.all([
-            saveMediaToStorage(video,`${user.id}/${uid}/clip`,true),
+            saveMediaToStorage(video,`${user.id}/${uid}/clip`,true,setLoading),
             saveMediaToStorage(preview,`${user.id}/${uid}/preview`,false)
         ])
         allSavePromises
-            .then((media)=> {
-                
-               addNewContent(
-                uid,
-                new Date(),
-                user.id,
-                user.displayName,
-                user.photoURL,
-                description,
-                price,
-                media[1],
-                media[0]
-               );
+        .then((media)=> {
+            console.log("vediamo quando entra qua")
+            addNewContent(
+            uid,
+            new Date(),
+            user.id,
+            user.displayName,
+            user.photoURL,
+            description,
+            price,
+            media[1],
+            media[0]
+            );
 
-               return true;
-            
-    
-            })
-            
-            .catch(
-                (e)=>{
-                    console.log("cath saveClip: ", e)    
-                    return false
-                })
+            setLoading(false)
+            alert("upload succesfull!")
+        
+
+        })
+        
+        .catch(
+            (e)=>{
+                console.log("cath saveClip: ", e)    
+                
+        })
         
         
 

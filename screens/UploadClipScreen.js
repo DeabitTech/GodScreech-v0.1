@@ -1,5 +1,5 @@
 import React,{useLayoutEffect,useState} from 'react'
-import { View, Text,SafeAreaView,TouchableOpacity,Image, TextInput, ScrollView, KeyboardAvoidingView,StatusBar } from 'react-native'
+import { View, Text,SafeAreaView,TouchableOpacity,Image, TextInput, ScrollView, KeyboardAvoidingView,StatusBar,ActivityIndicator } from 'react-native'
 import tw from 'tailwind-rn';
 import { useCorrectHeight } from '../hooks/useCorrectHeader';
 import {Audio} from 'expo-av';
@@ -15,10 +15,12 @@ import { FontAwesome } from '@expo/vector-icons';
 import { AntDesign } from '@expo/vector-icons';
 
 
+
 const UploadClipScreen = () => {
     const navigation = useNavigation()
     const {height} = useCorrectHeight()
     const {user} = useAuth()
+    const [loading,setLoading] =  useState(false)
     const [hasCameraPerimissions,setHasCameraPermissions] = useState(false)
     const [hasAudioPerimissions,setHasAudioPermissions] = useState(false)
     const [hasGalleryPerimissions,setHasGalleryPermissions] = useState(false)
@@ -121,8 +123,12 @@ const UploadClipScreen = () => {
     
     const save = async (e) => {
         e.preventDefault()
-        await saveClip(descriptionClip,priceClip,sourceVideoSelected,preview);
         setEnablePreview(!enablePreview)
+        setLoading(true);
+        console.log("inizio");
+        await saveClip(descriptionClip,priceClip,sourceVideoSelected,preview,setLoading);
+        console.log("fine");
+        //setLoading(false)
     }
 
     const isFocused = useIsFocused()
@@ -159,7 +165,7 @@ const UploadClipScreen = () => {
                     </View>
 
                 </View>
-            {!enablePreview && 
+            {(!enablePreview && !loading) && 
             <>
                 <View style={tw("w-32 p-3 bg-yellow-300 rounded-xl items-center mt-5 self-center")}>
                     <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}> Insert a Clip!</Text>
@@ -169,15 +175,23 @@ const UploadClipScreen = () => {
             
             </>
             }    
+            {!enablePreview && loading &&
+                <View style={tw("w-full h-full rounded-xl items-center items-center flex justify-center")}>
+                    <ActivityIndicator size={50} color="white"/>
+                </View>
+            }
             {
             enablePreview &&
             <KeyboardAvoidingView>
-                <View style={tw("flex-col mt-10 h-4/6 justify-between overflow-hidden  bg-white mx-8 my-8 rounded-lg")}>
+                <View style={tw("mt-3")}>
+                    <TextInput style={tw("mx-8 self-center border-2 w-5/6 border-yellow-300 rounded-lg p-2 text-lg")} placeholder='Description' onChangeText={setDescriptionClip}/>
+                    <TextInput style={tw("mt-5 mx-8 self-center border-2 w-5/6 border-yellow-300 rounded-lg p-2 text-lg text-yellow-300")} placeholder='Price' onChangeText={setPriceClip}/>
+
+                </View>
+                <View style={tw("flex-col mt-10 h-3/5 justify-between overflow-hidden  bg-white mx-8 my-8 rounded-lg")}>
                     <Image style={tw("flex-1 h-full")} source={{uri:sourceVideoSelected}}/>
                 </View>
-                <TextInput style={tw("mx-8 self-center border-2 w-5/6 border-yellow-300 rounded-lg bg-red-400")} placeholder='Description' onChangeText={setDescriptionClip}/>
-                <TextInput style={tw("mt-5 mx-8 self-center border-2 w-5/6 border-yellow-300 rounded-lg bg-red-400")} placeholder='Price' onChangeText={setPriceClip}/>
-                <TouchableOpacity style={tw("w-32 p-3 bg-yellow-300 rounded-xl items-center mt-5 self-center")} onPress={save}>
+                <TouchableOpacity style={tw("w-32 p-3 bg-yellow-300 rounded-xl items-center mt-2 self-center")} onPress={save}>
                     <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>Save</Text>
                 </TouchableOpacity>
             </KeyboardAvoidingView>    

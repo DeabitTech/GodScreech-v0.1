@@ -1,4 +1,4 @@
-import React,{useLayoutEffect,useState,useRef} from 'react'
+import React,{useLayoutEffect,useState,useRef, useEffect} from 'react'
 import { useRoute } from '@react-navigation/core';
 import { View, Text,SafeAreaView,TouchableOpacity,Image, StatusBar } from 'react-native'
 import tw from 'tailwind-rn'
@@ -14,6 +14,9 @@ import ArtistPoolPreview from './components/ArtistPoolPreview';
 import useDataStorage from '../hooks/useDataStorage';
 import { useAuth } from '../hooks/useAuth';
 import { cms } from '../cms';
+import { useGetVaultsData } from '../features/redux/vault/getVaultsData';
+import { useGetBalances } from '../features/redux/vault/getBalances';
+import { useWallet } from '../hooks/useWallet';
 
 const Tab = createMaterialTopTabNavigator();
 const Tabs = () => {
@@ -32,20 +35,23 @@ const ArtistScreen = () => {
     const {user} = useAuth()
     const {height} = useCorrectHeight()
     const {params} = useRoute()
-    const {artistName,artistPhoto,artistId,followers,isSubscribed} = params
+    const {artistName,artistPhoto,artistId,followers} = params
     const sheetRef = useRef(null)
     const [isOpen,setIsOpen] = useState(false)
     const snapPoints = ["75%","90%"]
     const isLoggedUser = user.uid === artistId ? true : false;
-    const {fetchContentsByArtist,filteredContents} = useDataStorage();
+    const {fetchContentsByArtist,filteredContents,fetchSubscribers,isSubscribed} = useDataStorage();
+    const {vaults} = useGetVaultsData();
+    const {tokens} = useGetBalances();
 
     useLayoutEffect(()=>{   
         fetchContentsByArtist(artistId);
-           
+        fetchSubscribers(user.id,artistId);   
         
        
-    },[artistName,artistPhoto])
     
+    },[artistName,artistPhoto])
+    const vault = vaults.find(vault=>vault.id===artistId);
 
     
     
@@ -94,7 +100,7 @@ const ArtistScreen = () => {
                  isOpen={isOpen}
                  setIsOpen={setIsOpen}   
             >
-                <ArtistPoolPreview artistPhoto={artistPhoto} artistName={artistName} artistPoolPreviewLabels={artistScreen?.artistPoolPreviewLabels}/>
+                <ArtistPoolPreview artistPhoto={artistPhoto} vault={vault} tokens={tokens} artistName={artistName} artistPoolPreviewLabels={artistScreen?.artistPoolPreviewLabels}/>
             </ReusableBottomSheet>
         </SafeAreaView> 
     )

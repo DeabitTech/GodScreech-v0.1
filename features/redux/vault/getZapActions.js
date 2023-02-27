@@ -5,9 +5,8 @@ import { getNetworkTokens,getNetworkZaps,getNetworkCoin, getArtistTokens} from '
 const availableZaps = getNetworkZaps();
 const nativeCoin = getNetworkCoin();
 const availableTokens = getNetworkTokens();
-const artistTokens = getArtistTokens();
 
-export const getEligibleZap = vault => {
+export const getEligibleZap = (vault,tokens) => {
    
     if(vault.assets.length < 2) return undefined;
 
@@ -29,8 +28,8 @@ export const getEligibleZap = vault => {
     
       tokenASymbol = tokenSymbols[0];
       tokenBSymbol = tokenSymbols[1];
-      tokenA = availableTokens[tokenASymbol] || artistTokens[tokenASymbol];
-      tokenB = availableTokens[tokenBSymbol];
+      tokenA = availableTokens[tokenASymbol] || tokens[tokenASymbol];
+      tokenB = availableTokens[tokenBSymbol] || tokens[tokenBSymbol];
       //only in testnet
       tokenB.address = nativeCoin.address
     //  console.log("adessooo ", vault.tokenAddress, zap.ammFactory, zap.ammPairInitHash, tokenA.address, tokenB.address,
@@ -58,7 +57,7 @@ export const getEligibleZap = vault => {
     if (!zap /*|| pairHasBurnToken*/) return undefined;
     tokenA.allowance = 0;
     tokenB.allowance = 0;
- // console.log("meeeeeee ",tokenA, tokenB, ...eligibleNativeCoin)
+ //console.log("meeeeeee ",tokenA, tokenB, ...eligibleNativeCoin)
     return {
       ...zap,
       tokens: [tokenA, tokenB, ...eligibleNativeCoin],

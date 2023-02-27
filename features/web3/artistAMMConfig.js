@@ -1,16 +1,19 @@
 import { artistAMMConfigABI } from "../config/abi";
 import { getArtistConfigAddresses } from "../helpers/getNetworkData";
+import { estimateGas } from "./estimateGas";
 
 export const artistAMMConfig = (web3,tokenName,tokenSymbol,artistAddress) => {
     const {artistAMMConfig} = getArtistConfigAddresses;
     console.log("arrivo quii ");
     return new Promise((resolve,reject)=>{
         const contract = new web3.eth.Contract(artistAMMConfigABI,artistAMMConfig);
-        contract.methods.artistConf(tokenName,tokenSymbol)
-        .send({from:artistAddress,gas:4800000})
-        .on('transactionHash', function (hash) {
-            alert(`yee ${hash}`)
-             
+        estimateGas(web3,contract,artistAddress,"artistConf",tokenName,tokenSymbol).then(txPrices=>{
+            console.log("arrivo quii dentro", txPrices);
+            contract.methods.artistConf(tokenName,tokenSymbol)
+            .send({from:artistAddress,gas:txPrices.estimateGas})//4800000
+            .on('transactionHash', function (hash) {
+                alert(`yee ${hash}`)
+                
                 
             })
             .on('receipt', function (receipt) {
@@ -22,6 +25,7 @@ export const artistAMMConfig = (web3,tokenName,tokenSymbol,artistAddress) => {
             .catch(error => {
                 reject(error);
             })
+        })
     })
 }
 

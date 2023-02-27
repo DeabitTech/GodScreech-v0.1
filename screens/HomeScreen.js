@@ -18,6 +18,7 @@ import GoogleCastComponent from './components/GoogleCastComponent';
 import useVideoSelected from '../hooks/useVideoSelected'
 import { useConnectWallet } from '../features/redux/home/connectWallet'
 import { cms } from '../cms'
+import { useGetBalances } from '../features/redux/vault/getBalances'
 
 
 
@@ -38,8 +39,10 @@ const HomeScreen = () => {
     const sheetRef = useRef(null)
     const [isOpen,setIsOpen] = useState(false)
     const {connectWallet} = useConnectWallet()
+    const {tokens,getBalances} = useGetBalances()
     useLayoutEffect(()=>{
         connectWallet()
+        getBalances({address:wallet.address,tokens,isNative:true})
         // onSnapshot(doc(db,"users",user.id),snapshotUser=>{
         //   if(snapshotUser.exists() && !wallet){
         //     navigation.navigate("Register",{userFinded:snapshotUser.exists(),artistFinded:false,wallet:wallet})
@@ -88,7 +91,6 @@ const HomeScreen = () => {
       const artistSelected = await fetchUser(contentSwiped.authorId);
       addNewSubscription(loggedInProfile,artistSelected,generateId(user.id,contentSwiped.authorId));
       navigation.navigate("Subscribed",{loggedInProfile,artistSelected})
-     
     }
     
     const swipeLeft = (cardIndex) => {

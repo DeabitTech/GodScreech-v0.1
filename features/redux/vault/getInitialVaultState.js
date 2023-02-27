@@ -4,9 +4,9 @@ import {
     VAULT_FETCH_INITVAULTS_DATA_SUCCESS,
     VAULT_FETCH_INITVAULTS_DATA_FAILURE,
   } from './constants';
-
+  import { getNetworkCoin} from '../../helpers/getNetworkData';
 import { supabase } from '../../../supabase';
-
+const nativeCoin = getNetworkCoin();
 export const getInitialVaultState = async (dispatch,getState) => {
         //console.log("state before ", getState())
         dispatch({
@@ -16,8 +16,13 @@ export const getInitialVaultState = async (dispatch,getState) => {
             const tokens = {};
             const zapMap = {};
             const vaults = data.data
-            vaults.map(
-                (   {
+            supabase.from('tokens').select().then(data=>{
+                let artistTokens = data.data[0].tokens
+                //console.log('e quindi ', artistTokens)
+               Object.assign(tokens,artistTokens) 
+                //console.log('alloraaa ', tokens)
+                vaults.map(
+                  (   {
                       token,
                       tokenDecimals,
                       tokenAddress,
@@ -26,24 +31,25 @@ export const getInitialVaultState = async (dispatch,getState) => {
                       earnedTokenAddress,
                       withdrawalFee,
                       depositFee,
-                        
+                      
                     },
                     index
-                ) => {
-                    if(!withdrawalFee) vaults[index].withdrawalFee = '0.1%';
-                    if(!depositFee) vaults[index].depositFee = '0%';
-                    
-                    tokens[token] = {
+                    ) => {
+                      if(!withdrawalFee) vaults[index].withdrawalFee = '0.1%';
+                      if(!depositFee) vaults[index].depositFee = '0%';
+                      
+                      tokens[token] = {
                         symbol: token,
                         decimals: tokenDecimals,
                         tokenAddress: tokenAddress,
                         tokenBalance: 0,
                         allowance: {
-                            ...tokens[token]?.allowance,
-                            [earnContractAddress]: tokenAddress ? 0 : Infinity,
+                          ...tokens[token]?.allowance,
+                          [earnContractAddress]: tokenAddress ? 0 : Infinity,
                         }
-            
-                    }
+                        
+                      }
+                      
                     tokens[earnedToken] = {
                         symbol: earnedToken,
                         decimals: 18,
@@ -52,24 +58,25 @@ export const getInitialVaultState = async (dispatch,getState) => {
                         allowance: {
                           [earnContractAddress]: 0,
                         },
-                    };
-                    const zap = getEligibleZap(vaults[index]);
-                  
+                      };
+                    const zap = getEligibleZap(vaults[index],tokens);
+                   
                     if (zap) {
                       tokens[token].allowance[zap.zapAddress] = tokenAddress ? 0 : Infinity;
                       tokens[earnedToken].allowance[zap.zapAddress] = 0;
                       vaults[index]['zap'] = zap;
                       zapMap[vaults[index].id] = zap;
                     }
-                   
+                    
+                    
+                  }
+                  );
                   
-                }
-            );
-            
-            dispatch({
-                type: VAULT_FETCH_INITVAULTS_DATA_SUCCESS,
-                data: [vaults,tokens],
-            });
+                  dispatch({
+                    type: VAULT_FETCH_INITVAULTS_DATA_SUCCESS,
+                    data: [vaults,tokens],
+                  });
+            })
            
         })
         .catch((err)=>{
@@ -96,11 +103,12 @@ export const reducer = (state, action) => {
         //   ...vault,
         //   ...action.data[i],
         // }));
-  
+        let toks = action.data[1]
+        toks["BNB"] = nativeCoin;
         return {
           ...state,
           vaults:action.data[0],
-          tokens:action.data[1],
+          tokens:toks,
           getVaultsDataPending: false,
           getVaultsDataDone: true,
         };

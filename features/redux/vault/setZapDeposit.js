@@ -44,6 +44,7 @@ export const setZapDeposit = ({web3, address,vaultAddress,isETH,tokenAddress,tok
                   index,
                 });
                 reject(error.message || error);
+                alert(error.message);
             })
         });
         return promise;

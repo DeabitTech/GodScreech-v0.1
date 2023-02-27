@@ -1,6 +1,6 @@
 import { uniV3ZapABI } from '../config';
 //import { enqueueSnackbar }
-
+import { estimateGas } from "./estimateGas";
 export const zapDeposit = async ({
     web3,
   address,
@@ -45,9 +45,10 @@ const _zapDeposit = ({
   dispatch,
 }) => {
   let transaction;
-
+  let methodName;
   if (isETH && swapAmountOutMin) {
     console.log('zapInETH(vaultAddress, swapAmountOutMin)', vaultAddress, swapAmountOutMin,gasPrice);
+    methodName = "zapInETH"
     transaction = contract.methods.zapInETH(vaultAddress, swapAmountOutMin).send({value:tokenAmount, from:address,gasPrice:gasPrice,gas:"1000000"});
     
   } else {
@@ -59,11 +60,13 @@ const _zapDeposit = ({
       tokenAmount
     );
     console.log('address ', address)
+    methodName = "zapIn"
     transaction = contract.methods.zapIn(vaultAddress, swapAmountOutMin, tokenAddress, tokenAmount),send({from:address})
       
   }
 
   return new Promise((resolve, reject) => {
+    
     transaction
       .on('transactionHash', function (hash) {
         console.log(hash);

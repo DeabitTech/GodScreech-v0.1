@@ -1,27 +1,30 @@
 import { artistStrategyConfigABI } from "../config/abi";
 import { getArtistConfigAddresses } from "../helpers/getNetworkData";
-
+import { estimateGas } from "./estimateGas";
 export const artistStrategyConfig = (web3,artistAddress) => {
     const {artistStrategyConfigManager} = getArtistConfigAddresses;
 
     return new Promise((resolve,reject)=>{
         const contract = new web3.eth.Contract(artistStrategyConfigABI,artistStrategyConfigManager);
-        contract.methods.artistStrategy()
-        .send({from:artistAddress,gas:3500000})
-        .on('transactionHash', function (hash) {
-            alert(`yee ${hash}`)
-             
+        estimateGas(web3,contract,artistAddress,"artistStrategy").then(txPrices=>{
+          
+            contract.methods.artistStrategy()
+            .send({from:artistAddress,gas:txPrices.estimateGas})
+            .on('transactionHash', function (hash) {
+                alert(`yee ${hash}`)
                 
-            })
-            .on('receipt', function (receipt) {
-                resolve();
-            })
-            .on('error', function (error) {
-                reject(error);
-            })
-            .catch(error => {
-                reject(error);
-            })
+                    
+                })
+                .on('receipt', function (receipt) {
+                    resolve();
+                })
+                .on('error', function (error) {
+                    reject(error);
+                })
+                .catch(error => {
+                    reject(error);
+                })
+        })
     })
 }
 

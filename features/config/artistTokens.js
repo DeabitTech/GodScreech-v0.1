@@ -18,6 +18,26 @@ export const artistTokens = {
       "name": "Haio",
       "symbol": "HAO",
       "website": "https://umstr.io/",
+    },
+    "MDI": {
+      "address": "0x6B802f6389573471c1008bBFA8Cf1d1BdbD5235f",
+      "chainId": 56,
+      "decimals": 18,
+      "description": "it's a beautiful token",
+      
+      "name": "Mdfi",
+      "symbol": "MDI",
+      "website": "https://mfdi.io/",
+    },
+    "MKY": {
+      "address":"0xB13C6232878CC8C0f01093a67926C4fc80738933",
+      "chainId": 56,
+      "decimals": 18,
+      "description": "it's a beautiful token",
+      
+      "name": "Miky",
+      "symbol": "MKY",
+      "website": "https://mfdi.io/",
     }
 
 }

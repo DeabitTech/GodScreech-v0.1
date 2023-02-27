@@ -10,7 +10,7 @@ import { artistAMMConfig,getCoupleArtistAMMConfig } from '../../web3/artistAMMCo
 
 
 export const setArtistAMMConfig = (web3, tokenName,tokenSymbol,artistAddress)=>{
-   console.log(web3)
+   console.log(tokenName,tokenSymbol,artistAddress)
     return dispatch => {
         dispatch({type: ARTIST_AMM_CONFIG_BEGIN});
         

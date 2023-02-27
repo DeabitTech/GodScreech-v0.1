@@ -13,7 +13,7 @@ import { getNetworkMulticall } from '../../helpers/getNetworkData';
 import { result } from 'lodash';
 import Web3 from 'web3';
 import { getProvider } from '../../../lib/wallet';
-export const getBalances = ({address,tokens}) => {
+export const getBalances = ({address,tokens,isNative}) => {
     return dispatch => {
         if (!(address))return;
         const web3 = new Web3(new Web3(new Web3.providers.HttpProvider("https://data-seed-prebsc-1-s1.binance.org:8545/")))
@@ -26,40 +26,43 @@ export const getBalances = ({address,tokens}) => {
             const multicall = new MultiCall(web3,getNetworkMulticall());
             const balanceCalls = [];
             const allowanceCalls = [];
-
             Object.entries(tokens).forEach(([symbol,token])=>{
-                if(!token.tokenAddress){
-                    const multicallContract = new web3.eth.Contract(multicallABI,multicall.contract);
-                    balanceCalls.push({
-                        balance: multicallContract.methods.getEthBalance(address),
-                        symbol: symbol,
-                    });
-
-                }
-                else {
-                    const tokenContract = new web3.eth.Contract(erc20ABI,token.tokenAddress);
-                    balanceCalls.push({
-                        balance: tokenContract.methods.balanceOf(address),
-                        symbol: symbol,
-                    });
-                    Object.entries(token.allowance).forEach(([spender]) => {
-                        allowanceCalls.push({
-                          allowance: tokenContract.methods.allowance(address, spender),
-                          spender: spender,
-                          symbol: symbol,
-                        });
-                    });
-
-                }
-            });
-
-            multicall
-                .all([balanceCalls,allowanceCalls])
-                .then(([balanceResults,allowanceResults])=>{
+              console.log(token);
+              // let symbol = token.symbol
+              if(!token.tokenAddress && (symbol === "BNB" || isNative)){
+                console.log("chi entra")
+                const multicallContract = new web3.eth.Contract(multicallABI,multicall.contract);
+                balanceCalls.push({
+                  balance: multicallContract.methods.getEthBalance(address),
+                  symbol: symbol,
+                });
                 
-                    const newTokens = {};
-                    balanceResults.forEach(balanceResult => {
-                     
+              }
+              else {
+               
+                const tokenContract = new web3.eth.Contract(erc20ABI,token.tokenAddress);
+                balanceCalls.push({
+                  balance: tokenContract.methods.balanceOf(address),
+                  symbol: symbol,
+                });
+                Object.entries(token.allowance).forEach(([spender]) => {
+                  allowanceCalls.push({
+                    allowance: tokenContract.methods.allowance(address, spender),
+                    spender: spender,
+                    symbol: symbol,
+                  });
+                });
+                
+              }
+            });
+            
+            multicall
+            .all([balanceCalls,allowanceCalls])
+            .then(([balanceResults,allowanceResults])=>{
+              console.log("siamo in getbalance ", balanceResults)
+              const newTokens = {};
+              balanceResults.forEach(balanceResult => {
+                
                         newTokens[balanceResult.symbol] = {
                           ...tokens[balanceResult.symbol],
                           tokenBalance: balanceResult.balance,
@@ -165,6 +168,7 @@ export function useGetBalances() {
   
     const tokenBalance = tokenSymbol => {
      // console.log("qui i token ",tokens["BNB"])
+    
       return byDecimals(tokens[tokenSymbol]?.tokenBalance || 0, tokens[tokenSymbol]?.decimals);
     };
   

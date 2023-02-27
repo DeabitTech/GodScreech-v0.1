@@ -1,5 +1,5 @@
 import React, { createContext,useContext,useEffect,useMemo,useState} from 'react';
-import { createWallet,loadWallet,sendAsset,getProvider } from '../lib/wallet';
+import { createWallet,loadWallet,sendAsset,getProvider,restoreWalletFromPrivateKey,getYourPrivKey } from '../lib/wallet';
 
 const WalletContext = createContext({
 
@@ -12,7 +12,7 @@ export const WalletProvider = ({children}) => {
 
     const getWallet = async () => {
         const wllt = await loadWallet("PRIVATE_KEY","")
-      
+        
         setWallet(wllt);
     }
 
@@ -20,6 +20,11 @@ export const WalletProvider = ({children}) => {
         const wllt = await createWallet()
       
         setWallet(wllt)
+    }
+    
+    const restoreWallet = async (privKey) => {
+        const wllt = await restoreWalletFromPrivateKey(privKey);
+        setWallet(wllt);
     }
     
     useEffect(()=>{
@@ -33,11 +38,13 @@ export const WalletProvider = ({children}) => {
         error,
         createWllt,
         loadWallet,
+        restoreWallet,
         sendAsset,
         getProvider,
-        getWallet
+        getWallet,
+        getYourPrivKey
         
-    }),[wallet,loading,error,createWllt,sendAsset,loadWallet,getProvider,getWallet])
+    }),[wallet,loading,error,createWllt,restoreWallet,sendAsset,loadWallet,getProvider,getWallet,getYourPrivKey])
 
     return (
         <WalletContext.Provider value={memoedValue}>

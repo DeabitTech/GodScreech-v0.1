@@ -1,5 +1,5 @@
 import { vaultABI} from '../config';
-
+import { estimateGas } from "./estimateGas";
 
 export const deposit = async ({web3,address,isAll,amount,contractAddress,dispatch}) => {
     const contract = new web3.eth.Contract(vaultABI,contractAddress);
@@ -10,34 +10,39 @@ export const deposit = async ({web3,address,isAll,amount,contractAddress,dispatc
 const _deposit = ({web3,address,isAll,amount,contract,dispatch}) => {
     return new Promise((resolve,reject)=>{
         if(isAll){
-            contract.methods
-                .depositAll()
-                .send({from:address})
-                .on('transactionHash', hash => {
-                    
-                })
-                .on('receipt', receipt => resolve())
-                .on('error', error => {
-                    reject(error)
-                })
-                .catch(error => {
-                    reject(error)
-                })
+            estimateGas(web3,contract,artistAddress,"depositAll").then(txPrices=>{
+             
+                contract.methods
+                    .depositAll()
+                    .send({from:address,gas:txPrices.txPriceWei})
+                    .on('transactionHash', hash => {
+                        
+                    })
+                    .on('receipt', receipt => resolve())
+                    .on('error', error => {
+                        reject(error)
+                    })
+                    .catch(error => {
+                        reject(error)
+                    })
+            })    
         }
         else {
-            contract.methods
-                .deposit(amount)
-                .send({from:address})
-                .on('transactionHash', hash => {
-                    
-                })
-                .on('receipt', receipt => resolve())
-                .on('error', error => {
-                    reject(error)
-                })
-                .catch(error => {
-                    reject(error)
-                })
+            estimateGas(web3,contract,artistAddress,"deposit",amount).then(txPrices=>{
+                contract.methods
+                    .deposit(amount)
+                    .send({from:address,gas:txPrices.txPriceWei})
+                    .on('transactionHash', hash => {
+                        
+                    })
+                    .on('receipt', receipt => resolve())
+                    .on('error', error => {
+                        reject(error)
+                    })
+                    .catch(error => {
+                        reject(error)
+                    })
+            })
         }
     })
 }

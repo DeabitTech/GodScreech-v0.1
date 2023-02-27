@@ -25,8 +25,8 @@ const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDi
     const [loading,setLoading] = useState(false);
     //const {getPerformanceFee} = useLastHarvest();
     const {zap,eligibleTokens} = useMemo(()=>{
-        const zap = vault.zap;
-        console.log(zap);
+        const zap = vault?.zap;
+        //console.log(zap);
         return {
             zap,
             eligibleTokens: [
@@ -42,21 +42,23 @@ const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDi
         };
     },[vault?.logo, vault?.name, vault?.token, vault?.tokenAddress, vault?.tokenDecimals, vault?.zap]);
    
-    const disableDeposit = !vault.zapEstimate && eligibleTokens.length>1
+    //const disableDeposit = !vault?.zapEstimate && eligibleTokens.length>1
+   
+    const isNApproval =   eligibleTokens.length>1 ? tokens[eligibleTokens[0]?.symbol].allowance[vault?.earnContractAddress] : 0;
     const [depositSettings,setDepositSettings] = useState({
         tokenIndex: 0,
         isZap: false,
-        token: eligibleTokens[0],
+        token: eligibleTokens && eligibleTokens[0],
         amount: new BigNumber(0),
         slider: 0,
         input: '0.0',
-        vaultAddress: vault.earnContractAddress,
-        depositAddress: vault.earnContractAddress,
+        vaultAddress: vault?.earnContractAddress,
+        depositAddress: vault?.earnContractAddress,
         isNeedApproval: new BigNumber(
-          tokens[eligibleTokens[0].symbol].allowance[vault.earnContractAddress]
+          isNApproval
         ).isZero(),
         slippageTolerance: 0.01,
-        swapAmountOut: vault.zapEstimate?.swapAmountOut,
+        swapAmountOut: vault?.zapEstimate?.swapAmountOut,
     })
 
 
@@ -66,8 +68,8 @@ const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDi
            
             getZapDepositEstimate({
                     wallet,
-                    zapAddress: zap.zapAddress,
-                    vaultAddress: vault.earnContractAddress,
+                    zapAddress: zap?.zapAddress,
+                    vaultAddress: vault?.earnContractAddress,
                     tokenAddress: depositSettings.token.address,
                     tokenAmount: convertAmountToRawNumber(
                     depositSettings.amount,
@@ -79,42 +81,46 @@ const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDi
     },[depositSettings.amount,vault, new Date().getMinutes()]);
 
     useEffect(() => {
-        const allowance = new BigNumber(
-          tokens[depositSettings.token.symbol].allowance[depositSettings.depositAddress]
-        );
-        setDepositSettings(prevState => ({
-          ...prevState,
-          isNeedApproval: allowance.isZero() || prevState.amount.isGreaterThan(allowance),
-          amount:new BigNumber(amountSub).decimalPlaces(18)
-        }));
-        setDepositSubSettings(prevState => ({
-            ...prevState,
-            isNeedApproval: allowance.isZero() || prevState.amount.isGreaterThan(allowance),
-            amount:new BigNumber(amountSub).decimalPlaces(18)
-          }));
-        if (depositSettings.isZap) {
-            getZapDepositEstimate({
+        if(vault){
+
+                const allowance = tokens ? new BigNumber(
+                    tokens[depositSettings.token.symbol]?.allowance[depositSettings.depositAddress]
+                    ) : 0;
+                    setDepositSettings(prevState => ({
+                        ...prevState,
+                        isNeedApproval: allowance.isZero() || prevState.amount.isGreaterThan(allowance),
+                        amount:new BigNumber(amountSub).decimalPlaces(18)
+                    }));
+                    setDepositSubSettings(prevState => ({
+                        ...prevState,
+                        isNeedApproval: allowance.isZero() || prevState.amount?.isGreaterThan(allowance),
+                        amount:new BigNumber(amountSub).decimalPlaces(18)
+            }));
+            if (depositSettings.isZap ) {
+                getZapDepositEstimate({
                     wallet,
-                    zapAddress: zap.zapAddress,
-                    vaultAddress: vault.earnContractAddress,
+                    zapAddress: zap?.zapAddress,
+                    vaultAddress: vault?.earnContractAddress,
                     tokenAddress: depositSettings.token.address,
                     tokenAmount: convertAmountToRawNumber(
-                    new BigNumber(amountSub).decimalPlaces(18),
-                    depositSettings.token.decimals
-                    ),
+                        new BigNumber(amountSub).decimalPlaces(18),
+                        depositSettings.token.decimals
+                        ),
                 });
-
-            setDepositSubSettings(prevState=>({
-                ...prevState,
-                swapAmountOut: vault.zapEstimate?.swapAmountOut
-            }))
-            setDisableButton(!vault.zapEstimate && eligibleTokens.length>1)    
-            
+                
+                setDisableButton(!vault?.zapEstimate && eligibleTokens.length>1)    
+                     
+                setDepositSubSettings(prevState=>({
+                    ...prevState,
+                    swapAmountOut: vault.zapEstimate?.swapAmountOut
+                }))
+                        
+            }
         }
-    }, [depositSettings.depositAddress, depositSettings.token.symbol, tokens]);
+    }, [depositSettings.depositAddress, depositSettings.token.symbol, tokens,vault?.zapEstimate]);
 
     useEffect(()=> {
-        if(wallet && zap) {
+        if(wallet && zap && eligibleTokens) {
             const tokens = {};
             eligibleTokens.map(token => {
                 tokens[token.symbol] = {
@@ -135,12 +141,12 @@ const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDi
     const handleTokenChange = token => {
         
         const isZap = eligibleTokens.length > 0;
-        const spender = isZap ? zap.zapAddress : vault.earnContractAddress;
+        const spender = isZap ? zap?.zapAddress : vault?.earnContractAddress;
         const allowance = new BigNumber(tokens[token.symbol].allowance[spender]);
 
         setDepositSettings(prevState => ({
         ...prevState,
-        tokenIndex: eligibleTokens.findIndex(tok=>tok.symbol===token.symbol),
+        tokenIndex: eligibleTokens?.findIndex(tok=>tok.symbol===token.symbol),
         isZap: isZap,
         token: token,
         //amount: new BigNumber(0), it's necessary put here the price calculated in whitch token selected
@@ -151,7 +157,7 @@ const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDi
         }));
         setDepositSubSettings(prevState => ({
             ...prevState,
-            tokenIndex: eligibleTokens.findIndex(tok=>tok.symbol===token.symbol),
+            tokenIndex: eligibleTokens?.findIndex(tok=>tok.symbol===token.symbol),
             isZap: isZap,
             token: token,
             //amount: new BigNumber(0), it's necessary put here the price calculated in whitch token selected
@@ -299,35 +305,37 @@ const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDi
     }
     
    
-    const tokenSelectionClassess = "text-center text-xl"
+    const tokenSelectionClassess = "text-center text-xl border-2 rounded-xl p-3 mb-2 w-44 border-yellow-300"
 
     return (
         <View>
-            <View style={tw("flex flex-col")}>
+            {vault ? (
+                <>
+                <View style={tw("flex flex-col")}>
                 <Text style={[tw("text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>Subscribe with your LP or ZAP</Text>
                 
                 <View style={tw("flex justify-center items-center w-full flex-col")} >
                     {
-                        eligibleTokens.map((token,i) => (
-                            <TouchableOpacity style={tw(tokenSelectionClassess)} key={i} onPress={()=>{handleTokenChange(token);}}>
+                        eligibleTokens?.map((token,i) => (
+                            <TouchableOpacity style={[tw(tokenSelectionClassess),{fontFamily:'Nunito_600SemiBold'}]} key={i} onPress={()=>{handleTokenChange(token);}}>
                                
                                 
                                 <Text style={[tw("text-left"),{fontFamily:'Nunito_600SemiBold'}]} for="flexRadioDefault2">
-                                {tokenBalance(token.symbol.toUpperCase()).decimalPlaces(8, BigNumber.ROUND_DOWN).toFormat()}{' '}{token.symbol}
+                                {tokenBalance(token?.symbol?.toUpperCase()).decimalPlaces(8, BigNumber.ROUND_DOWN).toFormat()}{' '}{token?.symbol}
                                 </Text>
                             </TouchableOpacity>
                         ))
                     }
                 </View>
                 <View style={tw("flex flex-row")}>
-                    <TouchableOpacity style={tw("w-1/2 p-3 rounded-xl bg-green-400 items-center mt-5 ")} onPress={()=>window.open(vault.buyTokenUrl)}>
+                    <TouchableOpacity style={tw("w-1/2 p-3 rounded-xl bg-green-400 items-center mt-5 ")} onPress={()=>window.open(vault?.buyTokenUrl)}>
                         {/* {t('Buy-Token')} */}
                         <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>
                         Buy token
 
                         </Text>
                     </TouchableOpacity>
-                    <TouchableOpacity style={tw("w-1/2 p-3 rounded-xl bg-yellow-300 items-center mt-5")} onPress={()=>window.open(vault.addLiquidityUrl)}>
+                    <TouchableOpacity style={tw("w-1/2 p-3 rounded-xl bg-yellow-300 items-center mt-5")} onPress={()=>window.open(vault?.addLiquidityUrl)}>
                         {/* {t('Add-Liquidity')}  */}
                         <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>
                             Add liquidity
@@ -350,15 +358,15 @@ const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDi
                 </View>
                 <View style={tw("flex flex-col text-left w-1/2")}>
                     <Text style={[tw(""),{fontFamily:'Nunito_600SemiBold'}]}>perfomance fee</Text>
-                    <Text style={tw("text-2xl")}>{vault.performanceFee ? `${parseInt(vault.performanceFee)/10}%` : `4.5%`}</Text>
+                    <Text style={tw("text-2xl")}>{vault?.performanceFee ? `${parseInt(vault?.performanceFee)/10}%` : `4.5%`}</Text>
                 </View>
             </View>
             <View style={tw("flex flex-row items-center justify-center")}>
                {depositSettings.isNeedApproval ?
                     (
                         <TouchableOpacity style={tw("w-full p-3 rounded-xl bg-green-400 items-center mt-5 text-white")} onPress={handleApproval}><Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>{loading ? <ActivityIndicator size={30} color="white"/> : 'approve'}</Text></TouchableOpacity>
-                    )
-                    :
+                        )
+                        :
                     (
                         null
                         // <TouchableOpacity  style={tw("w-full p-3 rounded-xl bg-yellow-300 items-center mt-5 text-white")} onPress={handleDepositAmount} disabled={disableDeposit}>
@@ -371,6 +379,14 @@ const DepositSection = ({vault,wallet,amountSub,web3,setDepositSubSettings,setDi
                }
              
             </View>
+            </>)
+            : (
+                <View style={tw("flex flex-col mx-3")}>
+                     <Text style={[tw("text-3xl text-center"),{fontFamily:'Nunito_600SemiBold'}]}>no vault available</Text>
+
+                </View>
+            )
+        }
         </View>
     )
 }

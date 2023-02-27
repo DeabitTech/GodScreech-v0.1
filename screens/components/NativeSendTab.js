@@ -16,7 +16,7 @@ const NativeSendTab = () => {
 
 
     useEffect(()=>{
-        getBalances({address:wallet.address,tokens});
+        getBalances({address:wallet.address,tokens,isNative:true});
     },[tokens,getBalances])
     
     const getBalance = async () => {let balanceNative = await getEtherBalance(wallet); setNativeCoinBalance(balanceNative);} 

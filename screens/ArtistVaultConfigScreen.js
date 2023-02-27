@@ -11,7 +11,7 @@ import { useConnectWallet } from '../features/redux/home/hooks';
 import { Ionicons } from '@expo/vector-icons'; 
 import useDataStorage from '../hooks/useDataStorage';
 import { incriesePoolLiquidity } from '../lib/incriesePoolLiquidity';
-
+import * as Clipboard from 'expo-clipboard';
 const ArtistVaultConfigScreen = () => {
   const [mainChoice,setMainChoice] = useState()
   const [isAMMConfigNeeded,setIsAMMConfigNeeded] = useState(true)
@@ -79,27 +79,28 @@ const ArtistVaultConfigScreen = () => {
           .catch(err=>console.log(err))
           
           
-          if(ammCouple && vaultCouple){
+          if(ammCouple && vaultCouple && !vaultCouple?.vault.includes("0x00000")){
             setIsAMMConfigNeeded(false);
             setIsVaultConfigNeeded(false)
-            setVaultInterface(prevState=>({
-              ...prevState,
-              
+            let vaultInterfaceInternal = {
+              ...vaultInterface,
               tokenAddress:ammCouple.pair,
               earnContractAddress:vaultCouple.vault,
               earnedTokenAddress:vaultCouple.vault,
               vaultUrl: `https://testnet.bscscan.com/address/${vaultCouple.vault}`,
               strategyUrl: `https://testnet.bscscan.com/address/${vaultCouple.strategy}`
 
-            }))
+            }
+            setVaultInterface(vaultInterfaceInternal)
             console.log(ammCouple.artistToken)
             setArtistConfigAddresses(prevState=>({...prevState,tokenAddress:ammCouple.artistToken, pairAddress:ammCouple.pair}));
             setArtistConfigAddresses(prevState=>({...prevState,vaultAddress:vaultCouple.vault, strategyAddress:vaultCouple.strategy}))
 
-            await addNewVault(vaultInterface);
+            await addNewVault(vaultInterfaceInternal);
             
           } 
-          setMainChoice(ammCouple && vaultCouple);
+          console.log(ammCouple.pair, vaultCouple.vault)
+          setMainChoice(ammCouple && vaultCouple && !vaultCouple?.vault.includes("0x00000"));
           
         }
         console.log(artistAddress)
@@ -127,6 +128,7 @@ const ArtistVaultConfigScreen = () => {
       earnedToken: `godScreech${tokenSymbol}${prevState.token}`,
       assets: [tokenSymbol,prevState.assets[1]],
     }))
+    setIsAMMConfigNeeded(false)
     setLoading(false);
     console.log("alloraaa fine");
     
@@ -151,6 +153,11 @@ const ArtistVaultConfigScreen = () => {
     setLoading(false)
   }
 
+  const copy = async ()=> {
+    await Clipboard.setStringAsync(artistConfigAddresses.tokenAddress).catch(e=>console.log(e));
+    console.log("ma allora")
+  }
+
 
   return (
     <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
@@ -161,6 +168,7 @@ const ArtistVaultConfigScreen = () => {
       {!mainChoice ? (
 
       <View style={tw("px-5")}>
+          {isAMMConfigNeeded &&(
         <View style={tw("py-5")}>
 
           <View style={tw("flex flex-row")}>
@@ -169,7 +177,6 @@ const ArtistVaultConfigScreen = () => {
             
           </View>
           <Text style={tw("flex justify-center items-center text-xl mt-2 ")}>{`give me his name and symbol like:\n( name: GodScreech, symbol: GOS)`}</Text>
-          {isAMMConfigNeeded &&(
             
             <View style={tw("mt-5 ")}>
 
@@ -186,11 +193,13 @@ const ArtistVaultConfigScreen = () => {
                   onChangeText={setTokenSymbol}
                   />
             </View>
-          )}
           <ArtistVaultConfigButton label={!loading ? " Create your token":<ActivityIndicator size={30} color="white"/>} action={ammConfig}/>
         </View>
+          )}
         {isVaultConfigNeeded && (
           <>
+            <>
+          {!artistConfigAddresses.strategyAddress &&
             <View style={tw("py-5")}>
 
               <View style={tw("flex flex-row")}>
@@ -201,6 +210,7 @@ const ArtistVaultConfigScreen = () => {
               <Text style={tw("flex justify-center items-center text-xl mt-2 ")}>{`the DAO will create the best earn strategy for you`}</Text>
               <ArtistVaultConfigButton label={!loading ?"Create your strategy":<ActivityIndicator size={30} color="white"/>} action={strategyConfig} secondary/>
             </View>
+          }
             <View style={tw("py-5")}>
 
               <View style={tw("flex flex-row")}>
@@ -211,6 +221,7 @@ const ArtistVaultConfigScreen = () => {
               <Text style={tw("flex justify-center items-center text-xl mt-2 ")}>{`the DAO will create a best safe vault for you`}</Text>
               <ArtistVaultConfigButton label={!loading ? "Create your vault": <ActivityIndicator size={30} color="white"/>} action={vaultConfig} />
             </View>
+            </>
           </> 
         )}
       </View>
@@ -219,10 +230,10 @@ const ArtistVaultConfigScreen = () => {
         <View style={tw("flex-col justify-between py-3 px-5 bg-white mx-3 my-1 rounded-lg")}>
           <Text style={[tw(" text-xl "),{fontFamily:'Nunito_600SemiBold'}]}>Your AMM configuration</Text>
           <View style={tw("flex   items-start mt-2")}>
-            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")}>
+            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={copy}>
                 <Text style={tw("text-base")}>{`Token address: ${getShrunkWalletAddress(artistConfigAddresses.tokenAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
             </TouchableOpacity>
-            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")}>
+            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={async()=> await Clipboard.setStringAsync(artistConfigAddresses.pairAddress)}>
                 <Text style={tw("text-base")}>{`Pair address: ${getShrunkWalletAddress(artistConfigAddresses.pairAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
             </TouchableOpacity>
           </View>
@@ -231,10 +242,10 @@ const ArtistVaultConfigScreen = () => {
         <View style={tw("flex-col justify-between py-3 px-5 bg-white mx-3 my-1 rounded-lg")}>
           <Text style={[tw(" text-xl "),{fontFamily:'Nunito_600SemiBold'}]}>Your Vault configuration</Text>
           <View style={tw("flex   items-start mt-2")}>
-            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")}>
+            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={async()=> await Clipboard.setStringAsync(artistConfigAddresses.vaultAddress)}>
                 <Text style={tw("text-base")}>{`Vault address: ${getShrunkWalletAddress(artistConfigAddresses.vaultAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
             </TouchableOpacity>
-            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")}>
+            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={async()=> await Clipboard.setStringAsync(artistConfigAddresses.strategyAddress)}>
                 <Text style={tw("text-base")}>{`Strategy address: ${getShrunkWalletAddress(artistConfigAddresses.strategyAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
             </TouchableOpacity>
           </View>

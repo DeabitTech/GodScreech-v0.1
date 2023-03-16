@@ -7,36 +7,41 @@ import getSubscribedUserInfo from '../../lib/getSubscribedUserInfo'
 import { collection, onSnapshot, orderBy, query } from 'firebase/firestore'
 import { db } from '../../firebase'
 import { supabase } from '../../supabase'
+import { useChatContext } from '../../hooks/useChatContext'
 
-const ChatRow = ({subscribedDetails, goToChatRoom}) => {
+const ChatRow = ({subscribedDetails}) => {
     const [subscribedUserInfo,setSubscribedUserInfo] = useState();
     const [lastMessage,setLastMessage] = useState("")
     const navigation = useNavigation()
     const {user} = useAuth()
-    let {userInSubscription} =  subscribedDetails
+    const {goToChatRoom} = useChatContext()
+    let {usersInSubscription} =  subscribedDetails
     useEffect(()=>{
         setSubscribedUserInfo(getSubscribedUserInfo(subscribedDetails?.users,user.id))
     },
     [subscribedDetails,user])
 
-    useEffect(()=>{
-        // onSnapshot(query(collection(db,"subscriptions",subscribedDetails.id,"messages"),
-        // orderBy("timestamp","desc")),
-        // snapshot=>setLastMessage(snapshot.docs[0]?.data()?.message) )
-        let lst = supabase.from('subscriptions').select('messages').single()
-        .then((data)=>{
-            let lastMsg = Object.values(data.data?.messages).sort((a,b)=>new Date(b.timestamp).getTime()- new Date(a.timestamp).getTime())[0].message
-            setLastMessage(lastMsg);
-        })
+    // useEffect(()=>{
+    //     // onSnapshot(query(collection(db,"subscriptions",subscribedDetails.id,"messages"),
+    //     // orderBy("timestamp","desc")),
+    //     // snapshot=>setLastMessage(snapshot.docs[0]?.data()?.message) )
+    //     let lst = supabase.from('subscriptions').select('messages').single()
+    //     .then((data)=>{
+    //         let lastMsg = Object.values(data.data?.messages).sort((a,b)=>new Date(b.timestamp).getTime()- new Date(a.timestamp).getTime())[0].message
+    //         setLastMessage(lastMsg);
+    //     })
 
-        return lst;
+    //     return lst;
 
-    },[subscribedDetails,db])
-
+    // },[subscribedDetails,db])
+    const go = async()=>{
+        //console.log("hellooo", usersInSubscription, user.id)
+        await goToChatRoom(subscribedUserInfo,navigation)
+    }
     return (
         <TouchableOpacity
             style={tw("flex-row items-center py-3 px-5 bg-white mx-3 my-1 rounded-lg")}
-            onPress={async()=>await goToChatRoom(userInSubscription[1],navigation)}
+            onPress={go}
         >
             <Image
                 style={tw("rounded-full h-16 w-16 mr-4")}

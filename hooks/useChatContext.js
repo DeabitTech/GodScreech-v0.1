@@ -41,15 +41,24 @@ const ChatProvider = ({children}) => {
                 chatClient.disconnectUser()
             }
         }
-    })
+    },[chatClient])
 
     const goToChatRoom = async (userInSubscription, navigation) => {
         if(!chatClient) return;
-
+        const userInChannel = await chatClient.queryUsers({ id: { $in: [userInSubscription.id] } });
+        if(userInChannel.users.length<1){
+            chatClient.disconnectUser()
+            await  chatClient.connectUser({
+                id:userInSubscription.id,
+                name:userInSubscription.displayName,
+                image:userInSubscription.photoURL
+            },chatClient.devToken(userInSubscription.id)).catch((e)=>console.log('cazzo e ',e))
+        }
         let newChannel = chatClient.channel("messaging", {
-            members:[user.id,userInSubscription]
+            members:[user.id,userInSubscription.id],
         })
-        await newChannel.watch();
+        await newChannel.watch().catch(e=>console.log(e));
+        console.log(userInSubscription,user.id)
 
         setCurrentChannel(newChannel);
 

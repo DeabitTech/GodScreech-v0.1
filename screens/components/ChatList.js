@@ -10,7 +10,7 @@ import { useChatContext } from '../../hooks/useChatContext'
 
 const ChatList = ({chatListLabels}) => {
     const {user} = useAuth()
-    const {goToChatRoom} = useChatContext()
+   
    
     const {fetchSubscribersChats,subscriChats} = useDataStorage()
     useEffect(()=>{
@@ -29,14 +29,14 @@ const ChatList = ({chatListLabels}) => {
         let chats = fetchSubscribersChats(user.id);
         return chats;
     },[user])
-    console.log(subscriChats)
+    //console.log(subscriChats)
    
     return subscriChats.length > 0 ? 
         (
             <FlatList
                 data={subscriChats}
                 keyExtractor={item=>item.id}
-                renderItem={({item})=><ChatRow subscribedDetails={item} goToChatRoom={goToChatRoom}/>}
+                renderItem={({item})=><ChatRow subscribedDetails={item}/>}
             />
         ) :
         (

@@ -125,6 +125,7 @@ const useDataStorage = () => {
         supabase.from('subscriptions').select().like('id',`%${userId}%`)
         .then((data,error)=>{
             setSubscriChats(data.data);
+           
         })
     }
 
@@ -205,6 +206,23 @@ const useDataStorage = () => {
             }
 
         } 
+    }
+
+    const addNewArtistToken = (artistToken) => {
+        let pastTokens;
+        console.log("ma artist token ", artistToken)
+        supabase.from('tokens').select('tokens').single().then((data,error)=> {
+            pastTokens = data.data?.tokens
+            console.log('i pasti tokens ', pastTokens)
+            if(!pastTokens[artistToken.symbol]){
+
+                supabase.from('tokens').update({tokens:pastTokens?{...pastTokens,[artistToken.symbol]:artistToken}:{[artistToken.symbol]:artistToken}}).eq('id',Number(1))
+                .then((data,error)=>{
+                    console.log('uploaded token ', data,error)
+                })
+                .catch((error)=>console.log("vediamo errore ", error)) 
+            }
+        })
     }
 
     const addGodyBadyMatch = (userId,id,contentSwiped,swipeType) =>{
@@ -313,7 +331,7 @@ const useDataStorage = () => {
             addGodyBadyMatch,
             addNewSubscription,
             addNewMessage,
-            
+            addNewArtistToken,
         }
 }
 

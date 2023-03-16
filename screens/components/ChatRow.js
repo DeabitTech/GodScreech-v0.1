@@ -8,12 +8,12 @@ import { collection, onSnapshot, orderBy, query } from 'firebase/firestore'
 import { db } from '../../firebase'
 import { supabase } from '../../supabase'
 
-const ChatRow = ({subscribedDetails}) => {
+const ChatRow = ({subscribedDetails, goToChatRoom}) => {
     const [subscribedUserInfo,setSubscribedUserInfo] = useState();
     const [lastMessage,setLastMessage] = useState("")
     const navigation = useNavigation()
     const {user} = useAuth()
-
+    let {userInSubscription} =  subscribedDetails
     useEffect(()=>{
         setSubscribedUserInfo(getSubscribedUserInfo(subscribedDetails?.users,user.id))
     },
@@ -36,9 +36,7 @@ const ChatRow = ({subscribedDetails}) => {
     return (
         <TouchableOpacity
             style={tw("flex-row items-center py-3 px-5 bg-white mx-3 my-1 rounded-lg")}
-            onPress={()=>navigation.navigate("Message",{
-                subscribedDetails
-            })}
+            onPress={async()=>await goToChatRoom(userInSubscription[1],navigation)}
         >
             <Image
                 style={tw("rounded-full h-16 w-16 mr-4")}

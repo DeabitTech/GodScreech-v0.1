@@ -5,7 +5,7 @@ import tw from 'tailwind-rn'
 import ClipControls from './ClipControls'
 
 const ClipDetailComponent = ({clip}) => {
-    console.log('ma insomma ', clip)
+    //console.log('ma insomma ', clip)
     const playbackInstance = useRef(null)
     const [playbackInstanceInfo,setPlaybackInstanceInfo] = useState({
         position: 0,

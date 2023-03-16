@@ -10,7 +10,7 @@ podfile_properties = JSON.parse(File.read('./Podfile.properties.json')) rescue {
 target 'newgodscreech' do
   use_expo_modules!
   config = use_native_modules!
-
+  pod 'react-native-google-cast/NoBluetoothArm', path: '../node_modules/react-native-google-cast/'
   pod 'expo-dev-launcher', path: '../node_modules/expo-dev-launcher', :configurations => :debug
   pod 'expo-dev-menu', path: '../node_modules/expo-dev-menu', :configurations => :debug
   use_react_native!(

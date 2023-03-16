@@ -12,6 +12,7 @@ import { VideoForCastProvider } from './hooks/useVideoSelected';
 import {Provider} from 'react-redux';
 import store from './features/redux/store';
 import { getInitialVaultState } from './features/redux/vault/getInitialVaultState';
+import ChatProvider from './hooks/useChatContext';
 
 export default function App() {
   let [fontLoaded] = useFonts({
@@ -27,12 +28,15 @@ export default function App() {
   return fontLoaded  && (
     <Provider store={store}>
       <NavigationContainer>
+
         <HeightProvider>
         <WalletProvider>
         <AuthProvider> 
           <VideoForCastProvider>
             <GestureHandlerRootView style={{flex:1}}>
-              <StackNavigator /> 
+              <ChatProvider>
+                <StackNavigator /> 
+              </ChatProvider>
             </GestureHandlerRootView>
           </VideoForCastProvider>
         </AuthProvider>

@@ -27,10 +27,10 @@ export const getBalances = ({address,tokens,isNative}) => {
             const balanceCalls = [];
             const allowanceCalls = [];
             Object.entries(tokens).forEach(([symbol,token])=>{
-              console.log(token);
+             
               // let symbol = token.symbol
               if(!token.tokenAddress && (symbol === "BNB" || isNative)){
-                console.log("chi entra")
+            
                 const multicallContract = new web3.eth.Contract(multicallABI,multicall.contract);
                 balanceCalls.push({
                   balance: multicallContract.methods.getEthBalance(address),
@@ -59,7 +59,7 @@ export const getBalances = ({address,tokens,isNative}) => {
             multicall
             .all([balanceCalls,allowanceCalls])
             .then(([balanceResults,allowanceResults])=>{
-              console.log("siamo in getbalance ", balanceResults)
+              
               const newTokens = {};
               balanceResults.forEach(balanceResult => {
                 

@@ -41,8 +41,7 @@ export const setArtistAMMConfig = (web3, tokenName,tokenSymbol,artistAddress)=>{
 export const getArtistAMMConfig = (web3, artistAddress) => {
     return dispatch => {
       dispatch({type: ARTIST_AMM_CONFIG_BEGIN});
-      
-          //const web3 = new Web3(new Web3(new Web3.providers.HttpProvider("https://data-seed-prebsc-1-s1.binance.org:8545/")))
+        if(!web3) web3 = new Web3(new Web3(new Web3.providers.HttpProvider("https://data-seed-prebsc-1-s1.binance.org:8545/")))
           const promise = new Promise((resolve,reject)=> {
             getCoupleArtistAMMConfig({web3,artistAddress})
               .then((couple)=>{

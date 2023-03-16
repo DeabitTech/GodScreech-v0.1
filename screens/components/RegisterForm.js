@@ -88,6 +88,7 @@ const RegisterForm = ({signUp,addNewUser, sheetRef,behavior}) => {
                             value={name}
                             textContentType={"emailAddress"}
                             onChangeText={text=>setName(text)}
+                            autoCapitalize="none"
                             />
                     </View>    
                     <View style={tw("flex-col items-center")}>
@@ -98,6 +99,7 @@ const RegisterForm = ({signUp,addNewUser, sheetRef,behavior}) => {
                             value={email}
                             textContentType={"emailAddress"}
                             onChangeText={text=>setEmail(text)}
+                            autoCapitalize="none"
                             />
                     </View>
                     <View style={tw("flex-col items-center pt-4")}>
@@ -107,8 +109,9 @@ const RegisterForm = ({signUp,addNewUser, sheetRef,behavior}) => {
                             placeholder="password"
                             value={password}
                             textContentType={"password"}
-                            keyboardType={"visible-password"}
+                            keyboardType={"default"}
                             onChangeText={text=>setPassword(text)}
+                            autoCapitalize="none"
                             />
                     </View>
                     <View style={tw("flex-col items-center pt-4")}>
@@ -119,6 +122,7 @@ const RegisterForm = ({signUp,addNewUser, sheetRef,behavior}) => {
                             keyboardType='numeric'
                             maxLength={2}
                             onChangeText={text=>setAge(text)}
+                            
                             />
                     </View>
                     <TouchableOpacity onPress={register} style={[tw("w-64 p-3 rounded-xl items-center mt-5 "),incompleteForm ? tw("bg-gray-400"): tw("bg-green-400")]} disabled={incompleteForm}>

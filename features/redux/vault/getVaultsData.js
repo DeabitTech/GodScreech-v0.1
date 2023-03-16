@@ -37,19 +37,23 @@ export const getVaultsData = ({web3, vaults }) => {
             });
 
             Promise.all([
-                multicall.all([vaultCalls]).then(result=>result[0]),
+                multicall.all([vaultCalls]).then(result=>{
+                  //console.log(result[0])
+                  return result[0];
+                }),
                 /*whenPricesLoaded*/
             ])
             .then(data => {
-                const newVaults = vaults.map((vault, i) => {
-                
-                  const pricePerFullShare = byDecimals(data[0][i].pricePerFullShare, 18).toNumber();
-                  const price = fetchPrice({ id: vault.oracleId });
+              const newVaults = vaults.map((vault, i) => {
+                //console.log('eiooo ', data[0])
+                const pricePerFullShare = byDecimals(data[0][i].pricePerFullShare, 18).toNumber();
+                //const price = fetchPrice({ id: vault.oracleId });
+                //console.log('eiooooo ')
                
                   return {
                     pricePerFullShare: new BigNumber(pricePerFullShare).toNumber() || 1,
                     tvl: byDecimals(data[0][i].tvl, 18).toNumber(),
-                    oraclePrice: price || 0,
+                    oraclePrice: 0,
                   };
                 });
                 dispatch({

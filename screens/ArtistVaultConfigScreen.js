@@ -29,7 +29,7 @@ const ArtistVaultConfigScreen = () => {
   const {setArtistStrategyConfig,getArtistVaultConfig} = useSetArtistStrategyConfig();
   const {setArtistVaultConfig} = useSetArtistVaultConfig();
   const {wallet} = useWallet();
-  const {addNewVault} = useDataStorage();
+  const {addNewVault, addNewArtistToken} = useDataStorage();
   const [vaultInterface,setVaultInterface] = useState({
     id: '',
     logo:"",
@@ -65,6 +65,16 @@ const ArtistVaultConfigScreen = () => {
     vaultUrl: '',
   })
 
+  const [artistTokenInterface,setArtistTokenInterface] = useState({
+    "name": "",
+    "symbol": "",
+    "address": "0x9E38D742f42eb2A3664F622bAEC6916624Fd070e",
+    "chainId": 56,
+    "website": "https://umstr.io/",
+    "decimals": 18,
+    "description": "it's a beautiful token"
+  })
+
   
   useEffect(()=>{
       
@@ -72,7 +82,7 @@ const ArtistVaultConfigScreen = () => {
         if(artistAddress){
           const ammCouple = await getArtistAMMConfig(web3,artistAddress)
           .catch(err=>console.log(err))
-          //console.log("ehii amm conf ", ammCouple)
+          console.log("ehii amm conf ", ammCouple)
           
           
           const vaultCouple = await getArtistVaultConfig(web3,artistAddress)
@@ -99,6 +109,20 @@ const ArtistVaultConfigScreen = () => {
             await addNewVault(vaultInterfaceInternal);
             
           } 
+          else if(ammCouple) {
+            setIsAMMConfigNeeded(false);
+            if(artistTokenInterface.name){
+              let artistTokenInterfaceInternal = {
+                ...artistTokenInterface,
+                address:ammCouple.artistToken
+              }
+              console.log("okay sono qui ", artistTokenInterfaceInternal)
+              setArtistTokenInterface(artistTokenInterfaceInternal)
+  
+              await addNewArtistToken(artistTokenInterfaceInternal);
+              console.log("passo di qua")
+            }
+          }
           console.log(ammCouple.pair, vaultCouple.vault)
           setMainChoice(ammCouple && vaultCouple && !vaultCouple?.vault.includes("0x00000"));
           
@@ -109,7 +133,7 @@ const ArtistVaultConfigScreen = () => {
 
       makeMainChoice()
 
-  },[artistAddress,finishedConfig])  
+  },[artistAddress,finishedConfig,artistTokenInterface.name])  
 
 
   const getShrunkWalletAddress = (addr) => {
@@ -120,6 +144,11 @@ const ArtistVaultConfigScreen = () => {
    // console.log("alloraaa inizio",web3);
     setLoading(true);
     await setArtistAMMConfig(web3,tokenName,tokenSymbol,wallet.address);
+    setArtistTokenInterface(prevState=>({
+      ...prevState,
+      name:tokenName,
+      symbol:tokenSymbol
+    }))
     setVaultInterface(prevState=>({
       ...prevState,
       id:artistId,

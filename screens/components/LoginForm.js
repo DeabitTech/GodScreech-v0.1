@@ -34,6 +34,7 @@ const LoginForm = ({signIn,sheetRef}) => {
                     value={email}
                     textContentType={"emailAddress"}
                     onChangeText={text=>setEmail(text)}
+                    autoCapitalize="none"
                     />
             </View>
             <View style={tw("flex-col items-center mt-24")}>
@@ -44,6 +45,7 @@ const LoginForm = ({signIn,sheetRef}) => {
                     value={password}
                     textContentType={"password"}
                     onChangeText={text=>setPassword(text)}
+                    autoCapitalize="none"
                     />
             </View>
             <TouchableOpacity onPress={login} style={tw("w-32 p-3 rounded-xl bg-yellow-300 items-center mt-16 w-56")}>

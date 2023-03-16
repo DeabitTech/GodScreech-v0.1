@@ -1,4 +1,4 @@
-import React, { useCallback,useState,useMemo } from 'react';
+import React, { useCallback,useState,useMemo, useEffect } from 'react';
 import {View, Image,Text,TouchableOpacity} from 'react-native'
 import {byDecimals} from '../../../features/helpers/decimalHelper';
 import BigNumber from 'bignumber.js';
@@ -8,15 +8,26 @@ import {formatTvl, formatApy} from '../../../features/helpers/format';
 // import DepositSection from '../DepositSection';
 // import WithdrawSection from '../WithdrawSection';
 // import HarvestSection from '../HarvestSection';
+import { getAPY } from '../../../features/redux/vault/script';
 import tw from 'tailwind-rn'
-const Vault = ({vault,index,tokens,apy,getBalancesDone,getVaultsDataDone, getApysDone,artistPoolPreviewLabels}) => {
+const Vault = ({vault,index,tokens,apy,getBalancesDone,getVaultsDataDone, getApysDone,artistPoolPreviewLabels,artistTokenAddress,artistPair}) => {
   const [isDeposit,setIsDeposit] = useState(true);
   const [isWith,setIsWith] = useState(false);
+  const [tvl,setTvl] = useState();
   const toggleCard = ()=> document.querySelector(`#modal-${index}`).showModal();
   const toggleCardClose = () => document.querySelector(`#modal-${index}`).close();
   const toggleTab = useCallback((typeAction)=> {typeAction.includes('dep') ? (setIsDeposit(true) || setIsWith(false)) : (setIsWith(true) || setIsDeposit(false)); },[isDeposit,isWith])
   const balanceSingle = byDecimals(tokens[vault.token].tokenBalance,vault.tokenDecimals);
   const sharesBalance = new BigNumber(tokens[vault.earnedToken].tokenBalance);
+
+  // useEffect(()=>{
+  //   (async()=>{
+  //     console.log("e quaaa ", artistTokenAddress)
+  //     let tvL = await getTVL(artistTokenAddress,artistPair);
+  //     console.log('mbeee ', tvL)
+    
+  //   })()
+  // },[artistTokenAddress])
   //console.log(tokens[vault.earnedToken])
   // const vaultStateTitle = useMemo(() => {
   // //   let state = 
@@ -40,7 +51,10 @@ const Vault = ({vault,index,tokens,apy,getBalancesDone,getVaultsDataDone, getApy
   const balanceUsd = balanceSingle > 0 && getVaultsDataDone ? formatTvl(balanceSingle, vault.oraclePrice) : '';
   const deposited = byDecimals(sharesBalance.multipliedBy(new BigNumber(vault.pricePerFullShare)),vault.tokenDecimals);
   const depositedUsd = deposited > 0 && getVaultsDataDone ? formatTvl(deposited, vault.oraclePrice) : '';
-
+  // const getTV= async()=>{
+  //   let tv = await getTVL()
+  //   console.log('look that ', tv);
+  // }
 
   
   const formatDecimals = number => {
@@ -80,11 +94,11 @@ const Vault = ({vault,index,tokens,apy,getBalancesDone,getVaultsDataDone, getApy
                     <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>{artistPoolPreviewLabels?.tvl}</Text>
                     <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>{formatTvl(vault.tvl, vault.oraclePrice)}</Text>
                 </View>
-                <View style={tw("flex-row w-full justify-between mb-5")}>
-                    <TouchableOpacity>
-                        
+                {/* <View style={tw("flex-row w-full justify-between mb-5")}>
+                    <TouchableOpacity style={tw(`w-32 p-3 rounded-xl bg-yellow-300 items-center mt-5 w-full`)} onPress={getTV}>
+                    <Text style={[tw("text-lg pl-2 text-center"),{fontFamily:'Nunito_600SemiBold'}]}>{`TVL`}</Text>
                     </TouchableOpacity>
-                </View>
+                </View> */}
 
 
             </View>

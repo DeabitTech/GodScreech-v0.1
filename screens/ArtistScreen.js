@@ -16,6 +16,7 @@ import { useAuth } from '../hooks/useAuth';
 import { cms } from '../cms';
 import { useGetVaultsData } from '../features/redux/vault/getVaultsData';
 import { useGetBalances } from '../features/redux/vault/getBalances';
+import {useSetArtistAMMConfig} from '../features/redux/home/hooks'
 import { useWallet } from '../hooks/useWallet';
 
 const Tab = createMaterialTopTabNavigator();
@@ -39,19 +40,29 @@ const ArtistScreen = () => {
     const sheetRef = useRef(null)
     const [isOpen,setIsOpen] = useState(false)
     const snapPoints = ["75%","90%"]
-    const isLoggedUser = user.uid === artistId ? true : false;
+    const isLoggedUser = user.id === artistId ? true : false;
     const {fetchContentsByArtist,filteredContents,fetchSubscribers,isSubscribed} = useDataStorage();
-    const {vaults} = useGetVaultsData();
+    const {vaults,getVaultsData} = useGetVaultsData();
     const {tokens} = useGetBalances();
-
+    const {getArtistAMMConfig} = useSetArtistAMMConfig();
+    const {wallet} = useWallet()
+    const [artistTokenAddress, setArtistTokenAddress]=useState();
+    const [artistPair, setArtistPair]=useState();
     useLayoutEffect(()=>{   
+        getVaultsData({undefined, vaults })
         fetchContentsByArtist(artistId);
         fetchSubscribers(user.id,artistId);   
-        
+        getArtistAMMConfig(null,wallet.address)
+        .then(data=>{
+            //console.log("ma quaaa ", data)
+            setArtistTokenAddress(data.artistToken)
+            setArtistPair(data.pair)
+        })
        
     
     },[artistName,artistPhoto])
     const vault = vaults.find(vault=>vault.id===artistId);
+    console.log("ma stu artist id ",  artistTokenAddress, artistId, vault.tvl, vault.earnContractAddress)
 
     
     
@@ -88,7 +99,7 @@ const ArtistScreen = () => {
                 </TouchableOpacity>
                 :
                 <TouchableOpacity style={tw("w-44 p-3 rounded-xl bg-green-400 items-center mt-5")} onPress={()=>{sheetRef.current?.snapToIndex(0), setIsOpen(true)}}>
-                    <Text style={tw("text-center text-white text-xl")}>{arstistScreen?.yourPool}</Text>
+                    <Text style={tw("text-center text-white text-xl")}>{artistScreen?.yourPool}</Text>
                 </TouchableOpacity>
                 }
             </View>
@@ -100,7 +111,7 @@ const ArtistScreen = () => {
                  isOpen={isOpen}
                  setIsOpen={setIsOpen}   
             >
-                <ArtistPoolPreview artistPhoto={artistPhoto} vault={vault} tokens={tokens} artistName={artistName} artistPoolPreviewLabels={artistScreen?.artistPoolPreviewLabels}/>
+                <ArtistPoolPreview artistPhoto={artistPhoto} vault={vault} tokens={tokens} artistName={artistName} artistPoolPreviewLabels={artistScreen?.artistPoolPreviewLabels} artistTokenAddress={artistTokenAddress} artistPair={artistPair}/>
             </ReusableBottomSheet>
         </SafeAreaView> 
     )

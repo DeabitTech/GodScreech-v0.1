@@ -6,9 +6,11 @@ import tw from 'tailwind-rn'
 import { db } from '../../firebase'
 import { useAuth } from '../../hooks/useAuth'
 import useDataStorage from '../../hooks/useDataStorage'
+import { useChatContext } from '../../hooks/useChatContext'
 
 const ChatList = ({chatListLabels}) => {
     const {user} = useAuth()
+    const {goToChatRoom} = useChatContext()
    
     const {fetchSubscribersChats,subscriChats} = useDataStorage()
     useEffect(()=>{
@@ -34,7 +36,7 @@ const ChatList = ({chatListLabels}) => {
             <FlatList
                 data={subscriChats}
                 keyExtractor={item=>item.id}
-                renderItem={({item})=><ChatRow subscribedDetails={item}/>}
+                renderItem={({item})=><ChatRow subscribedDetails={item} goToChatRoom={goToChatRoom}/>}
             />
         ) :
         (

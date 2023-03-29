@@ -13,12 +13,13 @@ import useDataStorage from '../hooks/useDataStorage';
 import { incriesePoolLiquidity } from '../lib/incriesePoolLiquidity';
 import * as Clipboard from 'expo-clipboard';
 const ArtistVaultConfigScreen = () => {
+ 
   const [mainChoice,setMainChoice] = useState()
   const [isAMMConfigNeeded,setIsAMMConfigNeeded] = useState(true)
   const [isVaultConfigNeeded,setIsVaultConfigNeeded] = useState(true)
   const [finishedConfig,setFinishedConfig] = useState(false)
   const [artistConfigAddresses,setArtistConfigAddresses] =  useState({tokenAddress:"",pairAddress:"",vaultAddress:"",strategyAddress:""})
-  const [loading,setLoading] =  useState(false)
+  const [loading,setLoading] =  useState(true)
   const {web3} = useConnectWallet();
   const {params} =  useRoute();
   const {artistAddress,artistId} = params
@@ -105,7 +106,7 @@ const ArtistVaultConfigScreen = () => {
             console.log(ammCouple.artistToken)
             setArtistConfigAddresses(prevState=>({...prevState,tokenAddress:ammCouple.artistToken, pairAddress:ammCouple.pair}));
             setArtistConfigAddresses(prevState=>({...prevState,vaultAddress:vaultCouple.vault, strategyAddress:vaultCouple.strategy}))
-
+            setLoading(false)
             await addNewVault(vaultInterfaceInternal);
             
           } 
@@ -193,97 +194,105 @@ const ArtistVaultConfigScreen = () => {
       <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
 
       <HeaderProfile title={`Config your vault`}/>
-      <ScrollView>
-      {!mainChoice ? (
+      {loading ?
+      <View style={tw("w-full h-full rounded-xl items-center items-center flex justify-center")}>
+        <ActivityIndicator size={50} color="black"/>
+      </View>:
+      (
 
-      <View style={tw("px-5")}>
-          {isAMMConfigNeeded &&(
-        <View style={tw("py-5")}>
-
-          <View style={tw("flex flex-row")}>
-            <Text style={tw("flex justify-center items-center text-2xl text-green-500")}> {`Create`}</Text>
-            <Text style={tw("flex justify-center items-center text-2xl text-yellow-300")}> {`your token`}</Text>
+        <ScrollView>
+          {!mainChoice ? (
             
-          </View>
-          <Text style={tw("flex justify-center items-center text-xl mt-2 ")}>{`give me his name and symbol like:\n( name: GodScreech, symbol: GOS)`}</Text>
-            
-            <View style={tw("mt-5 ")}>
+            <View style={tw("px-5")}>
+              {isAMMConfigNeeded &&(
+                <View style={tw("py-5")}>
 
-              <TextInput 
-                  style={[tw("text-center text-xl pb-2 w-full mb-5"),{fontFamily:'Nunito_600SemiBold'}]} 
-                  placeholder="Insert token name"
-                  value={tokenName}
-                  onChangeText={setTokenName}
-                  />
-                <TextInput 
-                  style={[tw("text-center text-xl pb-2 w-full "),{fontFamily:'Nunito_600SemiBold'}]} 
-                  placeholder="Insert token symbol"
-                  value={tokenSymbol}
-                  onChangeText={setTokenSymbol}
-                  />
+              <View style={tw("flex flex-row")}>
+                <Text style={tw("flex justify-center items-center text-2xl text-green-500")}> {`Create`}</Text>
+                <Text style={tw("flex justify-center items-center text-2xl text-yellow-300")}> {`your token`}</Text>
+                
+              </View>
+              <Text style={tw("flex justify-center items-center text-xl mt-2 ")}>{`give me his name and symbol like:\n( name: GodScreech, symbol: GOS)`}</Text>
+                
+                <View style={tw("mt-5 ")}>
+
+                  <TextInput 
+                      style={[tw("text-center text-xl pb-2 w-full mb-5"),{fontFamily:'Nunito_600SemiBold'}]} 
+                      placeholder="Insert token name"
+                      value={tokenName}
+                      onChangeText={setTokenName}
+                      />
+                    <TextInput 
+                      style={[tw("text-center text-xl pb-2 w-full "),{fontFamily:'Nunito_600SemiBold'}]} 
+                      placeholder="Insert token symbol"
+                      value={tokenSymbol}
+                      onChangeText={setTokenSymbol}
+                      />
+                </View>
+              <ArtistVaultConfigButton label={!loading ? " Create your token":<ActivityIndicator size={30} color="white"/>} action={ammConfig}/>
             </View>
-          <ArtistVaultConfigButton label={!loading ? " Create your token":<ActivityIndicator size={30} color="white"/>} action={ammConfig}/>
-        </View>
+              )}
+            {isVaultConfigNeeded && (
+              <>
+                <>
+              {!artistConfigAddresses.strategyAddress &&
+                <View style={tw("py-5")}>
+
+                  <View style={tw("flex flex-row")}>
+                    <Text style={tw("flex justify-center items-center text-2xl text-green-500")}> {`Create`}</Text>
+                    <Text style={tw("flex justify-center items-center text-2xl text-yellow-300")}> {`your strategy`}</Text>
+                    
+                  </View>
+                  <Text style={tw("flex justify-center items-center text-xl mt-2 ")}>{`the DAO will create the best earn strategy for you`}</Text>
+                  <ArtistVaultConfigButton label={!loading ?"Create your strategy":<ActivityIndicator size={30} color="white"/>} action={strategyConfig} secondary/>
+                </View>
+              }
+                <View style={tw("py-5")}>
+
+                  <View style={tw("flex flex-row")}>
+                    <Text style={tw("flex justify-center items-center text-2xl text-green-500")}> {`Create`}</Text>
+                    <Text style={tw("flex justify-center items-center text-2xl text-yellow-300")}> {`your vault`}</Text>
+                    
+                  </View>
+                  <Text style={tw("flex justify-center items-center text-xl mt-2 ")}>{`the DAO will create a best safe vault for you`}</Text>
+                  <ArtistVaultConfigButton label={!loading ? "Create your vault": <ActivityIndicator size={30} color="white"/>} action={vaultConfig} />
+                </View>
+                </>
+              </> 
+            )}
+          </View>
+          ) : (
+            <View style={tw("px-5")}>
+            <View style={tw("flex-col justify-between py-3 px-5 bg-white mx-3 my-1 rounded-lg")}>
+              <Text style={[tw(" text-xl "),{fontFamily:'Nunito_600SemiBold'}]}>Your AMM configuration</Text>
+              <View style={tw("flex   items-start mt-2")}>
+                <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={copy}>
+                    <Text style={tw("text-base")}>{`Token address: ${getShrunkWalletAddress(artistConfigAddresses.tokenAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
+                </TouchableOpacity>
+                <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={async()=> await Clipboard.setStringAsync(artistConfigAddresses.pairAddress)}>
+                    <Text style={tw("text-base")}>{`Pair address: ${getShrunkWalletAddress(artistConfigAddresses.pairAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
+                </TouchableOpacity>
+              </View>
+
+            </View>
+            <View style={tw("flex-col justify-between py-3 px-5 bg-white mx-3 my-1 rounded-lg")}>
+              <Text style={[tw(" text-xl "),{fontFamily:'Nunito_600SemiBold'}]}>Your Vault configuration</Text>
+              <View style={tw("flex   items-start mt-2")}>
+                <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={async()=> await Clipboard.setStringAsync(artistConfigAddresses.vaultAddress)}>
+                    <Text style={tw("text-base")}>{`Vault address: ${getShrunkWalletAddress(artistConfigAddresses.vaultAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
+                </TouchableOpacity>
+                <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={async()=> await Clipboard.setStringAsync(artistConfigAddresses.strategyAddress)}>
+                    <Text style={tw("text-base")}>{`Strategy address: ${getShrunkWalletAddress(artistConfigAddresses.strategyAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
+                </TouchableOpacity>
+              </View>
+
+            </View>
+            <ArtistVaultConfigButton label={!loading ? "Improve your pool": <ActivityIndicator size={30} color="white"/>} action={improvePoolLiquidity} />
+            <ArtistVaultConfigButton label={"Harvest! coming soon"} secondary/>
+          </View>
           )}
-        {isVaultConfigNeeded && (
-          <>
-            <>
-          {!artistConfigAddresses.strategyAddress &&
-            <View style={tw("py-5")}>
-
-              <View style={tw("flex flex-row")}>
-                <Text style={tw("flex justify-center items-center text-2xl text-green-500")}> {`Create`}</Text>
-                <Text style={tw("flex justify-center items-center text-2xl text-yellow-300")}> {`your strategy`}</Text>
-                
-              </View>
-              <Text style={tw("flex justify-center items-center text-xl mt-2 ")}>{`the DAO will create the best earn strategy for you`}</Text>
-              <ArtistVaultConfigButton label={!loading ?"Create your strategy":<ActivityIndicator size={30} color="white"/>} action={strategyConfig} secondary/>
-            </View>
-          }
-            <View style={tw("py-5")}>
-
-              <View style={tw("flex flex-row")}>
-                <Text style={tw("flex justify-center items-center text-2xl text-green-500")}> {`Create`}</Text>
-                <Text style={tw("flex justify-center items-center text-2xl text-yellow-300")}> {`your vault`}</Text>
-                
-              </View>
-              <Text style={tw("flex justify-center items-center text-xl mt-2 ")}>{`the DAO will create a best safe vault for you`}</Text>
-              <ArtistVaultConfigButton label={!loading ? "Create your vault": <ActivityIndicator size={30} color="white"/>} action={vaultConfig} />
-            </View>
-            </>
-          </> 
-        )}
-      </View>
-      ) : (
-      <View style={tw("px-5")}>
-        <View style={tw("flex-col justify-between py-3 px-5 bg-white mx-3 my-1 rounded-lg")}>
-          <Text style={[tw(" text-xl "),{fontFamily:'Nunito_600SemiBold'}]}>Your AMM configuration</Text>
-          <View style={tw("flex   items-start mt-2")}>
-            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={copy}>
-                <Text style={tw("text-base")}>{`Token address: ${getShrunkWalletAddress(artistConfigAddresses.tokenAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
-            </TouchableOpacity>
-            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={async()=> await Clipboard.setStringAsync(artistConfigAddresses.pairAddress)}>
-                <Text style={tw("text-base")}>{`Pair address: ${getShrunkWalletAddress(artistConfigAddresses.pairAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
-            </TouchableOpacity>
-          </View>
-
-        </View>
-        <View style={tw("flex-col justify-between py-3 px-5 bg-white mx-3 my-1 rounded-lg")}>
-          <Text style={[tw(" text-xl "),{fontFamily:'Nunito_600SemiBold'}]}>Your Vault configuration</Text>
-          <View style={tw("flex   items-start mt-2")}>
-            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={async()=> await Clipboard.setStringAsync(artistConfigAddresses.vaultAddress)}>
-                <Text style={tw("text-base")}>{`Vault address: ${getShrunkWalletAddress(artistConfigAddresses.vaultAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
-            </TouchableOpacity>
-            <TouchableOpacity style={tw("flex-row border-b-2 border-gray-200 w-full h-12 items-center justify-between")} onPress={async()=> await Clipboard.setStringAsync(artistConfigAddresses.strategyAddress)}>
-                <Text style={tw("text-base")}>{`Strategy address: ${getShrunkWalletAddress(artistConfigAddresses.strategyAddress)}`}</Text><Ionicons name="clipboard-outline" size={19} color="black" />
-            </TouchableOpacity>
-          </View>
-
-        </View>
-        <ArtistVaultConfigButton label={!loading ? "Improve your pool": <ActivityIndicator size={30} color="white"/>} action={improvePoolLiquidity} />
-      </View>
+          </ScrollView>
       )}
-      </ScrollView>
     </SafeAreaView>
   )
 }

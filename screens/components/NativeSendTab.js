@@ -5,6 +5,7 @@ import { View, Text,TouchableOpacity,TextInput } from 'react-native'
 import tw from 'tailwind-rn'
 import BigNumber from 'bignumber.js';
 import { useGetBalances } from '../../features/redux/vault/hooks';
+import { useConnectWallet } from '../../features/redux/home/connectWallet';
 
 const NativeSendTab = () => {
     const {wallet,sendAsset} = useWallet()
@@ -13,16 +14,15 @@ const NativeSendTab = () => {
     const [amountSend,setAmountSend] = useState();
     const [nativeCoinBalance,setNativeCoinBalance] = useState(0)
     const {tokens,tokenBalance,getBalances} = useGetBalances();
-
+    const {web3} = useConnectWallet()
 
     useEffect(()=>{
         getBalances({address:wallet.address,tokens,isNative:true});
     },[tokens,getBalances])
     
-    const getBalance = async () => {let balanceNative = await getEtherBalance(wallet); setNativeCoinBalance(balanceNative);} 
     const sendAssetNative = async () => {
         let tx
-        tx = await sendAsset(wallet,addressTo,amountSend,"ETH"); 
+        tx = await sendAsset(web3,wallet,addressTo,amountSend,"ETH"); 
     
         setTransaction(tx)
     }
@@ -31,9 +31,7 @@ const NativeSendTab = () => {
     return (
         <View style={tw("flex-1 items-center mt-5 ")}>
             <View style={tw("flex-row items-center mt-5")}>
-            <TouchableOpacity  style={tw("w-32 p-3 rounded-xl bg-green-400")}>
-                <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>Balance</Text>
-            </TouchableOpacity>
+            
             <Text style={[tw("text-3xl pl-2"),{fontFamily:'Nunito_600SemiBold'}]} numberOfLines={1}> {tokenBalance("BNB").decimalPlaces(8, BigNumber.ROUND_DOWN).toFormat()} BNB</Text>    
             </View>
             <Text style={[tw("text-center text-xl p-4 text-red-400"),{fontFamily:'Nunito_600SemiBold'}]}>Inserisci l'indirizzo del destinatario</Text>

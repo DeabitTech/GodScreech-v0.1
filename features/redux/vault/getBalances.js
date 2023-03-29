@@ -27,15 +27,25 @@ export const getBalances = ({address,tokens,isNative}) => {
             const balanceCalls = [];
             const allowanceCalls = [];
             Object.entries(tokens).forEach(([symbol,token])=>{
-             
+              
               // let symbol = token.symbol
               if(!token.tokenAddress && (symbol === "BNB" || isNative)){
-            
-                const multicallContract = new web3.eth.Contract(multicallABI,multicall.contract);
-                balanceCalls.push({
-                  balance: multicallContract.methods.getEthBalance(address),
-                  symbol: symbol,
-                });
+                if(symbol === "GOS") {
+                  //console.log(symbol, token.address)
+                  const tokenContract = new web3.eth.Contract(erc20ABI,token.address);
+                  balanceCalls.push({
+                    balance: tokenContract.methods.balanceOf(address),
+                    symbol: symbol,
+                  });
+                }
+                else{
+
+                  const multicallContract = new web3.eth.Contract(multicallABI,multicall.contract);
+                  balanceCalls.push({
+                    balance: multicallContract.methods.getEthBalance(address),
+                    symbol: symbol,
+                  });
+                }
                 
               }
               else {
@@ -62,7 +72,7 @@ export const getBalances = ({address,tokens,isNative}) => {
               
               const newTokens = {};
               balanceResults.forEach(balanceResult => {
-                
+              
                         newTokens[balanceResult.symbol] = {
                           ...tokens[balanceResult.symbol],
                           tokenBalance: balanceResult.balance,

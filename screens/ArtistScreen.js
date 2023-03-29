@@ -1,11 +1,9 @@
 import React,{useLayoutEffect,useState,useRef, useEffect} from 'react'
-import { useRoute } from '@react-navigation/core';
+import { useNavigation, useRoute } from '@react-navigation/core';
 import { View, Text,SafeAreaView,TouchableOpacity,Image, StatusBar } from 'react-native'
 import tw from 'tailwind-rn'
 import { useCorrectHeight } from '../hooks/useCorrectHeader';
 import HeaderArtist from './components/HeaderArtist';
-import { collection, onSnapshot} from '@firebase/firestore';
-
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import ArtistClips from './components/ArtistClips';
 import ArtistSubscription from './components/ArtistSubscription';
@@ -18,6 +16,7 @@ import { useGetVaultsData } from '../features/redux/vault/getVaultsData';
 import { useGetBalances } from '../features/redux/vault/getBalances';
 import {useSetArtistAMMConfig} from '../features/redux/home/hooks'
 import { useWallet } from '../hooks/useWallet';
+import { useChatContext } from '../hooks/useChatContext';
 
 const Tab = createMaterialTopTabNavigator();
 const Tabs = () => {
@@ -36,22 +35,25 @@ const ArtistScreen = () => {
     const {user} = useAuth()
     const {height} = useCorrectHeight()
     const {params} = useRoute()
-    const {artistName,artistPhoto,artistId,followers} = params
+    const {artistName,artistPhoto,artistId} = params
     const sheetRef = useRef(null)
     const [isOpen,setIsOpen] = useState(false)
     const snapPoints = ["75%","90%"]
     const isLoggedUser = user.id === artistId ? true : false;
-    const {fetchContentsByArtist,filteredContents,fetchSubscribers,isSubscribed} = useDataStorage();
+    const {fetchContentsByArtist,filteredContents,fetchSubscribers,isSubscribed,followers,fetchFollowers} = useDataStorage();
     const {vaults,getVaultsData} = useGetVaultsData();
     const {tokens} = useGetBalances();
     const {getArtistAMMConfig} = useSetArtistAMMConfig();
     const {wallet} = useWallet()
     const [artistTokenAddress, setArtistTokenAddress]=useState();
     const [artistPair, setArtistPair]=useState();
+    const {goToChatRoom} = useChatContext();
+    const navigation = useNavigation();
     useLayoutEffect(()=>{   
         getVaultsData({undefined, vaults })
         fetchContentsByArtist(artistId);
-        fetchSubscribers(user.id,artistId);   
+        isLoggedUser? fetchSubscribers(user.id) :fetchSubscribers(user.id,artistId); 
+        fetchFollowers(artistId)  
         getArtistAMMConfig(null,wallet.address)
         .then(data=>{
             //console.log("ma quaaa ", data)
@@ -62,8 +64,10 @@ const ArtistScreen = () => {
     
     },[artistName,artistPhoto])
     const vault = vaults.find(vault=>vault.id===artistId);
-    console.log("ma stu artist id ",  artistTokenAddress, artistId, vault.tvl, vault.earnContractAddress)
-
+    //console.log("ma stu artist id ",  artistTokenAddress, artistId, vault.tvl, vault.earnContractAddress)
+    const goToChat = async () => {
+        await goToChatRoom({id:artistId,displayName:artistName,photoURL:artistPhoto},navigation)
+    }
     
     
     return (
@@ -81,14 +85,14 @@ const ArtistScreen = () => {
                     </TouchableOpacity>
                     <TouchableOpacity style={tw("flex-col")}>
                         <Text style={[tw("text-lg pl-2"),{fontFamily:'Nunito_600SemiBold'}]}>{artistScreen?.titleFollower}</Text>
-                        <Text style={[tw("text-xl text-center pl-2"),{fontFamily:'Nunito_700Bold'}]}>{followers ? `${followers}`: `0`}</Text> 
+                        <Text style={[tw("text-xl text-center pl-2"),{fontFamily:'Nunito_700Bold'}]}>{followers}</Text> 
                     </TouchableOpacity>
 
                 </View>
             </View>
             <View style={tw("flex-row items-center justify-between px-3   mb-5")}>
                 {isSubscribed && 
-                <TouchableOpacity style={tw("w-44 p-3 rounded-xl bg-yellow-300 items-center mt-5")}>
+                <TouchableOpacity style={tw("w-44 p-3 rounded-xl bg-yellow-300 items-center mt-5")} onPress={goToChat}>
                     <Text style={tw("text-center text-white text-xl")}>{artistScreen?.chatNow}</Text>
                 </TouchableOpacity>
                 }
@@ -104,14 +108,14 @@ const ArtistScreen = () => {
                 }
             </View>
             
-            <ArtistClips clips={filteredContents} height={height}/>
+            <ArtistClips clips={filteredContents} height={height} isSubscribed={isSubscribed} isLoggedUser={isLoggedUser}/>
             <ReusableBottomSheet
                  sheetRef={sheetRef}
                  snapPoints={snapPoints}
                  isOpen={isOpen}
                  setIsOpen={setIsOpen}   
             >
-                <ArtistPoolPreview artistPhoto={artistPhoto} vault={vault} tokens={tokens} artistName={artistName} artistPoolPreviewLabels={artistScreen?.artistPoolPreviewLabels} artistTokenAddress={artistTokenAddress} artistPair={artistPair}/>
+                <ArtistPoolPreview isLoggedUser={isLoggedUser} artistPhoto={artistPhoto} vault={vault} tokens={tokens} artistName={artistName} artistPoolPreviewLabels={artistScreen?.artistPoolPreviewLabels} artistTokenAddress={artistTokenAddress} artistPair={artistPair}/>
             </ReusableBottomSheet>
         </SafeAreaView> 
     )

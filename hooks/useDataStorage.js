@@ -14,6 +14,7 @@ const useDataStorage = () => {
     const [messages,setMessages] = useState([])
     const [vaults,setVaults] =  useState([])
     const [isSubscribed,setIsSubscribed] = useState(false)
+    const [followers,setFollowers] = useState(0)
 
     const fetchContents = async (userId) =>{
 
@@ -90,6 +91,22 @@ const useDataStorage = () => {
         const {data} = await supabase.from('users').select().eq('id',userId).single()
         console.log(userId,data)
         return data;
+    }
+
+    const fetchFollowers = (artistId) => {
+        let count = 0
+        supabase.from('subscriptions').select().like('id',`%${artistId}%`)
+        .then((data,error)=>{
+            data.data?.map((sub,i)=>{
+                if(sub.usersInSubscription[0]!==artistId){
+                    count+=1
+                    setFollowers(count)
+                }
+
+            })
+
+
+        })
     }
 
     const fetchSubscribers = (userId,artistId="") => {
@@ -316,6 +333,8 @@ const useDataStorage = () => {
             subscriChats,
             messages,
             vaults,
+            followers,
+            fetchFollowers,
             fetchContents,
             fetchContentsByArtist,
             fetchContentsByUser,

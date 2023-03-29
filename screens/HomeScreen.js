@@ -109,7 +109,7 @@ const HomeScreen = () => {
                 <TouchableOpacity onPress={()=>navigation.navigate("Profile")}>
                     {user.photoURL?
 
-                      <Image style={tw("w-10 h-10 rounded-full")} source={{uri:user?.photoURL}}/>
+                      <Image style={tw("w-10 h-10 rounded-full")} source={{uri:user?.photoURL}} />
                       :
                       <MaterialCommunityIcons name="apple-keyboard-command" size={24} color={tw("text-yellow-300")} />
                     }

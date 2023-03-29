@@ -1,4 +1,4 @@
-import { View,FlatList, Image, TouchableOpacity, ScrollView, SafeAreaView} from 'react-native'
+import { View,FlatList, Image, TouchableOpacity, SafeAreaView} from 'react-native'
 import React,{useRef,useState} from 'react'
 import tw from 'tailwind-rn'
 import BottomSheet, {BottomSheetView} from '@gorhom/bottom-sheet'
@@ -6,7 +6,7 @@ import BottomSheet, {BottomSheetView} from '@gorhom/bottom-sheet'
 import ClipDetailComponent from './ClipDetailComponent'
 import ReusableBottomSheet from './ReusableBottomSheet'
 
-const ArtistClips = ({clips,height}) => {
+const ArtistClips = ({clips,height,isSubscribed,isLoggedUser}) => {
   const sheetRef = useRef(null)
   const [isOpen,setIsOpen] = useState(false)
   const [clipSelected,setClipSelected] = useState({})
@@ -18,8 +18,8 @@ const ArtistClips = ({clips,height}) => {
       
         return (
             <>
-            <TouchableOpacity  style={tw(" bg-white rounded-xl w-44 h-48 mx-2 my-2")} onPress={()=>{sheetRef.current?.snapToIndex(0); setIsOpen(true); setClipSelected(item)}}>
-                <Image style={tw("w-44 h-48 rounded-xl")} source={{uri:item.preview}}/>
+            <TouchableOpacity  style={tw(" bg-white rounded-xl w-44 h-48 mx-2 my-2")} onPress={()=>{sheetRef.current?.snapToIndex(0); setIsOpen(true); setClipSelected(item)}} disabled={!(isSubscribed || isLoggedUser)}>
+                <Image style={[tw("w-44 h-48 rounded-xl")]} blurRadius={Number(`${isSubscribed || isLoggedUser ? 0:8}`)} source={{uri:item.preview}}/>
             </TouchableOpacity>
             </>
             )    

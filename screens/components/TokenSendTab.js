@@ -3,7 +3,9 @@ import { useWallet } from '../../hooks/useWallet';
 import { getEtherBalance, getTokenBalance } from '../../lib/walletActions';
 import { View, Text,TouchableOpacity,TextInput } from 'react-native'
 import tw from 'tailwind-rn'
-
+import { useGetBalances } from '../../features/redux/vault/hooks';
+import BigNumber from 'bignumber.js';
+import { useConnectWallet } from '../../features/redux/home/connectWallet';
 
 const TokenSendTab = () => {
     const {wallet,sendAsset} = useWallet()
@@ -11,14 +13,15 @@ const TokenSendTab = () => {
     const [typeAsset,setTypeAsset] = useState(false)
     const [addressTo,setAddressTo] = useState("");
     const [amountSend,setAmountSend] = useState();
-    const [tokenBalance,setTokenBalance] = useState(0)
-    
-    
-    const getBalance = async () => { let balanceToken = await getTokenBalance(wallet); setTokenBalance(balanceToken)} 
+    const {tokens,tokenBalance,getBalances} = useGetBalances();
+    const {web3} = useConnectWallet()
+    useEffect(()=>{
+        getBalances({address:wallet.address,tokens});
+    },[tokens,getBalances])
     const sendAssetNative = async () => {
      
         let tx
-        tx = await sendAsset(wallet,addressTo,amountSend,"GOS");
+        tx = await sendAsset(web3,wallet,addressTo,amountSend,"GOS");
         setTransaction(tx)
     }
     
@@ -26,10 +29,7 @@ const TokenSendTab = () => {
     return (
         <View style={tw("flex-1 items-center mt-5 ")}>
             <View style={tw("flex-row items-center mt-5")}>
-            <TouchableOpacity onPress={getBalance} style={tw("w-32 p-3 rounded-xl bg-green-400")}>
-                <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>Balance</Text>
-            </TouchableOpacity>
-            <Text style={[tw("text-3xl pl-2"),{fontFamily:'Nunito_600SemiBold'}]} numberOfLines={1}>{Number(tokenBalance).toFixed(2)} GOS</Text>    
+            <Text style={[tw("text-3xl pl-2"),{fontFamily:'Nunito_600SemiBold'}]} numberOfLines={1}>{tokenBalance("GOS").decimalPlaces(8, BigNumber.ROUND_DOWN).toFormat()} GOS</Text>    
             </View>
             <Text style={[tw("text-center p-4 text-xl text-red-400"),{fontFamily:'Nunito_600SemiBold'}]}>Inserisci l'indirizzo del destinatario</Text>
             <TextInput 

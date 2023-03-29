@@ -1,7 +1,7 @@
 export const cms = {
     artistScreen:{
         titleContents:"Contents",
-        titleFollower:"Follower",
+        titleFollower:"Followers",
         chatNow:"Chat Now",
         yourSub:" Your Subscription",
         subNow:"Subscribe Now",

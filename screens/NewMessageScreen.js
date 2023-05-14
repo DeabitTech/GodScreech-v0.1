@@ -102,9 +102,12 @@ const NewMessageScreen = () => {
         <ThemeProvider style={theme}>
 
         <Channel channel={currentChannel}>
-          <MessageList/>
+          <View style={tw("h-full py-12")}>
+
+            <MessageList/>
+            <MessageInput />
+          </View>
           
-          <MessageInput />
         </Channel>
         </ThemeProvider>
     

@@ -15,6 +15,7 @@ const ChatProvider = ({children}) => {
         const initChat = async () =>{
             const client = StreamChat.getInstance("86js784eq3dr");
 
+            setChatClient(client)
             if(!user){
                 return;
             }
@@ -24,8 +25,7 @@ const ChatProvider = ({children}) => {
                     name:user.displayName,
                     image:user.photoURL
                 },client.devToken(user.id)).catch((e)=>console.log('cazzo e ',e))
-                console.log('ehiii ', user)
-                setChatClient(client)
+              
             }
        
         }
@@ -85,7 +85,7 @@ const ChatProvider = ({children}) => {
     return (
 
         <OverlayProvider>
-            <Chat client={chatClient}>
+            <Chat client={chatClient ||{}}>
                 <ChatContext.Provider value={memoedValue}>
                         {children}    
                 </ChatContext.Provider>

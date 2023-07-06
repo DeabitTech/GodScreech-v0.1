@@ -33,7 +33,7 @@ export const useSaveClip = () => {
         preview.append('image', previewForm);
 
         let allSavePromises = Promise.all([
-            saveMediaToStorage(video,`${user.id}/${uid}/clip`,true,setLoading),
+            saveMediaToStorage(video,`${user.id}/${uid}/clip`,false,setLoading),
             saveMediaToStorage(preview,`${user.id}/${uid}/preview`,false)
         ])
         allSavePromises

@@ -1,5 +1,5 @@
 import { View, Text,StyleSheet } from 'react-native'
-import React,{useRef,useState} from 'react'
+import React,{useRef,useState, useEffect} from 'react'
 import {Video} from 'expo-av'
 import tw from 'tailwind-rn'
 import ClipControls from './ClipControls'
@@ -12,9 +12,20 @@ const ClipDetailComponent = ({clip}) => {
         duration: 0,
         state: 'Buffering'
     })
-   
+
+    useEffect(() => {
+
+      const loadVideo = async () => {
+        if(!clip) return;
+          await playbackInstance.current.loadAsync(
+            { uri: clip, overrideFileExtensionAndroid: ".mp4" },
+            { shouldPlay: false }
+          );
+      };
+      loadVideo();
+    }, [clip]);
+
     const updatePlaybackCallback = async (status) => {
-     
         if(status.isLoaded){
             setPlaybackInstanceInfo(_oldPlaybackInstanceInfo => ({
                 ..._oldPlaybackInstanceInfo,
@@ -23,7 +34,7 @@ const ClipDetailComponent = ({clip}) => {
                 state: status.didJustFinish ? 'Ended' :status.isBuffering ? 'Buffering': status.shouldPlay ? 'Playing' : 'Paused'
             }))
             if(status.positionMillis > 14500){
-                await playbackInstance.current.setStatusAsync({shouldPlay:false})
+                await playbackInstance.current.setStatusAsync({positionMillis: 0})
                 setPlaybackInstanceInfo(_oldPlaybackInstanceInfo => ({
                     ..._oldPlaybackInstanceInfo,
                     state:'Ended'
@@ -31,7 +42,7 @@ const ClipDetailComponent = ({clip}) => {
             }
         }
         else if (!status.isLoaded && status.error){
-            console.warn(status.error)
+            console.warn('eccolo  ', status.error)
         }
     }
 
@@ -56,14 +67,12 @@ const ClipDetailComponent = ({clip}) => {
 
   return (
     <View style={[tw("relative bg-white")]}>
-        <View style={[tw(" bg-white h-full mx-8 my-8"),styles.cardShadow,{borderRadius:30,height:550}]}>
+        <View style={[tw(" bg-white h-full mx-8 my-8"),{borderRadius:30,height:550}]}>
            
             {clip &&
                 <Video 
                 ref={playbackInstance}
-                source={{uri:clip , overrideFileExtensionAndroid:".mp4"}} 
                 onPlaybackStatusUpdate={updatePlaybackCallback}
-                shouldPlay={false}
                 resizeMode="cover"
                 style={[tw("w-full h-full"),{borderRadius:30}]}/>
             }
@@ -85,21 +94,4 @@ const ClipDetailComponent = ({clip}) => {
   )
 }
 
-
 export default ClipDetailComponent
-
-
-const styles = StyleSheet.create({
- 
-    cardShadow:{
-      shadowColor: "#000",
-      shadowOffset:{
-        width: 0,
-        height: 1,
-      },
-      shadowOpacity:0.2,
-      shadowRadius:1.41,
-      elevation: 2,
-    },
-  
-  });

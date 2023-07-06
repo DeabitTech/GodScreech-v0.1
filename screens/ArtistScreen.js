@@ -16,17 +16,6 @@ import { useGetVaultsData } from '../features/redux/vault/getVaultsData';
 import { useGetBalances } from '../features/redux/vault/getBalances';
 import {useSetArtistAMMConfig} from '../features/redux/home/hooks'
 import { useWallet } from '../hooks/useWallet';
-import { useChatContext } from '../hooks/useChatContext';
-
-const Tab = createMaterialTopTabNavigator();
-const Tabs = () => {
-    return (
-      <Tab.Navigator screenOptions={{tabBarLabelStyle: { fontSize: 16,fontFamily:'Nunito_600SemiBold' },}}>
-        <Tab.Screen name="clips" component={ArtistClips}/>
-        <Tab.Screen name="subscription" component={ArtistSubscription}/>
-      </Tab.Navigator>
-    );
-  }
 
 
 
@@ -40,14 +29,14 @@ const ArtistScreen = () => {
     const [isOpen,setIsOpen] = useState(false)
     const snapPoints = ["75%","90%"]
     const isLoggedUser = user.id === artistId ? true : false;
-    const {fetchContentsByArtist,filteredContents,fetchSubscribers,isSubscribed,followers,fetchFollowers} = useDataStorage();
+    const {fetchContentsByArtist,filteredContents,fetchSubscribers,isSubscribed,followers,fetchFollowers, subscriChats} = useDataStorage();
     const {vaults,getVaultsData} = useGetVaultsData();
     const {tokens} = useGetBalances();
     const {getArtistAMMConfig} = useSetArtistAMMConfig();
     const {wallet} = useWallet()
     const [artistTokenAddress, setArtistTokenAddress]=useState();
     const [artistPair, setArtistPair]=useState();
-    const {goToChatRoom} = useChatContext();
+    //const {goToChatRoom} = useChatContext();
     const navigation = useNavigation();
     useLayoutEffect(()=>{   
         getVaultsData({undefined, vaults })
@@ -66,7 +55,9 @@ const ArtistScreen = () => {
     const vault = vaults.find(vault=>vault.id===artistId);
     //console.log("ma stu artist id ",  artistTokenAddress, artistId, vault.tvl, vault.earnContractAddress)
     const goToChat = async () => {
-        await goToChatRoom({id:artistId,displayName:artistName,photoURL:artistPhoto},navigation)
+        let sub = subscriChats?.find(sub=>sub.users[artistId]);
+        navigation.navigate("Message",{subscribedDetails:sub})
+        //await goToChatRoom({id:artistId,displayName:artistName,photoURL:artistPhoto},navigation)
     }
     
     

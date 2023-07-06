@@ -1,4 +1,4 @@
-import { View, Text,TouchableOpacity,Image } from 'react-native';
+import { View, Text,TouchableOpacity,Image,Platform } from 'react-native';
 import React,{useEffect, useRef,useState} from 'react';
 import {Video} from 'expo-av';
 import tw from 'tailwind-rn'
@@ -20,6 +20,13 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
     const [status,setStatus] = useState()
 
     useEffect(()=>{
+        const loadVideo = async () => {
+            await playbackInstance.current.loadAsync(
+              { uri: video, overrideFileExtensionAndroid: ".mp4" },
+              { shouldPlay: false }
+            );
+        };
+        loadVideo();
         getVideoSelected(video)
       
        // console.log('sono in home clip',v)
@@ -81,7 +88,7 @@ const HomeClip = ({video,authorName,authorPhoto,style,swipeRef,authorId,allConte
     
 
   return (
-        <View style={[tw("relative bg-white h-full"),style]}>
+        <View style={[tw(`relative bg-white ${Platform.OS==='android'? 'h-full':'h-5/6'}`),style]}>
             <Video 
                 
                 ref={playbackInstance}

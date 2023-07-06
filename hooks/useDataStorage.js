@@ -1,7 +1,5 @@
 
 import { useState } from 'react'
-import { collection, doc, getDoc, onSnapshot, serverTimestamp, setDoc } from '@firebase/firestore';
-import { db } from '../firebase';
 import { supabase } from '../supabase';
 import { saveMediaToStorage } from '../lib/storageHelpers';
 import { uidClip } from '../lib/generateIdClip';
@@ -114,6 +112,8 @@ const useDataStorage = () => {
         let subs = []
         supabase.from('subscriptions').select().like('id',`%${userId}%`)
         .then((data,error)=>{
+            if(error) return;
+            setSubscriChats(data.data)
             data.data?.map((sub)=>{
                 if(sub.usersInSubscription[0]!==userId){
                     subs.push(sub.users[sub.usersInSubscription[0]]); 
@@ -248,7 +248,7 @@ const useDataStorage = () => {
            supabase.from('users').select('bady').eq('id',userId).single().then((data,error)=>{
                 
                 pastBady = data.data?.bady
-                console.log('i pastbady', pastBady)
+               
                 supabase.from('users').update({bady:pastBady? {...pastBady,[id]:contentSwiped}:{[id]:contentSwiped}})
                 .eq('id',userId)
                 .then((data,error)=>{

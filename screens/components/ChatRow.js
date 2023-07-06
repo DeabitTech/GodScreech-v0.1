@@ -10,11 +10,12 @@ import { supabase } from '../../supabase'
 import { useChatContext } from '../../hooks/useChatContext'
 
 const ChatRow = ({subscribedDetails}) => {
+    console.log("vediamo un pio ", subscribedDetails)
     const [subscribedUserInfo,setSubscribedUserInfo] = useState();
     const [lastMessage,setLastMessage] = useState("")
     const navigation = useNavigation()
     const {user} = useAuth()
-    const {goToChatRoom} = useChatContext()
+    //const {goToChatRoom} = useChatContext()
     let {usersInSubscription} =  subscribedDetails
     useEffect(()=>{
         setSubscribedUserInfo(getSubscribedUserInfo(subscribedDetails?.users,user.id))
@@ -36,7 +37,10 @@ const ChatRow = ({subscribedDetails}) => {
     // },[subscribedDetails,db])
     const go = async()=>{
         //console.log("hellooo", usersInSubscription, user.id)
-        await goToChatRoom(subscribedUserInfo,navigation)
+        //await goToChatRoom(subscribedUserInfo,navigation)
+        navigation.navigate("Message",{
+            subscribedDetails
+        })
     }
     return (
         <TouchableOpacity

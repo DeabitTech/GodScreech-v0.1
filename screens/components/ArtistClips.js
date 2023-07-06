@@ -1,7 +1,6 @@
 import { View,FlatList, Image, TouchableOpacity, SafeAreaView} from 'react-native'
 import React,{useRef,useState} from 'react'
 import tw from 'tailwind-rn'
-import BottomSheet, {BottomSheetView} from '@gorhom/bottom-sheet'
 
 import ClipDetailComponent from './ClipDetailComponent'
 import ReusableBottomSheet from './ReusableBottomSheet'
@@ -11,7 +10,7 @@ const ArtistClips = ({clips,height,isSubscribed,isLoggedUser}) => {
   const [isOpen,setIsOpen] = useState(false)
   const [clipSelected,setClipSelected] = useState({})
   const snapPoints = ["75%","100%"]
-
+  console.log(clips)
   
 
     const renderItem = ({item}) => {

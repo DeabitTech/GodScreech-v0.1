@@ -33,7 +33,7 @@ const StackNavigator = () => {
             <Stack.Group>
                 <Stack.Screen name="Home" component={HomeScreen}/>
                 <Stack.Screen name="Chat" component={ChatScreen}/>
-                <Stack.Screen name="Message" component={NewMessageScreen}/>
+                <Stack.Screen name="Message" component={MessageScreen}/>
                 <Stack.Screen name="ArtistContents" component={ArtistScreen}/>
                 <Stack.Screen name="Profile" component={ProfileScreen}/>
                 <Stack.Screen name="UploadClip" component={UploadClipScreen}/>

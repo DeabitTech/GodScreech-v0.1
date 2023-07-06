@@ -34,9 +34,7 @@ export default function App() {
         <AuthProvider> 
           <VideoForCastProvider>
             <GestureHandlerRootView style={{flex:1}}>
-              <ChatProvider>
                 <StackNavigator /> 
-              </ChatProvider>
             </GestureHandlerRootView>
           </VideoForCastProvider>
         </AuthProvider>

@@ -124,7 +124,9 @@ const ArtistVaultConfigScreen = () => {
               console.log("passo di qua")
             }
           }
-          console.log(ammCouple.pair, vaultCouple.vault)
+          else{
+            setLoading(false)
+          }
           setMainChoice(ammCouple && vaultCouple && !vaultCouple?.vault.includes("0x00000"));
           
         }

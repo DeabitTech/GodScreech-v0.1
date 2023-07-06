@@ -70,11 +70,11 @@ const ProfileScreen = () => {
         <SafeAreaView style={[tw("flex-1 "),{paddingTop:height-height+10}]}>
             <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
             <HeaderProfile title="Profile" logout={logout}/>
-            <View style={tw("flex-row justify-between items-center px-14")}>
+            <View style={tw("flex-row items-center px-14")}>
                 <TouchableOpacity onPress={logout}>
                     <Image style={tw("w-20 h-20 rounded-full")} source={{uri:user?.photoURL}}/>   
                 </TouchableOpacity>
-                <Text style={[tw("text-2xl pl-2"),{fontFamily:'Nunito_600SemiBold'}]}>{user?.displayName}</Text>
+                <Text style={[tw("text-2xl px-8"),{fontFamily:'Nunito_600SemiBold'}]}>{user?.displayName}</Text>
             </View>
             <TouchableOpacity style={tw("items-center mb-10")} onPress={copyToClipboard}>
                 <Text selectable={true} style={[tw("text-xl font-bold pl-2 w-72 mt-5"),{fontFamily:'Nunito_600SemiBold'}]} numberOfLines={1}>{getShrunkWalletAddress(wallet?.address)}</Text>

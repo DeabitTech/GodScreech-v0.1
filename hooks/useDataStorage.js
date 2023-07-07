@@ -87,7 +87,7 @@ const useDataStorage = () => {
     
     const fetchUser = async (userId) =>{
         const {data} = await supabase.from('users').select().eq('id',userId).single()
-        console.log(userId,data)
+      
         return data;
     }
 
@@ -210,13 +210,13 @@ const useDataStorage = () => {
     }
 
     const addNewVault = async (vault) =>{
-        console.log('vediamo qua ',vault.token, vault.id)
+        console.log('okay sono dentro add new vault ',vault.token, vault.id)
         if(vault.id){
-            console.log('ehii ',vault.earnedTokenAddress);
-            const {data,error} = await supabase.from('vaults').select().eq('id',vault.id);
-            console.log(data)
-            if(!data[0]){  
-                console.log('entri')
+            console.log('dentro if di add new vault ',vault.earnedTokenAddress);
+            const {data,error} = await supabase.from('vaults').select().eq('id',vault.id).single();
+            console.log('cosa ce ',data)
+            if(!data){  
+                console.log('entri qui')
                 supabase.from('vaults').insert(vault).then((data,error)=>{
                     console.log('insert content ', data);
                 })
@@ -228,12 +228,12 @@ const useDataStorage = () => {
     const addNewArtistToken = (artistToken) => {
         let pastTokens;
         console.log("ma artist token ", artistToken)
-        supabase.from('tokens').select('tokens').single().then((data,error)=> {
-            pastTokens = data.data?.tokens
-            console.log('i pasti tokens ', pastTokens)
+        supabase.from('tokens').select('*').single().then((data,error)=> {
+            pastTokens = data.data?.tokensList
+            console.log('i pasti tokens ', data?.data)
             if(!pastTokens[artistToken.symbol]){
-
-                supabase.from('tokens').update({tokens:pastTokens?{...pastTokens,[artistToken.symbol]:artistToken}:{[artistToken.symbol]:artistToken}}).eq('id',Number(1))
+                console.log("entro qiui")
+                supabase.from('tokens').update({tokensList:{...pastTokens,[artistToken.symbol]:artistToken}}).eq('id',2)
                 .then((data,error)=>{
                     console.log('uploaded token ', data,error)
                 })

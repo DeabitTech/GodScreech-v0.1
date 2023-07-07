@@ -36,7 +36,7 @@ const ArtistScreen = () => {
     const {wallet} = useWallet()
     const [artistTokenAddress, setArtistTokenAddress]=useState();
     const [artistPair, setArtistPair]=useState();
-    //const {goToChatRoom} = useChatContext();
+ 
     const navigation = useNavigation();
     useLayoutEffect(()=>{   
         getVaultsData({undefined, vaults })
@@ -52,8 +52,8 @@ const ArtistScreen = () => {
        
     
     },[artistName,artistPhoto])
-    const vault = vaults.find(vault=>vault.id===artistId);
-    //console.log("ma stu artist id ",  artistTokenAddress, artistId, vault.tvl, vault.earnContractAddress)
+    const vault = vaults?.find(vault=>vault.id===artistId);
+   
     const goToChat = async () => {
         let sub = subscriChats?.find(sub=>sub.users[artistId]);
         navigation.navigate("Message",{subscribedDetails:sub})

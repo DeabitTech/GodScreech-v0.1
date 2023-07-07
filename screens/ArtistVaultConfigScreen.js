@@ -106,8 +106,9 @@ const ArtistVaultConfigScreen = () => {
             console.log(ammCouple.artistToken)
             setArtistConfigAddresses(prevState=>({...prevState,tokenAddress:ammCouple.artistToken, pairAddress:ammCouple.pair}));
             setArtistConfigAddresses(prevState=>({...prevState,vaultAddress:vaultCouple.vault, strategyAddress:vaultCouple.strategy}))
-            setLoading(false)
+            console.log("okay sto per arrivare al salvataggio del vault ", vaultInterfaceInternal)
             await addNewVault(vaultInterfaceInternal);
+            setLoading(false)
             
           } 
           else if(ammCouple) {
@@ -122,6 +123,9 @@ const ArtistVaultConfigScreen = () => {
   
               await addNewArtistToken(artistTokenInterfaceInternal);
               console.log("passo di qua")
+            }
+            else{
+              setLoading(false)
             }
           }
           else{
@@ -174,7 +178,7 @@ const ArtistVaultConfigScreen = () => {
 
   const vaultConfig = async ()=>{
     setLoading(true);
-    await setArtistVaultConfig(web3,`${tokenSymbol}-BNB-LP`,`godScreech${tokenSymbol}-BNB-LP`,wallet.address)
+    await setArtistVaultConfig(web3,`${tokenSymbol|| "MIL"}-BNB-LP`,`godScreech${tokenSymbol||"MIL"}-BNB-LP`,wallet.address)
     setFinishedConfig(!finishedConfig);
     setLoading(false)
   }
@@ -198,7 +202,7 @@ const ArtistVaultConfigScreen = () => {
       <HeaderProfile title={`Config your vault`}/>
       {loading ?
       <View style={tw("w-full h-full rounded-xl items-center items-center flex justify-center")}>
-        <ActivityIndicator size={50} color="black"/>
+        <ActivityIndicator size={50} color="#10B981"/>
       </View>:
       (
 

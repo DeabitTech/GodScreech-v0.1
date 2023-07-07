@@ -8,7 +8,7 @@ import {
 import {approval} from '../../web3/approval';
 
 export const getApproval = ({web3,address,wallet,tokenAddress,contractAddress,tokenSymbol}) => {
-    console.log("ehioooo ", address, wallet, tokenAddress)
+ 
     return dispatch => {
         dispatch({
             type: VAULT_FETCH_APPROVAL_BEGIN,

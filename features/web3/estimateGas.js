@@ -17,8 +17,8 @@ export const estimateGas = (web3,contract,sender,methodName,...params) => {
                         //console.log({txPriceWei,txPriceEth,txPriceUSD})
                         
                         
-                        console.log('ma quindi ', estimateGas,txPriceEth,txPriceUSD)
-                        resolve({estimateGas,txPriceEth,txPriceUSD});
+                        console.log('ma quindidfdfdfdf ', estimateGas,txPriceEth,txPriceUSD, gasPrice)
+                        resolve({estimateGas,txPriceEth,txPriceUSD,gasPrice});
                     })
                     .catch(error => {
                         console.log(error)
@@ -41,7 +41,7 @@ export const estimateGas = (web3,contract,sender,methodName,...params) => {
                         //console.log({txPriceWei,txPriceEth,txPriceUSD})
                         
                         
-                        resolve({estimateGas,txPriceEth,txPriceUSD});
+                        resolve({estimateGas,txPriceEth,txPriceUSD,gasPrice});
                     })
                     .catch(error => {
                         reject(error.message||error);
@@ -62,7 +62,7 @@ export const estimateGas = (web3,contract,sender,methodName,...params) => {
                         //console.log({txPriceWei,txPriceEth,txPriceUSD})
                         
                         
-                        resolve({estimateGas,txPriceEth,txPriceUSD});
+                        resolve({estimateGas,txPriceEth,txPriceUSD,gasPrice});
                     })
                     .catch(error => {
                         reject(error.message||error);

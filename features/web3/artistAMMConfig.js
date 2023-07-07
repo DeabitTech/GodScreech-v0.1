@@ -10,7 +10,7 @@ export const artistAMMConfig = (web3,tokenName,tokenSymbol,artistAddress) => {
         estimateGas(web3,contract,artistAddress,"artistConf",tokenName,tokenSymbol).then(txPrices=>{
             console.log("arrivo quii dentro", txPrices);
             contract.methods.artistConf(tokenName,tokenSymbol)
-            .send({from:artistAddress,gas:txPrices.estimateGas})//4800000
+            .send({from:artistAddress,gas:txPrices.estimateGas,gasPrice:txPrices.gasPrice})//4800000
             .on('transactionHash', function (hash) {
                 alert(`yee ${hash}`)
                 

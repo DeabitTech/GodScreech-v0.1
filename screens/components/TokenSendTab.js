@@ -29,7 +29,7 @@ const TokenSendTab = () => {
     return (
         <View style={tw("flex-1 items-center mt-5 ")}>
             <View style={tw("flex-row items-center mt-5")}>
-            <Text style={[tw("text-3xl pl-2"),{fontFamily:'Nunito_600SemiBold'}]} numberOfLines={1}>{tokenBalance("GOS").decimalPlaces(8, BigNumber.ROUND_DOWN).toFormat()} GOS</Text>    
+            <Text style={[tw("text-3xl pl-2"),{fontFamily:'Nunito_600SemiBold'}]} numberOfLines={1}>{tokenBalance("GOS")?.decimalPlaces(8, BigNumber.ROUND_DOWN).toFormat()|| 0} GOS</Text>    
             </View>
             <Text style={[tw("text-center p-4 text-xl text-red-400"),{fontFamily:'Nunito_600SemiBold'}]}>Inserisci l'indirizzo del destinatario</Text>
             <TextInput 

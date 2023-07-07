@@ -10,7 +10,7 @@ import { artistVaultConfig } from '../../web3/artistVaultConfig';
 
 
 export const setArtistVaultConfig = (web3, tokenName,tokenSymbol,artistAddress)=>{
-   //console.log("alloooooora vault li")
+  
     return dispatch => {
         dispatch({type: ARTIST_VAULT_CONFIG_BEGIN});
         

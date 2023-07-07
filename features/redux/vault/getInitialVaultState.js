@@ -17,7 +17,7 @@ export const getInitialVaultState = async (dispatch,getState) => {
             const zapMap = {};
             const vaults = data.data
             supabase.from('tokens').select().then(data=>{
-                let artistTokens = data.data[0].tokens
+                let artistTokens = data.data[0].tokensList
                 //console.log('e quindi ', artistTokens)
                Object.assign(tokens,artistTokens) 
                 //console.log('alloraaa ', tokens)

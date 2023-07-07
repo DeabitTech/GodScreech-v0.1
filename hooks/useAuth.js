@@ -29,7 +29,7 @@ export const AuthProvider = ({children}) => {
     const [loadingInitial,setLoadingInitial] = useState(true)
     const [loading,setLoading] = useState(false)
     const [session, setSession] = useState(null);
-
+    const [isRegistration,setIsRegistration] = useState(false)
 
     useLayoutEffect(()=>{
         supabase.auth.getSession().then((data, error)=>{
@@ -57,7 +57,7 @@ export const AuthProvider = ({children}) => {
         const {data } =supabase.auth.onAuthStateChange(
             async (_event,session)=>{
                 console.log("esploriamo gli eventi",_event)
-                if(_event==="SIGNED_IN"){
+                if(_event==="SIGNED_IN" && !isRegistration){
 
                     let usrDetails = Promise.all([getUserDetails(session.user.id)]);
                     
@@ -67,6 +67,7 @@ export const AuthProvider = ({children}) => {
                     }) 
                 }
                 else{
+                    setIsRegistration(false)
                     setUser(null)
                 }
 
@@ -145,10 +146,12 @@ export const AuthProvider = ({children}) => {
     }
 
     const signUp = async (email,password, phone) => {
+        setIsRegistration(true)
         const {data, error} = await supabase.auth.signUp({email:email, password:password, phone:phone});
-        
+        console.log("e che cazzo e qua ", data, error)
         if(!error){
-            //alert('registrazione effettuata con successo');
+            
+            alert('registrazione effettuata con successo');
         }
         else{
             alert(`errore: ${error}`);

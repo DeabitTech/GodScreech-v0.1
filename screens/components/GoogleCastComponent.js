@@ -7,7 +7,7 @@ const GoogleCastComponent = ({clip}) => {
     const status = useCastState();
   
     if(client && clip){
-      console.log('poi entra qui??')
+      console.log('poi entra qui??', clip)
         client.loadMedia({
             mediaInfo: {
                 contentUrl:clip,
@@ -22,4 +22,4 @@ const GoogleCastComponent = ({clip}) => {
   )
 }
 
-export default GoogleCastComponent
+export default React.memo(GoogleCastComponent)

@@ -3,6 +3,7 @@ import React,{useRef,useState, useEffect} from 'react'
 import {Video} from 'expo-av'
 import tw from 'tailwind-rn'
 import ClipControls from './ClipControls'
+import GoogleCastComponent from './GoogleCastComponent'
 
 const ClipDetailComponent = ({clip}) => {
     //console.log('ma insomma ', clip)
@@ -85,7 +86,11 @@ const ClipDetailComponent = ({clip}) => {
                         setPlaybackInstanceInfo={setPlaybackInstanceInfo}
                         togglePlay={togglePlay}
                         isHome={false}
-                        />                    
+                        />  
+                    <View style={tw('relative right-16 bottom-64 rounded-full w-14 h-14 bg-red-200 flex items-center justify-center')} >
+
+                        <GoogleCastComponent clip={clip}/>                  
+                    </View>
             </View>
      
         </View>

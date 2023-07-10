@@ -109,18 +109,18 @@ const HomeScreen = () => {
                 <TouchableOpacity onPress={()=>navigation.navigate("Profile")}>
                     {user.photoURL?
 
-                      <Image style={tw("w-10 h-10 rounded-full")} source={{uri:user?.photoURL}} />
+                      <Image style={tw("w-14 h-14 rounded-full")} source={{uri:user?.photoURL}} />
                       :
                       <MaterialCommunityIcons name="apple-keyboard-command" size={24} color={tw("text-yellow-300")} />
                     }
                 </TouchableOpacity>
                 <TouchableOpacity style={tw("flex-row items-center")}>
-                  <Text style={[tw("text-3xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>{homeScreen?.mainTitle0}</Text>
-                  <Text style={[tw("text-3xl text-yellow-300"),{fontFamily:'Nunito_600SemiBold'}]}>{homeScreen?.mainTitle1}</Text>
+                  <Text style={[tw("text-4xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>{homeScreen?.mainTitle0}</Text>
+                  <Text style={[tw("text-4xl text-yellow-300"),{fontFamily:'Nunito_600SemiBold'}]}>{homeScreen?.mainTitle1}</Text>
                 </TouchableOpacity>
-                <GoogleCastComponent clip={videoSelected}/>
+                {/* <GoogleCastComponent clip={videoSelected}/> */}
                 <TouchableOpacity onPress={()=>navigation.navigate("Chat")}>
-                    <Ionicons name="chatbox" size={30} color="#48bb78"/>
+                    <Ionicons name="chatbox" size={45} color="#48bb78"/>
                 </TouchableOpacity>
             </View>
 

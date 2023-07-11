@@ -27,7 +27,7 @@ const LoginScreen = () => {
     }
   
     return (
-        <SafeAreaView style={[tw("flex-1 items-center mt-5"),{paddingTop:height-height+10}]}>
+        <SafeAreaView style={[tw("flex-1 items-center mt-5")]}>
             <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
             <TouchableOpacity style={tw("flex-row")}>
                 <Text style={[tw("text-3xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>God</Text>

@@ -61,7 +61,7 @@ const RegisterScreen = () => {
 
     
     return (
-        <SafeAreaView style={[tw("flex-1 items-center pt-1"),{paddingTop:height-height+10}]}>
+        <SafeAreaView style={[tw("flex-1 items-center pt-1")]}>
             <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
            <TouchableOpacity style={tw("flex-row mt-5")}>
                 <Text style={[tw("text-4xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>God</Text>

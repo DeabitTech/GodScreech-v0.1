@@ -1,5 +1,5 @@
 import { combineReducers } from 'redux';
-import homeReducer from './home/reducers';
+import homeReducer from './home/reducer';
 import vaultReducer from './vault/reducer';
 const reduceMap = {
     home: homeReducer,

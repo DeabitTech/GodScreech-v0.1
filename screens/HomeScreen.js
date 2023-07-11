@@ -13,8 +13,6 @@ import HomeClip from './components/HomeClip';
 import {MaterialCommunityIcons} from '@expo/vector-icons';
 import useDataStorage from '../hooks/useDataStorage';
 import Cassette from '../assets/Cassette.svg'
-
-import GoogleCastComponent from './components/GoogleCastComponent';
 import useVideoSelected from '../hooks/useVideoSelected'
 import { useConnectWallet } from '../features/redux/home/connectWallet'
 import { cms } from '../cms'
@@ -103,28 +101,28 @@ const HomeScreen = () => {
    
 
     return (
-        <SafeAreaView style={[tw("flex-1"),{paddingTop:height-height+10}]}>
+        <SafeAreaView style={[tw("flex-1")]}>
             <StatusBar barStyle="dark-content" backgroundColor="#f1f1ef" />
             <View style={tw("flex-row justify-between items-center px-5")}>
-                <TouchableOpacity onPress={()=>navigation.navigate("Profile")}>
+                <TouchableOpacity onPress={()=>navigation.navigate("Profile")} style={tw("p-3 ")}>
                     {user.photoURL?
 
-                      <Image style={tw("w-14 h-14 rounded-full")} source={{uri:user?.photoURL}} />
+                      <Image style={tw("w-12 h-12 rounded-full")} source={{uri:user?.photoURL}} />
                       :
                       <MaterialCommunityIcons name="apple-keyboard-command" size={24} color={tw("text-yellow-300")} />
                     }
                 </TouchableOpacity>
-                <TouchableOpacity style={tw("flex-row items-center")}>
+                <TouchableOpacity style={tw(" flex-row items-center justify-center")}>
                   <Text style={[tw("text-4xl text-green-500"),{fontFamily:'Nunito_600SemiBold'}]}>{homeScreen?.mainTitle0}</Text>
                   <Text style={[tw("text-4xl text-yellow-300"),{fontFamily:'Nunito_600SemiBold'}]}>{homeScreen?.mainTitle1}</Text>
                 </TouchableOpacity>
                 {/* <GoogleCastComponent clip={videoSelected}/> */}
-                <TouchableOpacity onPress={()=>navigation.navigate("Chat")}>
-                    <Ionicons name="chatbox" size={45} color="#48bb78"/>
+                <TouchableOpacity onPress={()=>navigation.navigate("Chat")} style={tw("p-3")}>
+                    <Ionicons name="chatbox" size={37} color="#48bb78"/>
                 </TouchableOpacity>
             </View>
 
-            <View style={tw('flex-1 -mt-6')}>
+            <View style={tw('flex-1 -mt-12')}>
             <Swiper cards={contents}
                 ref={swipeRef}
                 containerStyle={{backgroundColor:"transparent" }}

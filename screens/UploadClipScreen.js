@@ -141,7 +141,7 @@ const UploadClipScreen = () => {
         {!hasCameraPerimissions || !hasAudioPerimissions || !hasGalleryPerimissions ?
             
             <>
-            <SafeAreaView style={[tw("flex-1 items-center bg-green-400"),{paddingTop:height-height+10}]}>
+            <SafeAreaView style={[tw("flex-1 items-center bg-green-400")]}>
                 <TouchableOpacity onPress={setPermissions} style={[tw("w-64 p-3 rounded-xl bg-yellow-500 items-center my-8")]} >
                     <Text style={[tw("text-center text-white text-xl"),{fontFamily:'Nunito_600SemiBold'}]}>Click here to enable Permissions</Text>
                 </TouchableOpacity>
@@ -149,7 +149,7 @@ const UploadClipScreen = () => {
             </>
             :
             <>
-            <SafeAreaView style={[tw("flex-1 bg-green-400"),{paddingTop:height-height+10}]}>
+            <SafeAreaView style={[tw("flex-1 bg-green-400")]}>
                 <View style={tw("flex-row justify-between items-center px-5")}>
                     <TouchableOpacity onPress={()=>navigation.navigate("Profile")}>
                         <Image style={tw("w-10 h-10 rounded-full")} source={{uri:user?.photoURL}}/>

@@ -14,6 +14,7 @@ import WalletScreen from './screens/WalletScreen';
 import SubscribedListScreen from './screens/SubscribedListScreen';
 import ArtistVaultConfigScreen from './screens/ArtistVaultConfigScreen';
 import NewMessageScreen from './screens/NewMessageScreen';
+import ProofScreen from './screens/ProofScreen';
 
 const Stack = createNativeStackNavigator();
 
